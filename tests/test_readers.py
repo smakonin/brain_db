@@ -227,7 +227,8 @@ def test_stats_and_table(tmp_path, engine):
         2,
         400,
     )
-    assert len(r["query_trials_ms"]) == 5
+    assert r["query_trials_ms"] == [] and r["query_ms"] is None
+    r.update(query_ms=1.0)
     r.update(mode="upload", scope="subset", index_bytes=1, analyzed=True)
     for i in [1, 2, 3]:
         (tmp_path / f"{i}.json").write_text(json.dumps(dict(r, seconds=i)))

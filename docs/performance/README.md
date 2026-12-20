@@ -18,6 +18,8 @@ The data are useful for checking that the loaders preserve different channel cou
 
 ## Inputs and measurement status
 
+The [post-import SELECT benchmark](../../query_performance.py) is deferred until the planned collections are loaded and reconciled. See the [full database protocol](../../README.md#benchmark-selects-after-the-complete-import) for its expected inventory, queries and timing definitions. The pilot query timings below describe a different workload.
+
 | Collection | Primary example or required input | Benchmark image |
 |---|---|---|
 | BCIC IV-1 | BCICIV_calib_ds1a_1000Hz_cnt.txt with its header and cue file | [ASCII counts](benchmarks/BCICIV_1.png) |

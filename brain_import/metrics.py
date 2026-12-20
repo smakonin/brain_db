@@ -89,10 +89,12 @@ class Metrics:
             after = sizes(c, self.analyze)
             q = sa.text(QUERY)
             ms = []
-            for _ in range(5):
+            rows = []
+            # Historical single-file pilot only. Routine imports never time SELECTs.
+            for _ in range(5 if self.analyze else 0):
                 start = time.perf_counter()
                 rows = c.execute(
-                    q, dict(dataset=stats["dataset"], release=release)
+                    q, {"dataset": stats["dataset"], "release": release}
                 ).all()
                 ms.append((time.perf_counter() - start) * 1000)
         stats.update(
@@ -117,9 +119,9 @@ class Metrics:
             allocated_bytes=sum(i or 0 for i in after),
             analyzed=self.analyze,
             growth_bytes=sum(i or 0 for i in after) - sum(i or 0 for i in self.before),
-            query_ms=round(statistics.median(ms), 4),
+            query_ms=round(statistics.median(ms), 4) if ms else None,
             query_trials_ms=ms,
-            query_result=[dict(label=k, count=v) for k, v in rows],
+            query_result=[{"label": k, "count": v} for k, v in rows],
         )
 
     def save(self, folder, stats):

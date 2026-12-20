@@ -275,7 +275,25 @@ The native channel is stored as typed, zlib-compressed binary blocks. Physical v
 
 ## 8. Generate the performance table
 
-Every successful run writes a JSON report and a channel-mapping CSV under reports/ unless --stats-dir is provided. The JSON includes source and primary file counts, channel ranges, capture rates, durations, annotation counts, decoded values, load time, throughput, database allocation, query results and timings. Acquisition duration sums the longest channel in each imported recording. It may include separately supplied rest windows. The SQL in [metrics.py](brain_import/metrics.py) counts annotations by mapped action within the specified release. It runs five times after loading.
+Every successful import writes a JSON report and a channel-mapping CSV under reports/ unless --stats-dir is provided. The JSON includes source and primary file counts, channel ranges, capture rates, durations, annotation counts, decoded values, load time, throughput and database allocation. Acquisition duration sums the longest channel in each imported recording. It may include separately supplied rest windows. Routine loads leave query timings empty.
+
+### Benchmark SELECTs after the complete import
+
+Wait for all planned datasets to finish loading. Reconcile counts against the source inventory and import reports using step 7. Create `reports/expected.csv` with the header `dataset,release,recordings` and one row per planned release. For example, the complete EEGMMI release contributes `EEGMMI,1.0.0,1526`. Include every planned collection. Count recordings, since a single MATLAB file can produce multiple recordings.
+
+Use an authorized read-only connection to the populated database. The command compares the complete catalogue to the reviewed CSV before timing any statement. A missing, extra or partial release cancels the benchmark. The check validates counts and versions. It cannot detect a missing file replaced by a different recording with the same count.
+
+```bash
+python query_performance.py --expected reports/expected.csv --output reports/select.csv --trials 30
+```
+
+The four SELECTs retrieve the catalogue, find recordings with at least 64 EEG channels at 128 Hz or higher, group events by action and release, and fetch compressed signal blocks covering the first 32,768 samples of three EEG channels. The signal query uses the first eligible recording by ID. Record the host, software versions, connection type, background load and cache configuration alongside results.
+
+One untimed warm-up precedes each series. The CSV reports row counts, compressed payload bytes, minimum, median, nearest-rank 95th percentile and maximum milliseconds. Measurements include execution, transfer and fetching all rows through SQLAlchemy. They exclude connection setup, waveform decompression and classifier work. No participant identifiers or signals are written to the CSV.
+
+### Reproduce the historical single-file pilot
+
+The optional `--analyze` mode also runs the [pilot query](brain_import/metrics.py) five times on completion. Its single-release timings are separate from the post-import SELECT comparison.
 
 For a clean performance comparison run the following from the repository root as an authorized benchmark administrator on a separate test host with MariaDB socket access. Never grant schema administration privileges to the routine loader. Use previously downloaded source files. The routine below creates six new databases, fails if any already exists and leaves them available for inspection. It assumes the OS account and the administrator's socket login have the same name. Set BRAIN_SUBJECT_KEY as in step 3 first. Adjust the sample paths for a different experiment.
 
