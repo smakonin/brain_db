@@ -177,7 +177,7 @@ python load_openbmi.py  --download --upload --release 100542
 | BCICIV_4 | MATLAB ECoG train and test matrices. Five glove channels accompany training. Electrode order is scrambled. |
 | EEGMMI | [PhysioNet EEGMMI](https://physionet.org/content/eegmmidb/1.0.0/) EDF+. Labels depend on run. Imagined unilateral hand movement uses runs 4, 8 and 12. |
 | CHB-MIT | [PhysioNet CHB-MIT](https://physionet.org/content/chbmit/1.0.0/) EDF and per-case summaries. Preserve duplicate channel names by ordinal. Cases 01 and 21 share a subject. |
-| Sleep-EDF | [PhysioNet Sleep-EDF Expanded](https://physionet.org/content/sleep-edfx/1.0.0/) PSG and corresponding hypnogram, including differing channel rates. |
+| Sleep-EDF | [PhysioNet Sleep-EDF Expanded](https://physionet.org/content/sleep-edfx/1.0.0/) PSG and corresponding hypnogram, including differing channel rates. An unknown-stage interval starting beyond the signal is preserved in `recording.details.annotations_outside_signal` and excluded from labelled windows. Intervals extending past the end retain their source times and an overrun flag. |
 | HGD | [High Gamma](https://web.gin.g-node.org/robintibor/high-gamma-dataset/) train and test EDF directories, including auxiliary signals. |
 | OpenBMI | [GigaDB 100542](https://doi.org/10.5524/100542) MATLAB files for MI, ERP and SSVEP. Preserve available EMG and rest arrays. Derived epoch matrices are not duplicated. |
 

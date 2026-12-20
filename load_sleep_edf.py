@@ -33,6 +33,15 @@ def read(path):
     for rec in edf(path, path.name[:5], path.name[5:8], session=path.name[5]):
         rec.companions = tuple(matches)
         for e in events:
+            # The SC4362F0 hypnogram includes a late unknown-stage interval.
+            # Retain its exact source timing without inventing waveform samples.
+            if e.seconds >= length and e.code == "Sleep stage ?":
+                rec.details.setdefault("annotations_outside_signal", []).append({
+                    "source_code": e.code,
+                    "onset_s": e.seconds,
+                    "duration_s": e.duration,
+                })
+                continue
             e.label = e.code
             if e.seconds + (e.duration or 0) > length:
                 e.details["extends_past_signal"] = True
