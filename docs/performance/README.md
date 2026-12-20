@@ -1,6 +1,6 @@
 # Database import performance
 
-This ongoing pilot measures the cost of importing one primary recording file and its required sidecars into a fresh MariaDB database. A MATLAB file can yield several recordings. Each measurement covers all channels in the selected input, including auxiliary signals.
+This pilot measures the cost of importing one primary recording file and its required sidecars into a fresh MariaDB database. A MATLAB file can yield several recordings. Each measurement covers all channels in the selected input, including auxiliary signals.
 
 [All 15 dataset profiles (PDF)](benchmarks/benchmarks.pdf) · [Summary CSV](runs/performance.csv) · [LaTeX table](runs/performance.tex) · [Individual runs](runs/) · [Benchmark gallery](https://makonin.com/brain_db/benchmarks/)
 
@@ -8,7 +8,11 @@ This ongoing pilot measures the cost of importing one primary recording file and
 
 ## How to read the results
 
-A dash means that no completed real-file measurement is available. The number of runs is the count of independent, clean imports of the same file. Three repeats are planned for each public collection. Until those finish, individual times are preliminary. The five controlled collections need authorized input before a real-file benchmark. Synthetic test fixtures are excluded.
+The pilot contains 13 completed imports across nine public collections. EEGMMI and BCIC IV-2b each have three independent runs. The other seven measurements are single observations. The OpenBMI trial was stopped before completion and is excluded. The five controlled collections need authorized input before a real-file benchmark. Dashes mark unavailable results. Synthetic test fixtures are excluded.
+
+The HGD example stored 133 channels and 163,058,000 values in 638.172 seconds. Its estimated allocation was 313.98 MiB. The annotation query found 80 events in each of four classes. The EEGMMI example stored 64 channels and 1,280,000 values with a median load time of 8.055 seconds. Its estimated allocation was 2.92 MiB.
+
+Subsequent imports into a shared database have a different starting state and durability configuration. Keep their timings separate from this pilot. The counts here describe the experiment only and do not track which collections have finished loading on a server.
 
 The data are useful for checking that the loaders preserve different channel counts and annotation structures. Differences in file duration, signal representation, annotation density and background I/O limit comparisons between rows. These timings cannot establish that a format is faster or predict whole-dataset storage by simple multiplication.
 

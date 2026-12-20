@@ -1,0 +1,60 @@
+{
+  "recordings": 1,
+  "skipped": 0,
+  "events": 320,
+  "values": 163058000,
+  "dataset": "HGD",
+  "source_manifest": "9632e6871d5e4da363d69b195b9719b1cf673568ca7d46cbbc3651dd67c2d8b1",
+  "seconds": 638.171828,
+  "primary_files": 1,
+  "release": "gin-edf-snapshot",
+  "engine": "mysql",
+  "server_version": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+  "python": "3.12.3",
+  "created_utc": "2026-12-20T03:09:29.006745+00:00",
+  "subject_codes": 1,
+  "input_files": 1,
+  "source_bytes": 326430088,
+  "min_channels": 133,
+  "max_channels": 133,
+  "rates_hz": [
+    500.0
+  ],
+  "duration_s": 2452.0,
+  "values_per_s": 255508,
+  "initial_recordings": 0,
+  "data_bytes": 329023488,
+  "index_bytes": 212992,
+  "allocated_bytes": 329236480,
+  "analyzed": true,
+  "growth_bytes": 328794112,
+  "query_ms": 3.994,
+  "query_trials_ms": [
+    4.78369602933526,
+    3.9940100396052003,
+    3.900645999237895,
+    4.039429943077266,
+    3.6845559952780604
+  ],
+  "query_result": [
+    {
+      "label": "execution:feet",
+      "count": 80
+    },
+    {
+      "label": "execution:left",
+      "count": 80
+    },
+    {
+      "label": "execution:right",
+      "count": 80
+    },
+    {
+      "label": "rest",
+      "count": 80
+    }
+  ],
+  "mode": "upload",
+  "download_s": null,
+  "scope": "subset"
+}

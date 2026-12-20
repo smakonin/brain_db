@@ -1,0 +1,52 @@
+{
+  "recordings": 1,
+  "skipped": 0,
+  "events": 200,
+  "values": 112450460,
+  "dataset": "BCICIV_1",
+  "source_manifest": "1bb03a5d6282326ed5977fc5630caf295bc069678529b6eb111a2985cb257708",
+  "seconds": 315.657297,
+  "primary_files": 1,
+  "release": "original",
+  "engine": "mysql",
+  "server_version": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+  "python": "3.12.3",
+  "created_utc": "2026-12-20T02:51:50.326650+00:00",
+  "subject_codes": 1,
+  "input_files": 3,
+  "source_bytes": 494722447,
+  "min_channels": 59,
+  "max_channels": 59,
+  "rates_hz": [
+    1000
+  ],
+  "duration_s": 1905.94,
+  "values_per_s": 356242,
+  "initial_recordings": 0,
+  "data_bytes": 230424576,
+  "index_bytes": 212992,
+  "allocated_bytes": 230637568,
+  "analyzed": true,
+  "growth_bytes": 230195200,
+  "query_ms": 2.3108,
+  "query_trials_ms": [
+    3.124140901491046,
+    2.3108329623937607,
+    2.335380995646119,
+    2.2683240240439773,
+    2.2592879831790924
+  ],
+  "query_result": [
+    {
+      "label": "MI:foot",
+      "count": 100
+    },
+    {
+      "label": "MI:left",
+      "count": 100
+    }
+  ],
+  "mode": "upload",
+  "download_s": null,
+  "scope": "subset"
+}

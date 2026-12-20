@@ -39,17 +39,27 @@ def edf(path, subject, part, kind=None, **kwargs):
             )
             if name == "-":
                 typ = "MISC"
-            gain = (h["physical_max"] - h["physical_min"]) / (
-                h["digital_max"] - h["digital_min"]
-            )
+            span = h["digital_max"] - h["digital_min"]
+            unit = h["dimension"] or None
+            details = {"prefilter": h["prefilter"]}
+            if span == 0 or h["physical_max"] == h["physical_min"]:
+                # CHB-MIT uses separator channels with a digital range of [0, 0].
+                # Preserve raw samples, but never label counts as calibrated volts.
+                if name != "-":
+                    raise ValueError(f"Undefined EDF calibration for channel {i}")
+                unit, gain, offset = None, 1.0, 0.0
+                details["calibration"] = "uncalibrated separator"
+            else:
+                gain = (h["physical_max"] - h["physical_min"]) / span
+                offset = h["physical_min"] - gain * h["digital_min"]
             ch = Channel(
                 name or f"unnamed-{i}",
                 typ,
                 float(h["sample_frequency"]),
-                h["dimension"] or None,
+                unit,
                 gain,
-                h["physical_min"] - gain * h["digital_min"],
-                details={"prefilter": h["prefilter"]},
+                offset,
+                details=details,
             )
             channels.append(ch)
         yield Recording(

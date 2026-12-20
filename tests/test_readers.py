@@ -7,6 +7,7 @@ import pytest
 import sqlalchemy as sa
 from scipy.io import savemat
 
+import load_chbmit
 import load_deap
 import load_dreamer
 import load_seed
@@ -34,6 +35,45 @@ def run(engine, module, path):
         b"k" * 32,
         {"access_tier": "restricted"},
     )
+
+
+def test_chb17_shared_summary(tmp_path, engine):
+    paths = [tmp_path / f"chb17{suffix}_03.edf" for suffix in ("a", "c")]
+    for path in paths:
+        with pyedflib.EdfWriter(str(path), 1) as writer:
+            writer.setLabel(0, "FP1-F7")
+            writer.writeSamples([np.ones(256)])
+    (tmp_path / "chb17-summary.txt").write_text("".join(
+        f"File Name: {path.name}\nNumber of Seizures in File: 0\n" for path in paths
+    ))
+    for path in paths:
+        assert run(engine, load_chbmit, path)["recordings"] == 1
+    with engine.connect() as conn:
+        rows = conn.execute(sa.select(recording.c.subject_id, recording.c.session_code)).all()
+        assert len({r.subject_id for r in rows}) == 1
+        assert {r.session_code for r in rows} == {"chb17a", "chb17c"}
+
+
+def test_chb_separator_keeps_raw_counts(tmp_path, engine):
+    path = tmp_path / "chb12_06.edf"
+    with pyedflib.EdfWriter(str(path), 2, file_type=pyedflib.FILETYPE_EDF) as writer:
+        writer.setLabel(0, "FP1-F7")
+        writer.setLabel(1, "-")
+        writer.writeSamples([np.ones(256, dtype=np.int32), np.zeros(256, dtype=np.int32)],
+                            digital=True)
+    with path.open("r+b") as f:
+        for field in (120, 128):
+            f.seek(256 + field * 2 + 8)
+            f.write(b"0       ")
+    (tmp_path / "chb12-summary.txt").write_text(
+        f"File Name: {path.name}\nNumber of Seizures in File: 0\n"
+    )
+    stats = run(engine, load_chbmit, path)
+    with engine.connect() as conn:
+        meta = conn.execute(sa.select(channel).where(channel.c.ordinal == 1)).one()
+        assert meta.channel_type == "MISC" and meta.unit is None
+        assert meta.details["calibration"] == "uncalibrated separator"
+        assert sum(len(x) for x in read_channel(conn, 1, 1)) == stats["values"] // 2
 
 
 def test_seed(tmp_path, engine):

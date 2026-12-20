@@ -6,14 +6,19 @@ from brain_import.model import Event
 
 
 def read(path):
-    case, run = path.stem.split("_", 1)
+    session, run = path.stem.split("_", 1)
+    # The three chb17 sessions share one participant and one case summary.
+    case = re.sub(r"(?<=\d)[a-z]$", "", session)
     summary = path.with_name(case + "-summary.txt")
     sections = re.split(
         r"File Name:\s*", summary.read_text(errors="replace"), flags=re.IGNORECASE
     )
     section = next(
-        s for s in sections if s.splitlines() and s.splitlines()[0].strip() == path.name
+        (s for s in sections if s.splitlines() and s.splitlines()[0].strip() == path.name),
+        None,
     )
+    if section is None:
+        raise ValueError(f"Recording {path.name} missing from {summary.name}")
     count = int(re.search(r"Number of Seizures in File:\s*(\d+)", section, re.IGNORECASE)[1])
     bounds = [
         int(i)
@@ -27,8 +32,9 @@ def read(path):
     for rec in edf(
         path,
         "chb01" if case == "chb21" else case,
-        case + "-" + run,
+        session + "-" + run,
         "EEG",
+        session=session,
         run=run,
         reference="bipolar",
     ):
