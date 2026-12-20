@@ -17,13 +17,26 @@ def read(path):
         (s for s in sections if s.splitlines() and s.splitlines()[0].strip() == path.name),
         None,
     )
+    companions = (summary,)
     if section is None:
-        raise ValueError(f"Recording {path.name} missing from {summary.name}")
-    count = int(re.search(r"Number of Seizures in File:\s*(\d+)", section, re.IGNORECASE)[1])
+        # Case 24 lists only files with seizures. Verify both publisher indexes
+        # before admitting an unlisted recording without seizure intervals.
+        root = path.parent.parent
+        inventory = root / "RECORDS"
+        positives = root / "RECORDS-WITH-SEIZURES"
+        key = path.relative_to(root).as_posix()
+        if (case != "chb24" or key not in inventory.read_text().splitlines()
+                or key in positives.read_text().splitlines()
+                or path.with_suffix(".edf.seizures").exists()):
+            raise ValueError(f"Recording {path.name} missing from {summary.name}")
+        companions = (summary, inventory, positives)
+        count = 0
+    else:
+        count = int(re.search(r"Number of Seizures in File:\s*(\d+)", section, re.IGNORECASE)[1])
     bounds = [
         int(i)
         for i in re.findall(
-            r"Seizure\s*(?:\d+\s*)?(?:Start|End) Time:\s*(\d+)", section, re.IGNORECASE
+            r"Seizure\s*(?:\d+\s*)?(?:Start|End) Time:\s*(\d+)", section or "", re.IGNORECASE
         )
     ]
     if len(bounds) != count * 2:
@@ -38,7 +51,9 @@ def read(path):
         run=run,
         reference="bipolar",
     ):
-        rec.companions = (summary,)
+        rec.companions = companions
+        if section is None:
+            rec.details["seizure_annotation"] = "absent from RECORDS-WITH-SEIZURES"
         for a, b in zip(bounds[::2], bounds[1::2]):
             rec.events.append(Event(a, "seizure", "seizure", b - a))
         yield rec
