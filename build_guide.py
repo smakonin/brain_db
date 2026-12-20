@@ -1,4 +1,5 @@
 """Generate only explicitly approved static documentation inputs."""
+import csv
 from pathlib import Path
 import re
 import shutil
@@ -14,7 +15,24 @@ def page(name,text):
     (guide/f"{name}.md").write_text(text.strip()+"\n")
 
 page("server","# Prepare the server\n\n"+sections[1]+"\n## "+sections[2]+"\n## "+sections[3]+"\n## "+sections[4])
-page("schema","# Database structure\n\n[Open the entity relationship diagram](brain_db_erd.pdf)\n\n"+body(7))
+page("schema", """# Database structure
+
+## Entity relationship diagram (ERD)
+
+Start with `recording`. Each recording belongs to a dataset release, a coded subject and a use policy. Follow `channel` to find signal blocks and electrode positions, or `annotation` to find labelled events.
+
+[![The 14 brain_db tables and foreign keys connecting recordings to subjects, channels, annotations, access policies and experiments](brain_db_erd.png)](brain_db_erd.pdf)
+
+[Open PDF](brain_db_erd.pdf){ .md-button .md-button--primary }
+[Full-size image](brain_db_erd.png){ .md-button }
+[LaTeX source](brain_db_erd.tex){ .md-button }
+[SQL schema](https://github.com/smakonin/brain_db/blob/main/brain_db.sql){ .md-button }
+
+Arrows point to the referenced table. PK marks a primary key, FK a foreign key and UQ a unique key. When multiple fields share a PK label they form a composite key.
+
+## Verify an import
+
+""" + body(7))
 page("performance","# Benchmark the import\n\n"+body(8).replace("docs/performance/pilot/","pilot/").replace("(brain_import/metrics.py)", "(https://github.com/smakonin/brain_db/blob/main/brain_import/metrics.py)")+"\n\n[Open the two-file example](performance-note.pdf)")
 page("licence","# Software and data rights\n\nThe following MIT licence applies to the software and original documentation. Obtain recordings under each provider’s separate terms.\n\n"+(root/"LICENSE").read_text())
 loaders=["# Dataset loaders",body(5),"## Controlled collections",body(6),"## Commands by dataset"]
@@ -25,13 +43,33 @@ for i,name in enumerate(names):
     example=command+" --download-only --sample" if i<10 else command+" --limit-files 1"
     loaders.append(f"### {name}\n\nInput directory — datasets/{name}/\n\n```bash\n{command} --help\n{example}\n```")
 page("loaders","\n\n".join(loaders))
-for name in ["brain_db_erd.pdf","performance-note.pdf","pilot/performance.csv","pilot/performance.tex"]:
+for name in ["brain_db_erd.pdf","brain_db_erd.png","brain_db_erd.tex","performance-note.pdf","pilot/performance.csv","pilot/performance.tex"]:
     (guide/name).parent.mkdir(exist_ok=True)
-    shutil.copyfile(root/"docs"/name if name=="brain_db_erd.pdf" else root/"docs/performance"/name,guide/name)
+    shutil.copyfile(root/"docs"/name if name.startswith("brain_db_erd.") else root/"docs/performance"/name,guide/name)
 
 gallery=["# Dataset benchmarks","[Methods, input files and run data](https://github.com/smakonin/brain_db/tree/main/docs/performance)","[Download the complete PDF](benchmarks/benchmarks.pdf)",
          "The overview compares one primary file per measured dataset. Dashes indicate that there is no measurement yet. Click a profile to open its full-resolution image.",
-         "![Comparison of all 15 collections](benchmarks/overview.png)"]
+         "[Open the overview image](benchmarks/overview.png)"]
+with (root/"docs/performance/runs/performance.csv").open(newline="") as stream:
+    results = {r["dataset"]: r for r in csv.DictReader(stream)}
+table = ["| Dataset | Runs | Channels | Load (s) | DB (MiB) | Query (ms) |",
+         "|---|---:|---:|---:|---:|---:|"]
+for name in names:
+    if name not in results:
+        table.append(f"| {name} | — | — | — | — | — |")
+        continue
+    row = results[name]
+    width = row["min_channels"]
+    if row["max_channels"] != width:
+        width += "–" + row["max_channels"]
+    table.append(
+        f'| {name} | {row["runs"]} | {width} | {float(row["seconds"]):.3f} | '
+        f'{float(row["allocated_bytes"])/2**20:.2f} | {float(row["query_ms"]):.3f} |'
+    )
+gallery.extend(["\n".join(table),
+    "Channels include auxiliary signals. Times and database allocation are medians across fresh imports. "
+    "The query counts events by action. File sizes and durations differ. "
+    "These measurements cover the selected examples only."])
 (guide/"benchmarks").mkdir(exist_ok=True)
 for name in ["overview.png","benchmarks.pdf",*(n+".png" for n in names)]:
     shutil.copyfile(root/"docs/performance/benchmarks"/name,guide/"benchmarks"/name)

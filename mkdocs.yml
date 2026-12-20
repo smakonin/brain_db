@@ -57,7 +57,7 @@ nav:
   - Data management:
     - Install and load: server.md
     - All 15 loaders: loaders.md
-    - Schema and SQL: schema.md
+    - Database structure: schema.md
     - Performance: performance.md
     - Dataset benchmarks: benchmarks.md
   - Help:

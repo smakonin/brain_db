@@ -237,6 +237,8 @@ reports/
 site/
 guide/pilot/
 guide/*.pdf
+guide/brain_db_erd.png
+guide/brain_db_erd.tex
 guide/server.md
 guide/schema.md
 guide/loaders.md
