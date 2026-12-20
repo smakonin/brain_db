@@ -2,7 +2,8 @@
 
 Use **brain_db** to explore EEG, MEG and ECoG recordings in MariaDB. Select the channels you need, extract a window around each cue and keep the participant and recording behind every example.
 
-[Connect to a database](search.md){ .md-button .md-button--primary }
+[Install and run](install.md){ .md-button .md-button--primary }
+[Connect to a database](search.md){ .md-button }
 [Set up a server](server.md){ .md-button }
 
 ## Try one recording
@@ -11,9 +12,10 @@ Install the Python package with Python 3.11 or later. The command installs direc
 
 ```bash
 python -m pip install "git+https://github.com/smakonin/brain_db.git"
+python -m brain_db demo
 ```
 
-Set **BRAIN_DATABASE_URL** to your authorized SQLAlchemy connection. For example, a local reader account authenticated through a Unix socket can use the following.
+The demo runs in memory with synthetic data. For real recordings, set **BRAIN_DATABASE_URL** to your authorized SQLAlchemy connection. For example, a local reader account authenticated through a Unix socket can use the following.
 
 ```bash
 export BRAIN_DATABASE_URL='mysql+pymysql://brain_reader@localhost/brain_db?unix_socket=/run/mysqld/mysqld.sock'

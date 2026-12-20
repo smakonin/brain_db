@@ -179,6 +179,40 @@ class BrainDB:
             else url
         )
 
+    @classmethod
+    def demo(cls):
+        """Open synthetic EEG in a private in-memory database, ignoring BRAIN_DATABASE_URL.
+
+        Use as a context manager. Two synthetic participants each have a left and
+        a right cue. This example checks data handling and has no physiological meaning.
+        """
+        import hashlib
+        from brain_import.model import Event, Recording, named
+        from brain_import.store import write
+
+        client = cls("sqlite://")
+        hz = 128
+        t = np.arange(6 * hz) / hz
+        key = os.urandom(32)
+        try:
+            with client.engine.begin() as conn:
+                db.schema.create_all(conn)
+                for i in range(2):
+                    x = np.column_stack([
+                        np.sin(2 * np.pi * freq * t + i) for freq in (8, 10, 12)
+                    ])
+                    rec = Recording(
+                        str(i), "example", named(["C3", "Cz", "C4"], "EEG", hz, "uV"),
+                        [(0, x)], [Event(1, "L", "left"), Event(4, "R", "right")],
+                        origin="synthetic",
+                    )
+                    write(conn, "DEMO", "1", rec, hashlib.sha256(x.tobytes()).hexdigest(),
+                          key, {"access_tier": "demo"})
+        except Exception:
+            client.close()
+            raise
+        return client
+
     def __enter__(self):
         return self
 

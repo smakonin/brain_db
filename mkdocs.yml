@@ -49,6 +49,7 @@ copyright: Copyright © 2026 Stephen Makonin · MIT licence
 nav:
   - Start here: index.md
   - Python library:
+    - Install and run: install.md
     - Search recordings: search.md
     - Slice signals: windows.md
     - Mix datasets: epochs.md

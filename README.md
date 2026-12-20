@@ -9,9 +9,32 @@ The canonical schema has 14 unprefixed tables. Each recording belongs to a datas
 
 [Search the documentation](https://makonin.com/brain_db/) · [Python API](https://makonin.com/brain_db/api/) · [Train and test](https://makonin.com/brain_db/training/) · [MIT licence](LICENSE)
 
+## Install and run the Python library
+
+Use Python 3.11 or later with Git installed. These commands create an environment on macOS or Linux and run the offline demo.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install "git+https://github.com/smakonin/brain_db.git"
+python -m brain_db --help
+python -m brain_db demo
+```
+
+The demo returns four synthetic epochs with shape `(4, 3, 256)`. Any script using this Python environment can import the library from any directory.
+
+```python
+from brain_db import BrainDB
+
+with BrainDB.demo() as db:
+    print(db.datasets())
+```
+
+See the [installation guide](https://makonin.com/brain_db/install/) for Windows, notebooks, IDEs, upgrading and a standalone script.
+
 ## Read an existing database
 
-Install with `python -m pip install "git+https://github.com/smakonin/brain_db.git"` and set `BRAIN_DATABASE_URL` to an authorized read-only database connection. The example below uses the EEGMMI run installed in step 4.
+Set `BRAIN_DATABASE_URL` to an authorized read-only database connection. Run `python -m brain_db datasets` to list imported releases. The example below uses the EEGMMI run installed in step 4.
 
 ```python
 from brain_db import BrainDB
