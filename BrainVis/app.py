@@ -3,8 +3,8 @@
 import gzip
 import json
 
-from flask import Flask, Response, abort, request
 import pymysql
+from flask import Flask, Response, abort, request
 from werkzeug.exceptions import HTTPException
 
 from . import data
@@ -16,18 +16,20 @@ app.config.update(MAX_CONTENT_LENGTH=1024)
 
 @app.after_request
 def headers(response):
-    response.headers.update({
-        "Content-Security-Policy": "default-src 'self'; script-src 'self'; "
+    response.headers.update(
+        {
+            "Content-Security-Policy": "default-src 'self'; script-src 'self'; "
             "style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; "
             "img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'; "
             "form-action 'none'; object-src 'none'",
-        "X-Content-Type-Options": "nosniff",
-        "X-Frame-Options": "DENY",
-        "Referrer-Policy": "no-referrer",
-        "Cross-Origin-Resource-Policy": "same-origin",
-        "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-        "Cache-Control": "no-store" if "/api/" in request.path else "no-cache",
-    })
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "Referrer-Policy": "no-referrer",
+            "Cross-Origin-Resource-Policy": "same-origin",
+            "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+            "Cache-Control": "no-store" if "/api/" in request.path else "no-cache",
+        }
+    )
     return response
 
 

@@ -52,7 +52,9 @@ class BlockCache:
                 end = min(stop, base + len(samples))
                 if end <= position:
                     continue
-                np.copyto(dest[position-first:end-first], samples[position-base:end-base])
+                np.copyto(
+                    dest[position - first : end - first], samples[position - base : end - base]
+                )
                 position = end
                 self.blocks.move_to_end(key)
         return position

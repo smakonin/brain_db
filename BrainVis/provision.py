@@ -6,8 +6,8 @@ application with this connection. MariaDB DDL statements commit individually.
 
 import argparse
 import os
-from pathlib import Path
 import secrets
+from pathlib import Path
 
 import pymysql
 
@@ -20,8 +20,7 @@ SOCKET = "/run/mysqld/mysqld.sock"
 
 def definitions(cursor):
     # Filter here, below the HTTP layer. Even direct SELECT on a view is scoped.
-    pairs = ", ".join(cursor.mogrify("(%s,%s)", item)
-                      for item in PUBLIC_RELEASES.items())
+    pairs = ", ".join(cursor.mogrify("(%s,%s)", item) for item in PUBLIC_RELEASES.items())
     fingerprint = policy_fingerprint({"access_tier": "public"})
     return {
         "brainvis_scan": f"""
@@ -69,9 +68,11 @@ def install(connection, destination, socket=SOCKET):
         cursor.execute("SELECT 1 FROM mysql.user WHERE user='brainvis_read'")
         if cursor.fetchone():
             raise ValueError("Reader already exists. Check its grants before proceeding.")
-        cursor.execute("""SELECT table_name FROM information_schema.tables
+        cursor.execute(
+            """SELECT table_name FROM information_schema.tables
                           WHERE table_schema=DATABASE() AND table_name IN %s""",
-                       (tuple(views),))
+            (tuple(views),),
+        )
         if cursor.fetchone():
             raise ValueError("Refusing to overwrite existing BrainVis objects")
         for name, select in views.items():
@@ -79,8 +80,10 @@ def install(connection, destination, socket=SOCKET):
         destination.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
         password = secrets.token_hex(32)
         with os.fdopen(os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as f:
-            f.write(f"[client]\nuser=brainvis_read\npassword={password}\n"
-                    f"socket={socket}\ndatabase=brain_db\n")
+            f.write(
+                f"[client]\nuser=brainvis_read\npassword={password}\n"
+                f"socket={socket}\ndatabase=brain_db\n"
+            )
         cursor.execute(f"CREATE USER {ACCOUNT} IDENTIFIED BY %s", (password,))
         for name in views:
             cursor.execute(f"GRANT SELECT ON brain_db.{name} TO {ACCOUNT}")
@@ -89,10 +92,13 @@ def install(connection, destination, socket=SOCKET):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--admin", default="root", help="MariaDB administrator using socket authentication")
+    parser.add_argument(
+        "--admin", default="root", help="MariaDB administrator using socket authentication"
+    )
     parser.add_argument("--socket", default=SOCKET)
     parser.add_argument("--output", type=Path, default=DEFAULT_CONFIG)
     args = parser.parse_args()
-    with pymysql.connect(unix_socket=args.socket, user=args.admin, database="brain_db",
-                         autocommit=True) as conn:
+    with pymysql.connect(
+        unix_socket=args.socket, user=args.admin, database="brain_db", autocommit=True
+    ) as conn:
         install(conn, args.output.expanduser(), args.socket)

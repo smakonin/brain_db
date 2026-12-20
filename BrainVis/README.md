@@ -159,7 +159,15 @@ curl -fsS -H 'Host: lab.example.edu' http://127.0.0.1/BrainVis/ -o /dev/null
 curl -fsS http://127.0.0.1:8975/BrainVis/api/catalog | python3 -c 'import collections,json,sys; print(collections.Counter(s["dataset"] for s in json.load(sys.stdin)))'
 ```
 
-Choose **Browse scans** and search by collection, scan number, task, channel count or annotation. Choose **Channels** to display up to 12 traces. Use the timeline to scrub through the full scan. Select a row under **Annotations** to go to its exact onset. A coloured interval has a supplied duration. A diamond is a point marker. Multiple intervals may overlap. An unlabelled scan has no inferred activity.
+For an independent signal check, run the following in the checkout as the operator who owns the reader file. It compares catalogue membership and, for one scan per visible release, checks the first waveform window across all channels and every annotation time against MariaDB. It prints counts only. It can take several minutes on a busy disk.
+
+```bash
+"$HOME/.venvs/brainvis/bin/python" -m BrainVis.verify --port 80 --host lab.example.edu
+```
+
+For a direct backend check omit the two options. For the preview use `--port 8974`. During an import the counts may change between the two reads. Wait for the import to settle before a final check.
+
+Choose **Browse scans** and search by collection, scan number, task, channel count or annotation. **Explore datasets** lists an example from each collection first. Use `#42` or `scan 42` for an exact number. You can also sort by scan number, duration or number of annotations. Choose **Channels** to display up to 12 traces. Use the timeline to scrub through the full scan. Select a row under **Annotations** to go to its exact onset. A coloured interval has a supplied duration. A diamond is a point marker. Multiple intervals may overlap. An unlabelled scan has no inferred activity.
 
 | Key | Action |
 |---|---|
@@ -174,11 +182,11 @@ Choose **Browse scans** and search by collection, scan number, task, channel cou
 | F | Toggle presentation mode |
 | ? | Open the guide |
 
-The link button copies a URL fragment containing the scan, time, window, gain and selected channels. It refers to the recording numbers of this installation. Rehearse with that same database and preload a window before looping it.
+The link button copies a URL fragment containing the scan, time, window, gain and selected channels. It refers to the recording numbers of this installation. Rehearse with that same database. In presentation mode, scans of up to 24 MiB and 61 eight-second chunks load into the open tab. Wait for **Scan buffered** before relying on playback during a network interruption. A reload, a new scan or a new tab requires a server connection. For longer scans, **L** loops the window already in memory.
 
 ### Reading the signal
 
-Signal blocks are calibrated with their stored gains and offsets. Electrical potentials use microvolts when convertible. MEG retains femtotesla. Channels without a source unit display `a.u.`. Every row is centred on its window median, and the numbers at the right show calibrated readings at the playhead. Use recording details to check each row’s scale. Lower the gain when the row clips a peak. Missing samples break the trace. The browser keeps local extrema when it draws multiple samples in a single pixel.
+Signal blocks are calibrated with their stored gains and offsets. Electrical potentials use microvolts when convertible. MEG retains femtotesla. Channels without a source unit display `a.u.`. Every row is centred on its window median, and the numbers at the right show calibrated readings at the playhead. Use recording details to check each row’s scale. Auto scale includes all finite peaks. A single ± label next to the signal heading gives the half-range when all selected channels have a common scale. Lower manual gain when the row clips a peak. Missing samples break the trace. The browser keeps local extrema when it draws multiple samples in a single pixel.
 
 The scalp map is an interpolated display of potential relative to the instantaneous average of mapped EEG electrodes. It uses a [standard 10–05 layout](https://mne.tools/stable/generated/mne.channels.make_standard_montage.html). It does not measure individual sensor positions or estimate neural sources. Bipolar montages, sparse recordings, ECoG and MEG use channel readings instead. Hover or tap an electrode to see its referenced voltage. Use the source link in recording details for interpretation and citation.
 

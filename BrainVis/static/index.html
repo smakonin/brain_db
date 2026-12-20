@@ -1,157 +1,290 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#090f19">
-  <meta name="robots" content="noindex,nofollow">
-  <title>BrainVis · SFU Brain Lab</title>
-  <link rel="icon" href="./static/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="./static/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./static/assets/dmmono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./static/style.css">
-  <script type="module" src="./static/app.js"></script>
-</head>
-<body>
-  <header class="mast">
-    <div class="wrap navbar">
-      <div class="brand"><img src="./static/mark.svg" width="40" height="40" alt="">Brain<span>Vis</span></div>
-      <span class="lab">Simon Fraser University</span>
-      <nav aria-label="Viewer tools">
-        <button id="browse" class="primary" title="Find a recording (K)"><i data-icon="search"></i>Browse scans<kbd>K</kbd></button>
-        <button id="share" class="icon" title="Copy a link to this time and channel selection" aria-label="Copy view link"><i data-icon="link-2"></i></button>
-        <button id="help" class="icon" title="Guide and keyboard shortcuts (?)" aria-label="Viewer guide"><i data-icon="circle-help"></i></button>
-        <button id="present" class="outline" aria-pressed="false" title="Toggle presentation mode (F)"><i data-icon="maximize"></i><span>Present</span></button>
-      </nav>
-    </div>
-  </header>
-  <main class="wrap">
-    <section class="scan-title" aria-labelledby="title">
-      <div class="name">
-        <div class="eyebrow"><span id="collection">Brain database</span><span id="scan"></span><span id="run"></span><span id="synthetic" hidden>Synthetic</span></div>
-        <h1 id="title">Opening scan…</h1>
-      </div>
-      <div class="meta" id="meta" hidden>
-        <span><i data-icon="audio-lines"></i><b id="count"></b> channels</span>
-        <span><i data-icon="activity"></i><b id="rate"></b></span>
-        <span><i data-icon="clock-3"></i><b id="length"></b></span>
-        <button class="icon" id="info" title="Recording details and source" aria-label="Recording details and source"><i data-icon="info"></i></button>
-      </div>
-    </section>
-    <div class="workspace">
-      <section class="panel wave-panel" aria-label="Signal viewer">
-        <div class="panel-head signal-head">
-          <h2><i data-icon="activity"></i><span id="waveTitle">Signals</span></h2>
-          <div class="controls">
-            <button id="channels" class="control" title="Choose channels (C)"><i data-icon="rows-3"></i><span>Channels</span><b id="nShowing"></b></button>
-            <label class="control" title="Time window in seconds">
-              <i data-icon="move-horizontal"></i>
-              <select id="window" aria-label="Visible time window">
-                <option value="1">1 s</option><option value="2">2 s</option>
-                <option value="4">4 s</option><option value="8" selected>8 s</option>
-                <option value="12">12 s</option><option value="16">16 s</option>
-              </select><i data-icon="chevron-down"></i>
-            </label>
-            <label class="control" title="Amplitude gain relative to the automatic scale">
-              <i data-icon="sliders-horizontal"></i>
-              <select id="gain" aria-label="Amplitude gain">
-                <option value="1">Auto scale</option>
-                <option value="0.25">¼× gain</option><option value="0.5">½× gain</option>
-                <option value="2">2× gain</option><option value="4">4× gain</option>
-              </select><i data-icon="chevron-down"></i>
-            </label>
-          </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#090f19" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>BrainVis · SFU Brain Lab</title>
+    <link rel="icon" href="./static/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="./static/assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./static/assets/dmmono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./static/style.css" />
+    <script type="module" src="./static/app.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="wrap navbar">
+        <div class="brand">
+          <img src="./static/mark.svg" width="40" height="40" alt="" />Brain<span>Vis</span>
         </div>
-        <div id="signal" class="signal">
-          <canvas id="traces" tabindex="0" aria-label="Signals and event intervals. Click to position the playhead or use the left and right arrows." aria-describedby="traceDescription"></canvas>
-          <div class="sr" id="traceDescription"></div>
-          <div id="traceLabels" class="trace-labels"></div>
-          <div id="cursor" hidden><span></span></div>
-          <div id="hover" hidden></div>
+        <span class="lab">Simon Fraser University</span>
+        <nav aria-label="Viewer tools">
+          <span id="buffered" role="status" hidden><i data-icon="check"></i>Scan buffered</span>
+          <button id="browse" class="primary" title="Find a recording (K)">
+            <i data-icon="search"></i>Browse scans<kbd>K</kbd>
+          </button>
+          <button
+            id="share"
+            class="icon"
+            title="Copy a link to this time and channel selection"
+            aria-label="Copy view link"
+          >
+            <i data-icon="link-2"></i>
+          </button>
+          <button id="help" class="icon" title="Guide and keyboard shortcuts (?)" aria-label="Viewer guide">
+            <i data-icon="circle-help"></i>
+          </button>
+          <button id="present" class="outline" aria-pressed="false" title="Toggle presentation mode (F)">
+            <i data-icon="maximize"></i><span>Present</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="scan-title" aria-labelledby="title">
+        <div class="name">
+          <div class="eyebrow">
+            <span id="collection">Brain database</span><span id="scan"></span><span id="run"></span
+            ><span id="synthetic" hidden>Synthetic</span>
+          </div>
+          <h1 id="title">Opening scan…</h1>
         </div>
-        <section class="transport" aria-label="Playback">
-          <div class="transport-keys">
-            <button id="prev" class="icon" aria-label="Previous annotation" title="Previous annotation ([)"><i data-icon="skip-back"></i></button>
-            <button id="play" aria-label="Play" title="Play or pause (Space)"><i data-icon="play"></i></button>
-            <button id="next" class="icon" aria-label="Next annotation" title="Next annotation (])"><i data-icon="skip-forward"></i></button>
-          </div>
-          <div class="elapsed">
-            <button id="jump" title="Jump to a time (J)" aria-label="Jump to time">00:00.000</button>
-            <span id="duration"></span>
-          </div>
-          <div class="timeline">
-            <canvas id="overview" aria-hidden="true"></canvas>
-            <input id="seek" type="range" aria-label="Playhead position in recording" min="0" max="1" step="0.001" value="0">
-          </div>
-          <label class="control speed" title="Playback speed">
-            <select id="speed" aria-label="Playback speed">
-              <option value="0.25">¼×</option><option value="0.5">½×</option>
-              <option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
-            </select><i data-icon="chevron-down"></i>
-          </label>
-          <button id="loop" class="icon" aria-label="Loop visible window" aria-pressed="false" title="Loop the visible window (L)"><i data-icon="repeat"></i></button>
-        </section>
-        <div id="busy" role="status"><span class="spinner"></span><span id="busyText">Loading signal…</span></div>
-        <div id="failure" hidden role="alert"><strong>Signal unavailable</strong><p></p><div><button class="outline" id="retry">Try again</button><button class="primary" id="choose">Browse scans</button></div></div>
+        <div class="stage-cue" id="stageCue" hidden><span id="cueTime"></span><b id="cueName"></b></div>
+        <div class="meta" id="meta" hidden>
+          <span><i data-icon="audio-lines"></i><b id="count"></b> channels</span>
+          <span><i data-icon="activity"></i><b id="rate"></b></span>
+          <span><i data-icon="clock-3"></i><b id="length"></b></span>
+          <button
+            class="icon"
+            id="info"
+            title="Recording details and source"
+            aria-label="Recording details and source"
+          >
+            <i data-icon="info"></i>
+          </button>
+        </div>
       </section>
-      <aside>
-        <section class="panel scalp-panel">
-          <div class="panel-head">
-            <h2 id="spatial">Scalp potential</h2>
-            <button class="icon" id="mapInfo" aria-label="About this visualization" title="How to read this view"><i data-icon="info"></i></button>
+      <div class="workspace">
+        <section class="panel wave-panel" aria-label="Signal viewer">
+          <div class="panel-head signal-head">
+            <h2><i data-icon="activity"></i><span id="waveTitle">Signals</span><small id="rowScale"></small></h2>
+            <div class="controls">
+              <button id="channels" class="control" title="Choose channels (C)">
+                <i data-icon="rows-3"></i><span>Channels</span><b id="nShowing"></b>
+              </button>
+              <label class="control" title="Time window in seconds">
+                <i data-icon="move-horizontal"></i>
+                <select id="window" aria-label="Visible time window">
+                  <option value="1">1 s</option>
+                  <option value="2">2 s</option>
+                  <option value="4">4 s</option>
+                  <option value="8" selected>8 s</option>
+                  <option value="12">12 s</option>
+                  <option value="16">16 s</option></select
+                ><i data-icon="chevron-down"></i>
+              </label>
+              <label class="control" title="Amplitude gain relative to the automatic scale">
+                <i data-icon="sliders-horizontal"></i>
+                <select id="gain" aria-label="Amplitude gain">
+                  <option value="1">Auto scale</option>
+                  <option value="0.25">¼× gain</option>
+                  <option value="0.5">½× gain</option>
+                  <option value="2">2× gain</option>
+                  <option value="4">4× gain</option></select
+                ><i data-icon="chevron-down"></i>
+              </label>
+            </div>
           </div>
-          <div class="scalp" id="scalpBox">
-            <canvas id="map" aria-label="Voltage across standard electrode positions at the playhead"></canvas>
-            <div class="tip" id="mapTip" hidden></div>
+          <div id="signal" class="signal">
+            <canvas
+              id="traces"
+              tabindex="0"
+              aria-label="Signals and event intervals. Click to position the playhead or use the left and right arrows."
+              aria-describedby="traceDescription"
+            ></canvas>
+            <div class="sr" id="traceDescription"></div>
+            <div id="traceLabels" class="trace-labels"></div>
+            <div id="cursor" hidden><span></span></div>
+            <div id="hover" hidden></div>
           </div>
-          <div class="colorbar" id="colorbar"><span id="low"></span><span class="gradient"></span><span id="high"></span></div>
-          <span id="mapCaption"></span>
+          <section class="transport" aria-label="Playback">
+            <div class="transport-keys">
+              <button id="prev" class="icon" aria-label="Previous annotation" title="Previous annotation ([)">
+                <i data-icon="skip-back"></i>
+              </button>
+              <button id="play" aria-label="Play" title="Play or pause (Space)"><i data-icon="play"></i></button>
+              <button id="next" class="icon" aria-label="Next annotation" title="Next annotation (])">
+                <i data-icon="skip-forward"></i>
+              </button>
+            </div>
+            <div class="elapsed">
+              <button id="jump" title="Jump to a time (J)" aria-label="Jump to time">00:00.000</button>
+              <span id="duration"></span>
+            </div>
+            <div class="timeline">
+              <canvas id="overview" aria-hidden="true"></canvas>
+              <input
+                id="seek"
+                type="range"
+                aria-label="Playhead position in recording"
+                min="0"
+                max="1"
+                step="0.001"
+                value="0"
+              />
+            </div>
+            <label class="control speed" title="Playback speed">
+              <select id="speed" aria-label="Playback speed">
+                <option value="0.25">¼×</option>
+                <option value="0.5">½×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option></select
+              ><i data-icon="chevron-down"></i>
+            </label>
+            <button
+              id="loop"
+              class="icon"
+              aria-label="Loop visible window"
+              aria-pressed="false"
+              title="Loop the visible window (L)"
+            >
+              <i data-icon="repeat"></i>
+            </button>
+          </section>
+          <div id="busy" role="status">
+            <span class="spinner"></span><span id="busyText">Loading signal…</span>
+          </div>
+          <div id="failure" hidden role="alert">
+            <strong>Signal unavailable</strong>
+            <p></p>
+            <div>
+              <button class="outline" id="retry">Try again</button
+              ><button class="primary" id="choose">Browse scans</button>
+            </div>
+          </div>
         </section>
-        <section class="panel events-panel">
-          <div class="panel-head">
-            <h2>Annotations <span id="eventCount"></span></h2>
-            <button id="filter" class="icon" aria-label="Filter annotations" title="Filter annotations"><i data-icon="list-filter"></i></button>
-          </div>
-          <div id="eventFilters" hidden><select id="eventFilter" aria-label="Annotation type"></select></div>
-          <div id="events" role="list" aria-label="Annotation timeline" tabindex="0"></div>
-        </section>
-      </aside>
-    </div>
-  </main>
-  <footer class="wrap">
-    <span><span class="dot"></span><span id="footerStatus">Connecting to brain_db</span></span>
-    <span class="principle">Source annotations <span>·</span> Research use</span>
-    <button class="text" id="shortcuts"><i data-icon="keyboard"></i>Shortcuts</button>
-  </footer>
-  <dialog id="library" aria-labelledby="browseTitle" class="wide">
-    <div class="dialog-head"><h2 id="browseTitle">Browse scans</h2><button class="icon close" aria-label="Close scan browser"><i data-icon="x"></i></button></div>
-    <div class="find"><i data-icon="search"></i><input id="search" type="search" autofocus placeholder="Search by dataset, scan number or activity" aria-label="Find scans"></div>
-    <div class="filters">
-      <select id="dataset" aria-label="Filter by dataset"><option value="">All datasets</option></select>
-      <select id="task" aria-label="Filter by annotation"><option value="">All annotations</option></select>
-      <span id="resultsCount" role="status"></span>
-    </div>
-    <div id="results"></div>
-    <div id="pages"><button class="icon" id="backPage" aria-label="Previous page"><i data-icon="chevron-left"></i></button><span id="page"></span><button class="icon" id="nextPage" aria-label="Next page"><i data-icon="chevron-right"></i></button></div>
-  </dialog>
-  <dialog id="channelPicker" class="wide" aria-labelledby="channelsTitle">
-    <div class="dialog-head"><h2 id="channelsTitle">Choose channels</h2><button class="icon close" aria-label="Close channel selection"><i data-icon="x"></i></button></div>
-    <div class="find"><i data-icon="search"></i><input id="channelSearch" type="search" autofocus aria-label="Search channels" placeholder="Filter by electrode, channel type or unit"></div>
-    <div class="presets">
-      <button class="control" id="defaultSet">Default</button><button class="control" id="clear">Clear</button>
-      <span id="channelCount" role="status"></span>
-    </div>
-    <div id="channelList"></div>
-    <div class="dialog-buttons"><button class="outline close">Cancel</button><button class="primary" id="apply">Apply selection</button></div>
-  </dialog>
-  <dialog id="details" aria-labelledby="detailsTitle">
-    <div class="dialog-head"><h2 id="detailsTitle"></h2><button class="icon close" aria-label="Close panel"><i data-icon="x"></i></button></div>
-    <div id="description"></div>
-  </dialog>
-  <dialog id="jumpTo" aria-labelledby="jumpTitle">
-    <div class="dialog-head"><h2 id="jumpTitle">Go to time</h2><button class="icon close" aria-label="Close time entry"><i data-icon="x"></i></button></div>
-    <form id="timeForm"><label for="time">Enter elapsed seconds or HH:MM:SS.sss</label><input id="time" type="text" autofocus required autocomplete="off"><div id="invalidTime" role="status"></div><button class="primary">Go to time</button></form>
-  </dialog>
-  <div id="notice" role="status" hidden></div>
-</body>
+        <aside>
+          <section class="panel scalp-panel">
+            <div class="panel-head">
+              <h2 id="spatial">Scalp potential</h2>
+              <button
+                class="icon"
+                id="mapInfo"
+                aria-label="About this visualization"
+                title="How to read this view"
+              >
+                <i data-icon="info"></i>
+              </button>
+            </div>
+            <div class="scalp" id="scalpBox">
+              <canvas id="map" aria-label="Voltage across standard electrode positions at the playhead"></canvas>
+              <div class="tip" id="mapTip" hidden></div>
+            </div>
+            <div class="colorbar" id="colorbar">
+              <span id="low"></span><span class="gradient"></span><span id="high"></span>
+            </div>
+            <span id="mapCaption"></span>
+          </section>
+          <section class="panel events-panel">
+            <div class="panel-head">
+              <h2>Annotations <span id="eventCount"></span></h2>
+              <button id="filter" class="icon" aria-label="Filter annotations" title="Filter annotations">
+                <i data-icon="list-filter"></i>
+              </button>
+            </div>
+            <div id="eventFilters" hidden><select id="eventFilter" aria-label="Annotation type"></select></div>
+            <div id="events" role="list" aria-label="Annotation timeline" tabindex="0"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <footer class="wrap">
+      <span><span class="dot"></span><span id="footerStatus">Connecting to brain_db</span></span>
+      <span class="principle">Source annotations <span>·</span> Research use</span>
+      <button class="text" id="shortcuts"><i data-icon="keyboard"></i>Shortcuts</button>
+    </footer>
+    <dialog id="library" aria-labelledby="browseTitle" class="wide">
+      <div class="dialog-head">
+        <h2 id="browseTitle">Browse scans</h2>
+        <button class="icon close" aria-label="Close scan browser"><i data-icon="x"></i></button>
+      </div>
+      <div class="find">
+        <i data-icon="search"></i
+        ><input
+          id="search"
+          type="search"
+          autofocus
+          placeholder="Search by dataset, scan number or activity"
+          aria-label="Find scans"
+        />
+      </div>
+      <div class="filters">
+        <select id="dataset" aria-label="Filter by dataset">
+          <option value="">All datasets</option>
+        </select>
+        <select id="task" aria-label="Filter by annotation">
+          <option value="">All annotations</option>
+        </select>
+        <select id="sort" aria-label="Sort scans">
+          <option value="featured">Explore datasets</option>
+          <option value="number">Scan number</option>
+          <option value="events">Most annotations</option>
+          <option value="time">Longest first</option>
+        </select>
+        <span id="resultsCount" role="status"></span>
+      </div>
+      <div id="results"></div>
+      <div id="pages">
+        <button class="icon" id="backPage" aria-label="Previous page"><i data-icon="chevron-left"></i></button
+        ><span id="page"></span
+        ><button class="icon" id="nextPage" aria-label="Next page"><i data-icon="chevron-right"></i></button>
+      </div>
+    </dialog>
+    <dialog id="channelPicker" class="wide" aria-labelledby="channelsTitle">
+      <div class="dialog-head">
+        <h2 id="channelsTitle">Choose channels</h2>
+        <button class="icon close" aria-label="Close channel selection"><i data-icon="x"></i></button>
+      </div>
+      <div class="find">
+        <i data-icon="search"></i
+        ><input
+          id="channelSearch"
+          type="search"
+          autofocus
+          aria-label="Search channels"
+          placeholder="Filter by electrode, channel type or unit"
+        />
+      </div>
+      <div class="presets">
+        <button class="control" id="defaultSet">Default</button><button class="control" id="clear">Clear</button>
+        <span id="channelCount" role="status"></span>
+      </div>
+      <div id="channelList"></div>
+      <div class="dialog-buttons">
+        <button class="outline close">Cancel</button><button class="primary" id="apply">Apply selection</button>
+      </div>
+    </dialog>
+    <dialog id="details" aria-labelledby="detailsTitle">
+      <div class="dialog-head">
+        <h2 id="detailsTitle"></h2>
+        <button class="icon close" aria-label="Close panel"><i data-icon="x"></i></button>
+      </div>
+      <div id="description"></div>
+    </dialog>
+    <dialog id="jumpTo" aria-labelledby="jumpTitle">
+      <div class="dialog-head">
+        <h2 id="jumpTitle">Go to time</h2>
+        <button class="icon close" aria-label="Close time entry"><i data-icon="x"></i></button>
+      </div>
+      <form id="timeForm">
+        <label for="time">Enter elapsed seconds or HH:MM:SS.sss</label
+        ><input id="time" type="text" autofocus required autocomplete="off" />
+        <div id="invalidTime" role="status"></div>
+        <button class="primary">Go to time</button>
+      </form>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+  </body>
 </html>
