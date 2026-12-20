@@ -63,7 +63,7 @@ def ingest(
     return stats
 
 
-def main(dataset, pattern, reader):
+def main(dataset, pattern, reader, *, subset_download=None):
     os.umask(0o077)
     source = (
         f"Request access at {ACCESS[dataset]} and place authorized files in the input directory."
@@ -81,6 +81,11 @@ def main(dataset, pattern, reader):
             "Use the same key for repeat imports. Keep credentials outside the repository."
         ),
     )
+    if subset_download:
+        parser.add_argument(
+            "--kaggle-subset", action="store_true",
+            help="select the 12-file DEAP mirror only if authorized (licence unknown)",
+        )
     parser.add_argument(
         "--data-dir",
         type=Path,
@@ -109,6 +114,15 @@ def main(dataset, pattern, reader):
     )
     parser.add_argument("--input-file", type=Path, help="test exactly one source file")
     args = parser.parse_args()
+    subset = subset_download and args.kaggle_subset
+    if subset:
+        if args.sample:
+            parser.error("The Kaggle mirror comes as a single 12-file archive")
+        if args.input_file:
+            parser.error("Omit --input-file when selecting the complete Kaggle subset")
+        if args.upload and args.release != "kaggle-harshilgupta28-v1-subset":
+            parser.error("Use --release kaggle-harshilgupta28-v1-subset for this partial mirror")
+        args.data_dir = args.data_dir / "kaggle-harshilgupta28-v1-subset"
     if args.limit_files is not None and args.limit_files < 1:
         parser.error("Use a positive --limit-files value")
     if args.sample and not (args.download or args.download_only):
@@ -140,7 +154,10 @@ def main(dataset, pattern, reader):
     download_s = None
     if args.download or args.download_only:
         t = time.monotonic()
-        download(dataset, args.data_dir, args.sample)
+        if subset:
+            subset_download(args.data_dir)
+        else:
+            download(dataset, args.data_dir, args.sample)
         download_s = round(time.monotonic() - t, 3)
         if args.download_only:
             return
@@ -148,6 +165,7 @@ def main(dataset, pattern, reader):
         p
         for p in args.data_dir.rglob("*")
         if p.is_file() and re.fullmatch(pattern, p.name, re.IGNORECASE)
+        and (subset or "kaggle-harshilgupta28-v1-subset" not in p.relative_to(args.data_dir).parts)
     )
     if args.input_file:
         if not args.input_file.is_file() or not re.fullmatch(
@@ -163,7 +181,7 @@ def main(dataset, pattern, reader):
             mode="upload" if args.upload else "preview",
             download_s=download_s,
             scope="subset"
-            if args.limit_files or args.input_file or args.sample
+            if args.limit_files or args.input_file or args.sample or subset
             else "local-files",
         )
         stats = ingest(

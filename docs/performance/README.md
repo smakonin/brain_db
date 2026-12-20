@@ -29,7 +29,7 @@ The [post-import SELECT benchmark](../../query_performance.py) is deferred until
 | BCIC IV-4 | sub1_comp.mat | [ECoG and glove channels](benchmarks/BCICIV_4.png) |
 | EEGMMI | S001R04.edf | [Left and right hand imagery](benchmarks/EEGMMI.png) |
 | CHB-MIT | chb01_03.edf with seizure summary | [Seizure recording](benchmarks/CHB-MIT.png) |
-| DEAP | Authorized preprocessed MATLAB file required | [DEAP](benchmarks/DEAP.png) |
+| DEAP | Authorized preprocessed MATLAB or supported .dat file required | [DEAP](benchmarks/DEAP.png) |
 | SEED | Authorized trial matrices and labels required | [SEED](benchmarks/SEED.png) |
 | Sleep-EDF | SC4001E0-PSG.edf with SC4001EC-Hypnogram.edf | [Sleep stages](benchmarks/Sleep-EDF.png) |
 | TUEG | Authorized EDF file required | [Clinical EEG](benchmarks/TUEG.png) |

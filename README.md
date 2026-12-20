@@ -189,11 +189,24 @@ Obtain permission first. The scripts stop with an access link when asked to down
 
 | Directory | Required source files |
 |---|---|
-| [DEAP](https://www.eecs.qmul.ac.uk/mmv/datasets/deap/) | Preprocessed MATLAB s01.mat etc. with data and labels. Python pickle files are unsupported. |
+| [DEAP](https://research.utwente.nl/en/publications/deap-a-database-for-emotion-analysis-using-physiological-signals/) | Preprocessed MATLAB files such as s01.mat or the supported numeric layout of the original Python .dat files. Supply only one encoding per participant. The reader never executes a pickle. |
 | [SEED](https://bcmi.sjtu.edu.cn/home/seed/downloads.html) | Original SEED preprocessed EEG trial files, e.g. 1_20131027.mat, and label.mat in the same directory. Supply all sessions together. |
 | [DREAMER](https://zenodo.org/records/546113) | DREAMER.mat with baseline, stimuli, EEG, ECG and ratings. |
 | [TUEG](https://isip.piconepress.com/projects/nedc/html/tuh_eeg/index.shtml) | Temple EDF waveform tree with subject_session_trial file stems. Clinical narratives and free-text annotations are excluded. |
 | [TUSZ](https://isip.piconepress.com/projects/nedc/html/tuh_eeg/index.shtml) | Temple EDF with matching .csv and/or .csv_bi seizure annotations. Annotation layers remain separate. Earlier LBL/TSE-only distributions need conversion. |
+
+### Partial DEAP mirror
+
+The [Kaggle mirror](https://www.kaggle.com/datasets/harshilgupta28/deap-dataset) lists 12 of 32 participants and an unknown licence. Confirm permission for your intended access and sharing before use. The mirror is opt-in. It has its own subdirectory and release identifier. The normal directory scan excludes that subdirectory. The .dat reader checks the fixed array descriptors, lengths, rating range and trailer. It rejects unfamiliar layouts.
+
+```bash
+python load_deap.py --kaggle-subset --download-only
+python load_deap.py --kaggle-subset --upload --release kaggle-harshilgupta28-v1-subset --policy /path/to/approved-policy.json
+```
+
+This subset can produce 480 trials. Keep it separate from results for the full collection and avoid double counting participants across releases.
+
+### Use policy
 
 Example policy structure. Replace the null fields with documented terms when available. Missing terms do not establish permission.
 

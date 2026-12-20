@@ -26,7 +26,7 @@ PHYSIO = {
 }
 TUH = "https://isip.piconepress.com/projects/nedc/html/tuh_eeg/index.shtml"
 ACCESS = {
-    "DEAP": "https://www.eecs.qmul.ac.uk/mmv/datasets/deap/",
+    "DEAP": "https://research.utwente.nl/en/publications/deap-a-database-for-emotion-analysis-using-physiological-signals/",
     "DREAMER": "https://zenodo.org/records/546113",
     "SEED": "https://bcmi.sjtu.edu.cn/home/seed/downloads.html",
     "TUEG": TUH,
