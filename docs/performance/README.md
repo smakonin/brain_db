@@ -18,7 +18,7 @@ The data are useful for checking that the loaders preserve different channel cou
 
 ## Inputs and measurement status
 
-Run the [live inventory query](status.sql) in a MariaDB viewer to see all 15 collections, including those without a committed recording. Its targets apply to the documented distributions. A count alone cannot establish that the correct files were imported.
+Run the [live inventory query](status.sql) in a MariaDB viewer to see all 15 collections, including those without a committed recording. The percentage uses committed recordings and stays blank when the target is unknown. For OpenBMI release `100542`, 54 participants, two sessions and three tasks give 324 files. Training and test each contribute a task segment and two rest periods, giving a target of 1,944 recordings. Check the source manifest before treating a matching count as complete.
 
 The [post-import SELECT benchmark](../../query_performance.py) is deferred until the planned collections are loaded and reconciled. See the [full database protocol](../../README.md#benchmark-selects-after-the-complete-import) for its expected inventory, queries and timing definitions. The pilot query timings below describe a different workload.
 

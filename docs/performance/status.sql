@@ -1,6 +1,8 @@
 -- Run in the MariaDB viewer. Returns counts for all fifteen collections,
 -- including ones with no committed recordings. No schema changes.
 -- Count matches are a progress check. Reconcile the source manifests separately.
+-- OpenBMI 100542 expects 54 participants x 2 sessions x 3 tasks = 324 files.
+-- Count train and test plus pre-rest and post-rest for each split (6 per file).
 WITH planned (seq, acronym, target_recordings) AS (
     SELECT 1, 'BCICIV_1', 14
     UNION ALL SELECT 2, 'BCICIV_2a', 18
@@ -28,8 +30,12 @@ WITH planned (seq, acronym, target_recordings) AS (
     SELECT p.seq, p.acronym, i.version,
            COALESCE(i.subject_codes, 0) AS subject_codes,
            COALESCE(i.recordings, 0) AS recordings,
-           CASE WHEN p.acronym = 'DEAP' AND i.version = 'kaggle-harshilgupta28-v1-subset'
-                THEN 480 ELSE p.target_recordings END AS target
+           CASE
+               WHEN p.acronym = 'DEAP' AND i.version = 'kaggle-harshilgupta28-v1-subset'
+                   THEN 480
+               WHEN p.acronym = 'OpenBMI' AND i.version = '100542' THEN 1944
+               ELSE p.target_recordings
+           END AS target
     FROM planned p LEFT JOIN inventory i ON i.acronym = p.acronym
 )
 SELECT acronym, version, subject_codes, recordings, target,
@@ -38,5 +44,6 @@ SELECT acronym, version, subject_codes, recordings, target,
             WHEN recordings < target THEN 'Partial'
             WHEN recordings > target THEN 'Review count'
             WHEN acronym = 'DEAP' THEN 'Subset count reached'
-            ELSE 'Target count reached' END AS import_status
+            ELSE 'Target count reached' END AS import_status,
+       ROUND(100.0 * recordings / NULLIF(target, 0), 1) AS percent_of_target
 FROM progress ORDER BY seq, version;
