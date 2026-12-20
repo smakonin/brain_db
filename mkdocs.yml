@@ -59,6 +59,7 @@ nav:
   - Data management:
     - Install and load: server.md
     - All 15 loaders: loaders.md
+    - Check upload status: status/index.md
     - Database structure: schema.md
     - Performance: performance.md
     - Dataset benchmarks: benchmarks.md

@@ -46,6 +46,29 @@ for i,name in enumerate(names):
         example=command+" --check-access\n"+command+" --estimate\n"+command+" --download-only"
     loaders.append(f"### {name}\n\nInput directory — datasets/{name}/\n\n```bash\n{command} --help\n{example}\n```")
 page("loaders","\n\n".join(loaders))
+status_sql = root / "docs" / "performance" / "status.sql"
+(guide / "status").mkdir(exist_ok=True)
+shutil.copyfile(status_sql, guide / "status" / "status.sql")
+page("status/index", """# Check upload status
+
+Run this read-only query in your MariaDB client to see the latest committed recordings for all 15 datasets. The documentation site has no connection to your database.
+
+[Download status.sql](status.sql){ download="status.sql" }
+
+1. Connect to the server that hosts `brain_db` using an account with read access.
+2. Open the downloaded file in your SQL editor or copy the query below. Execute the entire statement.
+3. Run it again to refresh the counts. If your client keeps transactions open, use a fresh read connection to see new commits.
+
+## Read the results
+
+Each row shows the dataset, release, subject count, committed recordings, target and progress. A blank percentage means the target is unknown. A matching count still needs a source manifest check.
+
+For OpenBMI release `100542`, the expected 324 files each contain training and test data with a rest segment before and after each. That gives 1,944 recordings. For the 12-participant DEAP subset, 100% means all 480 trials in that subset.
+
+## Inventory query
+
+```{ .sql .copy }
+""" + status_sql.read_text().rstrip() + "\n```\n")
 for name in ["brain_db_erd.pdf","brain_db_erd.png","brain_db_erd.tex","performance-note.pdf","pilot/performance.csv","pilot/performance.tex"]:
     (guide/name).parent.mkdir(exist_ok=True)
     shutil.copyfile(root/"docs"/name if name.startswith("brain_db_erd.") else root/"docs/performance"/name,guide/name)
