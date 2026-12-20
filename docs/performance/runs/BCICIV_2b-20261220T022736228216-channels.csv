@@ -1,0 +1,7 @@
+ordinal,original,mapped,type,fs_hz,unit,gain,offset
+0,EEG:C3,C3,EEG,250.0,V,1.0,0.0
+1,EEG:Cz,Cz,EEG,250.0,V,1.0,0.0
+2,EEG:C4,C4,EEG,250.0,V,1.0,0.0
+3,EOG:ch01,EOG:ch01,EOG,250.0,V,1.0,0.0
+4,EOG:ch02,EOG:ch02,EOG,250.0,V,1.0,0.0
+5,EOG:ch03,EOG:ch03,EOG,250.0,V,1.0,0.0

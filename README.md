@@ -2,12 +2,12 @@
 
 Store multichannel EEG, MEG, ECoG and auxiliary signals in MariaDB. Each of the 15 datasets has its own Python script. Run the script to download public files, validate a local recording or import the data. The scripts never download or upload data when you clone the repository.
 
-[Database diagram (PDF)](docs/brain_db_erd.pdf) · [LaTeX source](docs/brain_db_erd.tex) · [SQL schema](brain_db.sql) · [Performance pilot](docs/performance-note.pdf)
+[Database diagram (PDF)](docs/brain_db_erd.pdf) · [LaTeX source](docs/brain_db_erd.tex) · [SQL schema](brain_db.sql) · [Performance report](docs/performance/) · [Import benchmarks](docs/performance/benchmarks/benchmarks.pdf) · [Two-file pilot](docs/performance/performance-note.pdf)
 
 The canonical schema has 14 unprefixed tables. Each recording belongs to a dataset release, a pseudonymous subject and a use policy. Channels have independent sampling rates, calibration and units. The signal store retains the reader's numeric representation in compressed blocks. Event times are relative to recording start. An unknown class remains unknown.
 
 
-[Search the documentation](https://smakonin.github.io/brain_db/) · [Python API](https://smakonin.github.io/brain_db/api/) · [Train and test](https://smakonin.github.io/brain_db/training/) · [MIT licence](LICENSE)
+[Search the documentation](https://makonin.com/brain_db/) · [Python API](https://makonin.com/brain_db/api/) · [Train and test](https://makonin.com/brain_db/training/) · [MIT licence](LICENSE)
 
 ## Read an existing database
 
@@ -280,9 +280,11 @@ cat "$out/performance.csv"
 )
 ```
 
-Use a new report directory and fresh databases for each benchmark. Hold the input manifest, software, hardware, server configuration, cache conditions and background work constant. For full-corpus measurements omit --input-file and confirm the local source inventory first. The tool groups repeated runs, rejects previews, skipped rows and nonempty starting databases, and writes performance.csv and performance.tex. The LaTeX file is a tabular fragment for a two-column figure or table. The [example CSV](docs/pilot/performance.csv) and [example LaTeX](docs/pilot/performance.tex) cover one recording per dataset.
+Use a new report directory and fresh databases for each benchmark. Hold the input manifest, software, hardware, server configuration, cache conditions and background work constant. For full-corpus measurements omit --input-file and confirm the local source inventory first. The tool groups repeated runs, rejects previews, skipped rows and nonempty starting databases, and writes performance.csv and performance.tex. The LaTeX file is a tabular fragment for a two-column figure or table. The [example CSV](docs/performance/pilot/performance.csv) and [example LaTeX](docs/performance/pilot/performance.tex) cover one recording per dataset.
 
 Database size is an estimate of allocated data plus index bytes over all 14 tables from information_schema.TABLES. It includes empty-table overhead and excludes server logs, backups and raw files. The growth field subtracts the pre-import allocation. On a shared schema these metrics reflect the entire schema. --analyze refreshes statistics outside the measured load interval. Load time includes reader startup, source hashing, decoding, compression, inserts and commits. It excludes network download, schema setup, the post-load query and report generation. Concurrent downloads, cache state and storage contention can affect the results.
+
+Run `python benchmark_pages.py reports/your-pilot docs/performance/benchmarks` to generate an overview and 15 dataset pages from a folder of benchmark reports. Compile the resulting `benchmarks.tex` with XeLaTeX. Unmeasured entries remain blank. The [illustrated performance guide](https://makonin.com/brain_db/benchmarks/) links each dataset to its individual results.
 
 ## 9. Maintain the schema and test the readers
 

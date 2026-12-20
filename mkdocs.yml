@@ -1,6 +1,6 @@
 site_name: brain_db
 site_description: Query EEG recordings and prepare labelled data for machine learning
-site_url: https://smakonin.github.io/brain_db/
+site_url: https://makonin.com/brain_db/
 repo_url: https://github.com/smakonin/brain_db
 repo_name: smakonin/brain_db
 docs_dir: guide
@@ -59,6 +59,7 @@ nav:
     - All 15 loaders: loaders.md
     - Schema and SQL: schema.md
     - Performance: performance.md
+    - Dataset benchmarks: benchmarks.md
   - Help:
     - Troubleshooting: help.md
     - Licence and data access: licence.md

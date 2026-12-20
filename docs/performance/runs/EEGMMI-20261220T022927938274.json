@@ -1,0 +1,55 @@
+{
+  "recordings": 1,
+  "skipped": 0,
+  "events": 30,
+  "values": 1280000,
+  "dataset": "EEGMMI",
+  "seconds": 8.055078,
+  "primary_files": 1,
+  "release": "1.0.0",
+  "engine": "mysql",
+  "server_version": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+  "python": "3.12.3",
+  "created_utc": "2026-12-20T02:29:27.938087+00:00",
+  "subject_codes": 1,
+  "input_files": 1,
+  "source_bytes": 2596896,
+  "min_channels": 64,
+  "max_channels": 64,
+  "rates_hz": [
+    160.0
+  ],
+  "duration_s": 125.0,
+  "values_per_s": 158906,
+  "initial_recordings": 0,
+  "data_bytes": 2850816,
+  "index_bytes": 212992,
+  "allocated_bytes": 3063808,
+  "analyzed": true,
+  "growth_bytes": 2621440,
+  "query_ms": 0.9085,
+  "query_trials_ms": [
+    0.9708269499242306,
+    0.8966660825535655,
+    0.9084759512916207,
+    0.8698300225660205,
+    0.924531021155417
+  ],
+  "query_result": [
+    {
+      "label": "MI:left",
+      "count": 8
+    },
+    {
+      "label": "MI:right",
+      "count": 7
+    },
+    {
+      "label": "rest",
+      "count": 15
+    }
+  ],
+  "mode": "upload",
+  "download_s": null,
+  "scope": "subset"
+}

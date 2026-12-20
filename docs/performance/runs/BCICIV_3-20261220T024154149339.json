@@ -1,0 +1,64 @@
+{
+  "recordings": 234,
+  "skipped": 0,
+  "events": 234,
+  "values": 936000,
+  "dataset": "BCICIV_3",
+  "source_manifest": "f9b456e69206336b59f0084e5fab37b383209b87fe43a4eda0bc958d82856a92",
+  "seconds": 47.688151,
+  "primary_files": 1,
+  "release": "original",
+  "engine": "mysql",
+  "server_version": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+  "python": "3.12.3",
+  "created_utc": "2026-12-20T02:41:54.148968+00:00",
+  "subject_codes": 1,
+  "input_files": 1,
+  "source_bytes": 7494400,
+  "min_channels": 10,
+  "max_channels": 10,
+  "rates_hz": [
+    400.0
+  ],
+  "duration_s": 234.0,
+  "values_per_s": 19628,
+  "initial_recordings": 0,
+  "data_bytes": 15155200,
+  "index_bytes": 245760,
+  "allocated_bytes": 15400960,
+  "analyzed": true,
+  "growth_bytes": 14958592,
+  "query_ms": 2.5981,
+  "query_trials_ms": [
+    2.6888359570875764,
+    2.5981030194088817,
+    2.4765169946476817,
+    2.4906330509111285,
+    2.7161750476807356
+  ],
+  "query_result": [
+    {
+      "label": null,
+      "count": 74
+    },
+    {
+      "label": "1 - right",
+      "count": 40
+    },
+    {
+      "label": "2 - forward",
+      "count": 40
+    },
+    {
+      "label": "3 - left",
+      "count": 40
+    },
+    {
+      "label": "4 - backward",
+      "count": 40
+    }
+  ],
+  "mode": "upload",
+  "download_s": null,
+  "scope": "subset"
+}

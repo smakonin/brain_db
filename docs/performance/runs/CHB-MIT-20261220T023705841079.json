@@ -1,0 +1,48 @@
+{
+  "recordings": 1,
+  "skipped": 0,
+  "events": 1,
+  "values": 21196800,
+  "dataset": "CHB-MIT",
+  "source_manifest": "482181d7fdf9a06bcfba439bf9d241788f70416e179218075579fca0cbdfe09d",
+  "seconds": 45.931201,
+  "primary_files": 1,
+  "release": "1.0.0",
+  "engine": "mysql",
+  "server_version": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+  "python": "3.12.3",
+  "created_utc": "2026-12-20T02:37:05.840607+00:00",
+  "subject_codes": 1,
+  "input_files": 2,
+  "source_bytes": 42405099,
+  "min_channels": 23,
+  "max_channels": 23,
+  "rates_hz": [
+    256.0
+  ],
+  "duration_s": 3600.0,
+  "values_per_s": 461490,
+  "initial_recordings": 0,
+  "data_bytes": 43745280,
+  "index_bytes": 212992,
+  "allocated_bytes": 43958272,
+  "analyzed": true,
+  "growth_bytes": 43515904,
+  "query_ms": 0.8944,
+  "query_trials_ms": [
+    1.2359650572761893,
+    0.5672359839081764,
+    0.6427210755646229,
+    0.8944090222939849,
+    0.9181529749184847
+  ],
+  "query_result": [
+    {
+      "label": "seizure",
+      "count": 1
+    }
+  ],
+  "mode": "upload",
+  "download_s": null,
+  "scope": "subset"
+}

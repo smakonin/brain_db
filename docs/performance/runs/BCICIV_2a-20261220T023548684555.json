@@ -1,0 +1,76 @@
+{
+  "recordings": 1,
+  "skipped": 0,
+  "events": 603,
+  "values": 16813200,
+  "dataset": "BCICIV_2a",
+  "source_manifest": "a500e4966073537892c5961909d1917a002bd9c1e1c3d3b581eb22ac81a4bc93",
+  "seconds": 36.81827,
+  "primary_files": 1,
+  "release": "original",
+  "engine": "mysql",
+  "server_version": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+  "python": "3.12.3",
+  "created_utc": "2026-12-20T02:35:48.684153+00:00",
+  "subject_codes": 1,
+  "input_files": 1,
+  "source_bytes": 33640300,
+  "min_channels": 25,
+  "max_channels": 25,
+  "rates_hz": [
+    250.0
+  ],
+  "duration_s": 2690.112,
+  "values_per_s": 456654,
+  "initial_recordings": 0,
+  "data_bytes": 50085888,
+  "index_bytes": 212992,
+  "allocated_bytes": 50298880,
+  "analyzed": true,
+  "growth_bytes": 49856512,
+  "query_ms": 6.7144,
+  "query_trials_ms": [
+    11.262185988016427,
+    6.714415969327092,
+    5.181491957046092,
+    6.211424944922328,
+    8.42806906439364
+  ],
+  "query_result": [
+    {
+      "label": null,
+      "count": 3
+    },
+    {
+      "label": "artifact",
+      "count": 15
+    },
+    {
+      "label": "MI:feet",
+      "count": 72
+    },
+    {
+      "label": "MI:left",
+      "count": 72
+    },
+    {
+      "label": "MI:right",
+      "count": 72
+    },
+    {
+      "label": "MI:tongue",
+      "count": 72
+    },
+    {
+      "label": "run_start",
+      "count": 9
+    },
+    {
+      "label": "trial_start",
+      "count": 288
+    }
+  ],
+  "mode": "upload",
+  "download_s": null,
+  "scope": "subset"
+}

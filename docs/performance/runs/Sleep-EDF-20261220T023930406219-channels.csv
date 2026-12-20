@@ -1,0 +1,8 @@
+ordinal,original,mapped,type,fs_hz,unit,gain,offset
+0,EEG Fpz-Cz,EEG Fpz-Cz,EEG,100.0,uV,0.09377289377289377,0.04688644688644672
+1,EEG Pz-Oz,EEG Pz-Oz,EEG,100.0,uV,0.09597069597069598,-0.45201465201463975
+2,EOG horizontal,EOG horizontal,EOG,100.0,uV,0.4927960927960928,0.2463980463980988
+3,Resp oro-nasal,Resp oro-nasal,RESP,1.0,,1.0,0.0
+4,EMG submental,EMG submental,EMG,1.0,uV,0.002,0.0
+5,Temp rectal,Temp rectal,TEMP,1.0,DegC,0.001075268817204301,37.06344086021505
+6,Event marker,Event marker,EVENT,1.0,,1.0,0.0

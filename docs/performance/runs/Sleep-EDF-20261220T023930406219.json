@@ -1,0 +1,73 @@
+{
+  "recordings": 1,
+  "skipped": 0,
+  "events": 154,
+  "values": 24168000,
+  "dataset": "Sleep-EDF",
+  "source_manifest": "80045742330752bdfbbfb01b3177e9f9759382f60e55ea290ad2b48481e1dfba",
+  "seconds": 88.051306,
+  "primary_files": 1,
+  "release": "1.0.0",
+  "engine": "mysql",
+  "server_version": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+  "python": "3.12.3",
+  "created_utc": "2026-12-20T02:39:30.406108+00:00",
+  "subject_codes": 1,
+  "input_files": 2,
+  "source_bytes": 48342668,
+  "min_channels": 7,
+  "max_channels": 7,
+  "rates_hz": [
+    1.0,
+    100.0
+  ],
+  "duration_s": 79500.0,
+  "values_per_s": 274476,
+  "initial_recordings": 0,
+  "data_bytes": 47939584,
+  "index_bytes": 212992,
+  "allocated_bytes": 48152576,
+  "analyzed": true,
+  "growth_bytes": 47710208,
+  "query_ms": 0.5379,
+  "query_trials_ms": [
+    0.7202160777524114,
+    0.5355499451979995,
+    0.5682130577042699,
+    0.5337320035323501,
+    0.5379050271585584
+  ],
+  "query_result": [
+    {
+      "label": "Sleep stage 1",
+      "count": 24
+    },
+    {
+      "label": "Sleep stage 2",
+      "count": 40
+    },
+    {
+      "label": "Sleep stage 3",
+      "count": 48
+    },
+    {
+      "label": "Sleep stage 4",
+      "count": 23
+    },
+    {
+      "label": "Sleep stage ?",
+      "count": 1
+    },
+    {
+      "label": "Sleep stage R",
+      "count": 6
+    },
+    {
+      "label": "Sleep stage W",
+      "count": 12
+    }
+  ],
+  "mode": "upload",
+  "download_s": null,
+  "scope": "subset"
+}

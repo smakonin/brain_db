@@ -1,0 +1,67 @@
+{
+  "recordings": 1,
+  "skipped": 0,
+  "events": 271,
+  "values": 3628818,
+  "dataset": "BCICIV_2b",
+  "seconds": 12.207495,
+  "primary_files": 1,
+  "release": "original",
+  "engine": "mysql",
+  "server_version": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+  "python": "3.12.3",
+  "created_utc": "2026-12-20T02:28:58.761025+00:00",
+  "subject_codes": 1,
+  "input_files": 1,
+  "source_bytes": 7262688,
+  "min_channels": 6,
+  "max_channels": 6,
+  "rates_hz": [
+    250.0
+  ],
+  "duration_s": 2419.212,
+  "values_per_s": 297261,
+  "initial_recordings": 0,
+  "data_bytes": 14385152,
+  "index_bytes": 212992,
+  "allocated_bytes": 14598144,
+  "analyzed": true,
+  "growth_bytes": 14155776,
+  "query_ms": 2.3918,
+  "query_trials_ms": [
+    2.4886010214686394,
+    2.2050769766792655,
+    2.3917549988254905,
+    2.372520975768566,
+    2.4039269192144275
+  ],
+  "query_result": [
+    {
+      "label": null,
+      "count": 6
+    },
+    {
+      "label": "artifact",
+      "count": 18
+    },
+    {
+      "label": "MI:left",
+      "count": 60
+    },
+    {
+      "label": "MI:right",
+      "count": 60
+    },
+    {
+      "label": "run_start",
+      "count": 7
+    },
+    {
+      "label": "trial_start",
+      "count": 120
+    }
+  ],
+  "mode": "upload",
+  "download_s": null,
+  "scope": "subset"
+}

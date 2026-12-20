@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=8.5in,paperheight=6.5in,margin=0.55in]{geometry}
+\usepackage{fontspec,graphicx,xcolor,booktabs}
+\setmainfont{Times New Roman}
+\definecolor{navy}{HTML}{152E44}
+\definecolor{teal}{HTML}{006861}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\heading}[2]{{\color{teal}\bfseries BRAIN\_DB \quad / \quad IMPORT BENCHMARK \hfill #1}\par
+{\color{navy}\fontsize{19}{22}\selectfont\bfseries #2}\par}
+\newcommand{\topic}[1]{\par{\color{navy}\bfseries #1}\par}
+\begin{document}
+\heading{OVERVIEW}{Import performance across 15 collections}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Dataset & Runs & Channels & Events & Values & Load (s) & DB (MiB) & Query (ms)\\
+\midrule
+BCICIV\_1 & --- & --- & --- & --- & --- & --- & --- \\
+BCICIV\_2a & 1 & 25 & 603 & 16,813,200 & 36.818 & 47.97 & 6.714 \\
+BCICIV\_2b & 3 & 6 & 271 & 3,628,818 & 12.207 & 13.92 & 3.061 \\
+BCICIV\_3 & 1 & 10 & 234 & 936,000 & 47.688 & 14.69 & 2.598 \\
+BCICIV\_4 & 1 & 62--67 & 0 & 39,200,000 & 89.683 & 87.92 & 1.420 \\
+EEGMMI & 3 & 64 & 30 & 1,280,000 & 8.055 & 2.92 & 0.660 \\
+CHB-MIT & 1 & 23 & 1 & 21,196,800 & 45.931 & 41.92 & 0.894 \\
+DEAP & --- & --- & --- & --- & --- & --- & --- \\
+SEED & --- & --- & --- & --- & --- & --- & --- \\
+Sleep-EDF & 1 & 7 & 154 & 24,168,000 & 88.051 & 45.92 & 0.538 \\
+TUEG & --- & --- & --- & --- & --- & --- & --- \\
+HGD & --- & --- & --- & --- & --- & --- & --- \\
+DREAMER & --- & --- & --- & --- & --- & --- & --- \\
+TUSZ & --- & --- & --- & --- & --- & --- & --- \\
+OpenBMI & --- & --- & --- & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular*}
+Each measured row covers one primary file and its required sidecars. Entries show medians across fresh databases. Dashes indicate missing measurements. Channel counts include auxiliary signals. A file may contain multiple recordings. Source sizes and protocols differ across collections.
+\clearpage\normalsize\heading{01 / 15}{BCI Competition IV, dataset 1}
+\textbf{Source format} \quad ASCII\hfill \textbf{Expected channels} \quad 59 EEG\par
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule Runs & Channels & Events & Values & Load (s) & DB (MiB) & Query (ms)\\
+\midrule
+--- & --- & --- & --- & --- & --- & --- \\ \bottomrule\end{tabular*}
+\topic{Measurement status}
+The benchmark has not yet produced a completed import for this source. No timing or storage figures have been inferred.
+\topic{Reading the recording}
+Human and synthetic cases are identified separately. Each count represents 0.1 microvolt. Only calibration markers supply observed imagery classes.
+\topic{Benchmark method}
+Each run uses a fresh MariaDB database. Load time includes decoding, source hashing, compression and committed inserts. It excludes downloading, schema setup and measurement queries. Database size is the estimated allocation for data and indexes after refreshing table statistics. Query time is the median of five annotation counts grouped by action.\par
+{\small\color{teal}Shared SFU host \quad / \quad MariaDB 10.11.14 \quad / \quad Python 3.12.3 \quad / \quad Concurrent downloads}
+\clearpage\normalsize\heading{02 / 15}{BCI Competition IV, dataset 2a}
+\textbf{Source format} \quad GDF\hfill \textbf{Expected channels} \quad 22 EEG + 3 EOG\par
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule Runs & Channels & Events & Values & Load (s) & DB (MiB) & Query (ms)\\
+\midrule
+1 & 25 & 603 & 16,813,200 & 36.818 & 47.97 & 6.714 \\ \bottomrule\end{tabular*}
+\topic{Measured scope}
+One primary file and 0 companion files supplied 32.08 MiB of input. The reader stored 1 recording(s). Load times ranged from 36.818 to 36.818 s. Median throughput was 456,654 channel values per second.
+\topic{Reading the recording}
+The reader maps 22 EEG positions, retains three eye-movement channels and distinguishes four cued motor imagery classes.
+\topic{Benchmark method}
+Each run uses a fresh MariaDB database. Load time includes decoding, source hashing, compression and committed inserts. It excludes downloading, schema setup and measurement queries. Database size is the estimated allocation for data and indexes after refreshing table statistics. Query time is the median of five annotation counts grouped by action.\par
+{\small\color{teal}Shared SFU host \quad / \quad MariaDB 10.11.14 \quad / \quad Python 3.12.3 \quad / \quad Concurrent downloads}
+\clearpage\normalsize\heading{03 / 15}{BCI Competition IV, dataset 2b}
+\textbf{Source format} \quad GDF\hfill \textbf{Expected channels} \quad 3 EEG + 3 EOG\par
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule Runs & Channels & Events & Values & Load (s) & DB (MiB) & Query (ms)\\
+\midrule
+3 & 6 & 271 & 3,628,818 & 12.207 & 13.92 & 3.061 \\ \bottomrule\end{tabular*}
+\topic{Measured scope}
+One primary file and 0 companion files supplied 6.93 MiB of input. The reader stored 1 recording(s). Load times ranged from 11.256 to 26.058 s. Median throughput was 297,261 channel values per second.
+\topic{Reading the recording}
+The three bipolar EEG channels measure the sensorimotor region. Three EOG channels remain available for artifact analysis.
+\topic{Benchmark method}
+Each run uses a fresh MariaDB database. Load time includes decoding, source hashing, compression and committed inserts. It excludes downloading, schema setup and measurement queries. Database size is the estimated allocation for data and indexes after refreshing table statistics. Query time is the median of five annotation counts grouped by action.\par
+{\small\color{teal}Shared SFU host \quad / \quad MariaDB 10.11.14 \quad / \quad Python 3.12.3 \quad / \quad Concurrent downloads}
+\clearpage\normalsize\heading{04 / 15}{BCI Competition IV, dataset 3}
+\textbf{Source format} \quad MATLAB\hfill \textbf{Expected channels} \quad 10 MEG\par
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule Runs & Channels & Events & Values & Load (s) & DB (MiB) & Query (ms)\\
+\midrule
+1 & 10 & 234 & 936,000 & 47.688 & 14.69 & 2.598 \\ \bottomrule\end{tabular*}
+\topic{Measured scope}
+One primary file and 0 companion files supplied 7.15 MiB of input. The reader stored 234 recording(s). Load times ranged from 47.688 to 47.688 s. Median throughput was 19,628 channel values per second.
+\topic{Reading the recording}
+Each trial is a separate recording. Training trials carry movement directions. The original test trials lack class labels.
+\topic{Benchmark method}
+Each run uses a fresh MariaDB database. Load time includes decoding, source hashing, compression and committed inserts. It excludes downloading, schema setup and measurement queries. Database size is the estimated allocation for data and indexes after refreshing table statistics. Query time is the median of five annotation counts grouped by action.\par
+{\small\color{teal}Shared SFU host \quad / \quad MariaDB 10.11.14 \quad / \quad Python 3.12.3 \quad / \quad Concurrent downloads}
+\clearpage\normalsize\heading{05 / 15}{BCI Competition IV, dataset 4}
+\textbf{Source format} \quad MATLAB\hfill \textbf{Expected channels} \quad 48–64 ECoG\par
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule Runs & Channels & Events & Values & Load (s) & DB (MiB) & Query (ms)\\
+\midrule
+1 & 62--67 & 0 & 39,200,000 & 89.683 & 87.92 & 1.420 \\ \bottomrule\end{tabular*}
+\topic{Measured scope}
+One primary file and 0 companion files supplied 133.51 MiB of input. The reader stored 2 recording(s). Load times ranged from 89.683 to 89.683 s. Median throughput was 437,094 channel values per second.
+\topic{Reading the recording}
+A training recording includes five additional glove signals. The electrode order was scrambled in the release. Training and test recordings have different channel counts.
+\topic{Benchmark method}
+Each run uses a fresh MariaDB database. Load time includes decoding, source hashing, compression and committed inserts. It excludes downloading, schema setup and measurement queries. Database size is the estimated allocation for data and indexes after refreshing table statistics. Query time is the median of five annotation counts grouped by action.\par
+{\small\color{teal}Shared SFU host \quad / \quad MariaDB 10.11.14 \quad / \quad Python 3.12.3 \quad / \quad Concurrent downloads}
+\clearpage\normalsize\heading{06 / 15}{EEG Motor Movement/Imagery}
+\textbf{Source format} \quad EDF+\hfill \textbf{Expected channels} \quad 64 EEG\par
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule Runs & Channels & Events & Values & Load (s) & DB (MiB) & Query (ms)\\
+\midrule
+3 & 64 & 30 & 1,280,000 & 8.055 & 2.92 & 0.660 \\ \bottomrule\end{tabular*}
+\topic{Measured scope}
+One primary file and 0 companion files supplied 2.48 MiB of input. The reader stored 1 recording(s). Load times ranged from 3.180 to 16.006 s. Median throughput was 158,906 channel values per second.
+\topic{Reading the recording}
+The sample contains unilateral hand imagery. Class labels are interpreted using the run number. The reader preserves the source labels and maps channel names for selection.
+\topic{Benchmark method}
+Each run uses a fresh MariaDB database. Load time includes decoding, source hashing, compression and committed inserts. It excludes downloading, schema setup and measurement queries. Database size is the estimated allocation for data and indexes after refreshing table statistics. Query time is the median of five annotation counts grouped by action.\par
+{\small\color{teal}Shared SFU host \quad / \quad MariaDB 10.11.14 \quad / \quad Python 3.12.3 \quad / \quad Concurrent downloads}
+\clearpage\normalsize\heading{07 / 15}{CHB-MIT Scalp EEG}
+\textbf{Source format} \quad EDF\hfill \textbf{Expected channels} \quad Variable\par
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule Runs & Channels & Events & Values & Load (s) & DB (MiB) & Query (ms)\\
+\midrule
+1 & 23 & 1 & 21,196,800 & 45.931 & 41.92 & 0.894 \\ \bottomrule\end{tabular*}
+\topic{Measured scope}
+One primary file and 1 companion files supplied 40.44 MiB of input. The reader stored 1 recording(s). Load times ranged from 45.931 to 45.931 s. Median throughput was 461,490 channel values per second.
+\topic{Reading the recording}
+The seizure summary provides interval boundaries. The channel ordinal distinguishes repeated bipolar labels. Cases 01 and 21 correspond to the same participant.
+\topic{Benchmark method}
+Each run uses a fresh MariaDB database. Load time includes decoding, source hashing, compression and committed inserts. It excludes downloading, schema setup and measurement queries. Database size is the estimated allocation for data and indexes after refreshing table statistics. Query time is the median of five annotation counts grouped by action.\par
+{\small\color{teal}Shared SFU host \quad / \quad MariaDB 10.11.14 \quad / \quad Python 3.12.3 \quad / \quad Concurrent downloads}
+\clearpage\normalsize\heading{08 / 15}{DEAP}
+\textbf{Source format} \quad MATLAB\hfill \textbf{Expected channels} \quad 32 EEG + 8 auxiliary\par
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule Runs & Channels & Events & Values & Load (s) & DB (MiB) & Query (ms)\\
+\midrule
+--- & --- & --- & --- & --- & --- & --- \\ \bottomrule\end{tabular*}
+\topic{Measurement status}
+Access approval is required. The reader was exercised with a synthetic fixture. No real-file timing or storage measurement is available.
+\topic{Reading the recording}
+Use the preprocessed MATLAB distribution. The four ratings are valence, arousal, dominance and liking. Baseline and stimulus intervals have different roles.
+\topic{Benchmark method}
+Each run uses a fresh MariaDB database. Load time includes decoding, source hashing, compression and committed inserts. It excludes downloading, schema setup and measurement queries. Database size is the estimated allocation for data and indexes after refreshing table statistics. Query time is the median of five annotation counts grouped by action.\par
+{\small\color{teal}Shared SFU host \quad / \quad MariaDB 10.11.14 \quad / \quad Python 3.12.3 \quad / \quad Concurrent downloads}
+\clearpage\normalsize\heading{09 / 15}{SEED}
+\textbf{Source format} \quad MATLAB\hfill \textbf{Expected channels} \quad 62 EEG\par
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule Runs & Channels & Events & Values & Load (s) & DB (MiB) & Query (ms)\\
+\midrule
+--- & --- & --- & --- & --- & --- & --- \\ \bottomrule\end{tabular*}
+\topic{Measurement status}
+Access approval is required. The reader was exercised with a synthetic fixture. No real-file timing or storage measurement is available.
+\topic{Reading the recording}
+Use the original preprocessed trial matrices and the accompanying label file. Sessions are ordered within a participant. Supply all sessions together.
+\topic{Benchmark method}
+Each run uses a fresh MariaDB database. Load time includes decoding, source hashing, compression and committed inserts. It excludes downloading, schema setup and measurement queries. Database size is the estimated allocation for data and indexes after refreshing table statistics. Query time is the median of five annotation counts grouped by action.\par
+{\small\color{teal}Shared SFU host \quad / \quad MariaDB 10.11.14 \quad / \quad Python 3.12.3 \quad / \quad Concurrent downloads}
+\clearpage\normalsize\heading{10 / 15}{Sleep-EDF Expanded}
+\textbf{Source format} \quad EDF\hfill \textbf{Expected channels} \quad 2 EEG + auxiliary\par
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule Runs & Channels & Events & Values & Load (s) & DB (MiB) & Query (ms)\\
+\midrule
+1 & 7 & 154 & 24,168,000 & 88.051 & 45.92 & 0.538 \\ \bottomrule\end{tabular*}
+\topic{Measured scope}
+One primary file and 1 companion files supplied 46.10 MiB of input. The reader stored 1 recording(s). Load times ranged from 88.051 to 88.051 s. Median throughput was 274,476 channel values per second.
+\topic{Reading the recording}
+The reader matches the polysomnogram to its hypnogram. A low-rate auxiliary channel retains its own sample rate. Stage annotations can extend beyond the waveform.
+\topic{Benchmark method}
+Each run uses a fresh MariaDB database. Load time includes decoding, source hashing, compression and committed inserts. It excludes downloading, schema setup and measurement queries. Database size is the estimated allocation for data and indexes after refreshing table statistics. Query time is the median of five annotation counts grouped by action.\par
+{\small\color{teal}Shared SFU host \quad / \quad MariaDB 10.11.14 \quad / \quad Python 3.12.3 \quad / \quad Concurrent downloads}
+\clearpage\normalsize\heading{11 / 15}{Temple University Hospital EEG}
+\textbf{Source format} \quad EDF\hfill \textbf{Expected channels} \quad Variable\par
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule Runs & Channels & Events & Values & Load (s) & DB (MiB) & Query (ms)\\
+\midrule
+--- & --- & --- & --- & --- & --- & --- \\ \bottomrule\end{tabular*}
+\topic{Measurement status}
+Access approval is required. The reader was exercised with a synthetic fixture. No real-file timing or storage measurement is available.
+\topic{Reading the recording}
+The reader handles the waveform tree. Clinical narratives are excluded. Check references, montage codes and channel naming against the acquired release.
+\topic{Benchmark method}
+Each run uses a fresh MariaDB database. Load time includes decoding, source hashing, compression and committed inserts. It excludes downloading, schema setup and measurement queries. Database size is the estimated allocation for data and indexes after refreshing table statistics. Query time is the median of five annotation counts grouped by action.\par
+{\small\color{teal}Shared SFU host \quad / \quad MariaDB 10.11.14 \quad / \quad Python 3.12.3 \quad / \quad Concurrent downloads}
+\clearpage\normalsize\heading{12 / 15}{High Gamma Dataset}
+\textbf{Source format} \quad EDF\hfill \textbf{Expected channels} \quad 128 EEG + auxiliary\par
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule Runs & Channels & Events & Values & Load (s) & DB (MiB) & Query (ms)\\
+\midrule
+--- & --- & --- & --- & --- & --- & --- \\ \bottomrule\end{tabular*}
+\topic{Measurement status}
+The benchmark has not yet produced a completed import for this source. No timing or storage figures have been inferred.
+\topic{Reading the recording}
+Training and test partitions are preserved. The import includes the auxiliary eye and muscle channels supplied alongside the high-density EEG.
+\topic{Benchmark method}
+Each run uses a fresh MariaDB database. Load time includes decoding, source hashing, compression and committed inserts. It excludes downloading, schema setup and measurement queries. Database size is the estimated allocation for data and indexes after refreshing table statistics. Query time is the median of five annotation counts grouped by action.\par
+{\small\color{teal}Shared SFU host \quad / \quad MariaDB 10.11.14 \quad / \quad Python 3.12.3 \quad / \quad Concurrent downloads}
+\clearpage\normalsize\heading{13 / 15}{DREAMER}
+\textbf{Source format} \quad MATLAB\hfill \textbf{Expected channels} \quad 14 EEG + 2 ECG\par
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule Runs & Channels & Events & Values & Load (s) & DB (MiB) & Query (ms)\\
+\midrule
+--- & --- & --- & --- & --- & --- & --- \\ \bottomrule\end{tabular*}
+\topic{Measurement status}
+Access approval is required. The reader was exercised with a synthetic fixture. No real-file timing or storage measurement is available.
+\topic{Reading the recording}
+EEG and ECG have independent sampling rates. The reader stores baseline and stimulus segments separately, with ratings attached to the stimulus.
+\topic{Benchmark method}
+Each run uses a fresh MariaDB database. Load time includes decoding, source hashing, compression and committed inserts. It excludes downloading, schema setup and measurement queries. Database size is the estimated allocation for data and indexes after refreshing table statistics. Query time is the median of five annotation counts grouped by action.\par
+{\small\color{teal}Shared SFU host \quad / \quad MariaDB 10.11.14 \quad / \quad Python 3.12.3 \quad / \quad Concurrent downloads}
+\clearpage\normalsize\heading{14 / 15}{Temple University Hospital Seizure Detection}
+\textbf{Source format} \quad EDF + CSV\hfill \textbf{Expected channels} \quad Variable\par
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule Runs & Channels & Events & Values & Load (s) & DB (MiB) & Query (ms)\\
+\midrule
+--- & --- & --- & --- & --- & --- & --- \\ \bottomrule\end{tabular*}
+\topic{Measurement status}
+Access approval is required. The reader was exercised with a synthetic fixture. No real-file timing or storage measurement is available.
+\topic{Reading the recording}
+The event table keeps binary and multiclass seizure layers separate. Check for overlapping participants before combining TUSZ with TUEG.
+\topic{Benchmark method}
+Each run uses a fresh MariaDB database. Load time includes decoding, source hashing, compression and committed inserts. It excludes downloading, schema setup and measurement queries. Database size is the estimated allocation for data and indexes after refreshing table statistics. Query time is the median of five annotation counts grouped by action.\par
+{\small\color{teal}Shared SFU host \quad / \quad MariaDB 10.11.14 \quad / \quad Python 3.12.3 \quad / \quad Concurrent downloads}
+\clearpage\normalsize\heading{15 / 15}{OpenBMI}
+\textbf{Source format} \quad MATLAB\hfill \textbf{Expected channels} \quad 62 EEG + auxiliary\par
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule Runs & Channels & Events & Values & Load (s) & DB (MiB) & Query (ms)\\
+\midrule
+--- & --- & --- & --- & --- & --- & --- \\ \bottomrule\end{tabular*}
+\topic{Measurement status}
+The benchmark has not yet produced a completed import for this source. No timing or storage figures have been inferred.
+\topic{Reading the recording}
+The example uses motor imagery. The reader preserves available EMG, training and test partitions, and separately supplied rest arrays. Derived epochs are excluded from storage.
+\topic{Benchmark method}
+Each run uses a fresh MariaDB database. Load time includes decoding, source hashing, compression and committed inserts. It excludes downloading, schema setup and measurement queries. Database size is the estimated allocation for data and indexes after refreshing table statistics. Query time is the median of five annotation counts grouped by action.\par
+{\small\color{teal}Shared SFU host \quad / \quad MariaDB 10.11.14 \quad / \quad Python 3.12.3 \quad / \quad Concurrent downloads}
+\end{document}
