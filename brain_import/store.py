@@ -11,6 +11,7 @@ import numpy as np
 import sqlalchemy as sa
 
 from . import schema as db
+from .access import policy_fingerprint
 from .schema import block, channel, event, recording
 
 
@@ -105,7 +106,7 @@ def write(conn, dataset, release, rec, digest, key, policy):
     if not rec.channels or not rec.subject:
         raise ValueError("Missing subject or channels")
     ident = token(key, dataset, release, rec.subject, rec.part)
-    fp = hashlib.sha256(json.dumps(policy, sort_keys=True).encode()).hexdigest()
+    fp = policy_fingerprint(policy)
     row = conn.execute(
         sa.select(recording.c.source_sha256, db.policy.c.fingerprint)
         .join(db.policy)

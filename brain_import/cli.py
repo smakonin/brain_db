@@ -11,6 +11,7 @@ from pathlib import Path
 import sqlalchemy as sa
 
 from . import store
+from .access import default_policy
 from .download import ACCESS, download
 from .metrics import Metrics
 
@@ -105,7 +106,11 @@ def main(dataset, pattern, reader, *, subset_download=None, remote=None):
     )
     parser.add_argument("--limit-files", type=int, help="read only the first N matching local files in sorted order")
     parser.add_argument("--release", help="source version or snapshot identifier")
-    parser.add_argument("--policy", type=Path, help="JSON with policy metadata")
+    tier = default_policy(dataset)["access_tier"]
+    parser.add_argument(
+        "--policy", type=Path,
+        help=f"Override the access tier and add usage terms (default {tier})",
+    )
     parser.add_argument(
         "--upload", action="store_true", help="write to BRAIN_DATABASE_URL"
     )
@@ -147,7 +152,7 @@ def main(dataset, pattern, reader, *, subset_download=None, remote=None):
             parser.error(
                 "Upload needs --release, BRAIN_DATABASE_URL and a stable BRAIN_SUBJECT_KEY (>=32 bytes)"
             )
-    policy = {"access_tier": "restricted"}
+    policy = default_policy(dataset)
     if args.policy:
         supplied = json.loads(args.policy.read_text())
         if not isinstance(supplied, dict) or set(supplied) - {

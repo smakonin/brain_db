@@ -9,6 +9,12 @@ The canonical schema has 14 unprefixed tables. Each recording belongs to a datas
 
 [Search the documentation](https://makonin.com/brain_db/) · [Python API](https://makonin.com/brain_db/api/) · [Train and test](https://makonin.com/brain_db/training/) · [MIT licence](LICENSE)
 
+## Run BrainVis after importing recordings
+
+[BrainVis setup and Nginx installer](BrainVis/README.md) · [Searchable setup guide](https://makonin.com/brain_db/brainvis/)
+
+Browse scans in your own MariaDB installation, choose channels, scrub through the signal and jump to source annotations. BrainVis uses four optional read-only views. It can show any subset of the ten supported public releases. The site operator chooses where to host the viewer. GitHub Pages only hosts the documentation.
+
 ## Install and run the Python library
 
 Use Python 3.11 or later with Git installed. These commands create an environment on macOS or Linux and run the offline demo.
@@ -144,11 +150,13 @@ The first load without --upload uses temporary SQLite. The final command writes 
 | --input-file PATH | Read one source with its companion files. |
 | --limit-files N | Read the first N sorted primary files. One source may contain several recordings. |
 | --release ID | Identify a specific source release or frozen snapshot. Required for uploads. |
-| --policy PATH | Read a JSON object describing approved use. Default access tier is restricted. |
+| --policy PATH | Read a JSON object describing approved use. The ten public collections default to `public`. Controlled and unknown collections default to `restricted`. |
 | --stats-dir PATH | Choose where to write timing, query and mapping reports. Default is reports/. |
 | --analyze | Refresh MariaDB allocation estimates after a load. Use only with appropriate privileges in an isolated benchmark database. |
 
 ## 5. Load all ten public collections
+
+The `public` tier means the source is downloadable without prior approval. It does not grant redistribution rights. Check the source terms and use `--policy` for any stricter local requirements. A supplied `access_tier` overrides the default. For older imports, a database administrator can use `python classify_public.py` with an authorized `BRAIN_DATABASE_URL`. Review the counts and add `--apply` to update. The loader grants alone cannot change policy links. This changes links to the old empty default only for the ten releases below. It preserves custom policies and the signal data. A previous explicit policy containing only `{"access_tier":"restricted"}` is indistinguishable from the old default. Use repeated `--dataset EEGMMI` style options to select only the releases that should change.
 
 Review source licences and citation requirements first. Run these commands as the loader from the repository root with the environment in step 3. The batch stops at the first error. Use a persistent terminal such as tmux for long jobs. To download separately, run each script with --download-only and later omit --download from the upload step. Avoid two simultaneous jobs for the same collection.
 

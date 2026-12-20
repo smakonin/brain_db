@@ -246,6 +246,7 @@ guide/licence.md
 guide/performance.md
 guide/benchmarks/
 guide/benchmarks.md
+guide/brainvis.md
 
 # SSH identities, certificates and local credential stores
 .ssh/

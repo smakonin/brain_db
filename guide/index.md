@@ -5,6 +5,7 @@ Use **brain_db** to explore EEG, MEG and ECoG recordings in MariaDB. Select the 
 [Install and run](install.md){ .md-button .md-button--primary }
 [Connect to a database](search.md){ .md-button }
 [Set up a server](server.md){ .md-button }
+[Run BrainVis](brainvis.md){ .md-button }
 
 ## Try one recording
 
@@ -38,6 +39,7 @@ with BrainDB() as db:
 
 | I want to… | Start with |
 |---|---|
+| Browse a scan and play its annotations | [Run BrainVis](brainvis.md) |
 | Find subjects, releases or sessions | [Recording filters](search.md) |
 | Get a few seconds of calibrated data | [Time and channel slicing](windows.md) |
 | Combine motor imagery from two corpora | [Cross-dataset epochs](epochs.md) |
