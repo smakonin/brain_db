@@ -15,7 +15,7 @@ python -m pip install "git+https://github.com/smakonin/brain_db.git"
 python -m brain_db demo
 ```
 
-The demo runs in memory with synthetic data. For real recordings, set **BRAIN_DATABASE_URL** to your authorized SQLAlchemy connection. For example, a local reader account authenticated through a Unix socket can use the following.
+The demo runs in memory with synthetic data. For real recordings, follow the [database connection guide](https://makonin.com/brain_db/search/) to set **BRAIN_DATABASE_URL** to your authorized SQLAlchemy connection. For example, a local reader account authenticated through a Unix socket can use the following.
 
 ```bash
 export BRAIN_DATABASE_URL='mysql+pymysql://brain_reader@localhost/brain_db?unix_socket=/run/mysqld/mysqld.sock'
