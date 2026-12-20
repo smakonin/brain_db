@@ -40,6 +40,26 @@ def metrics(r):
             f'{r["seconds"]:.3f}',f'{r["allocated_bytes"]/2**20:.2f}',f'{r["query_ms"]:.3f}']
 
 
+def measured_scope(r):
+    def count(n, noun):
+        return f"{n:,} {noun}" + ("" if n == 1 else "s")
+
+    primary = r["primary_files"]
+    companions = r["input_files"] - primary
+    files = count(primary, "primary file")
+    if companions:
+        files += " and " + count(companions, "companion file")
+    timing = (
+        f'Load times ranged from {r["min_s"]:.3f} to {r["max_s"]:.3f} s. '
+        if r["runs"] > 1 else "One timed run is available. "
+    )
+    return (
+        f'The input comprised {files} ({r["source_bytes"]/2**20:.2f} MiB). '
+        f'The reader stored {count(r["recordings"], "recording")}. '
+        f'{timing}Median throughput was {r["values_per_s"]:,.0f} channel values per second.'
+    )
+
+
 def generate(folder, dest):
     rows=list(summarize(folder))
     results={row["dataset"]:row for row in rows}
@@ -69,7 +89,7 @@ Dataset & Runs & Channels & Events & Values & Load (s) & DB (MiB) & Query (ms)\\
         text.append(" & ".join([escape(key)]+metrics(results.get(key)))+r" \\")
     text.append(r"""\bottomrule
 \end{tabular*}
-Each measured row covers one primary file and its required sidecars. Entries show medians across fresh databases. Dashes indicate missing measurements. Channel counts include auxiliary signals. A file may contain multiple recordings. Source sizes and protocols differ across collections.""")
+Entries show medians across fresh databases. Dashes indicate missing measurements. Channel counts include auxiliary signals. The following pages specify the input files and recording counts. Source sizes and protocols differ across collections.""")
     for i,(key,title,expected,fmt,note) in enumerate(SOURCES,1):
         r=results.get(key)
         text.append(r"\clearpage\normalsize\heading{"+f"{i:02d} / 15"+"}{"+escape(title)+"}")
@@ -81,7 +101,7 @@ Each measured row covers one primary file and its required sidecars. Entries sho
         text.append(" & ".join(metrics(r))+r" \\ \bottomrule\end{tabular*}")
         if r:
             text.append(r"\topic{Measured scope}")
-            text.append(f'One primary file and {r["input_files"]-1} companion files supplied {r["source_bytes"]/2**20:.2f} MiB of input. The reader stored {r["recordings"]:,} recording(s). Load times ranged from {r["min_s"]:.3f} to {r["max_s"]:.3f} s. Median throughput was {r["values_per_s"]:,.0f} channel values per second.')
+            text.append(measured_scope(r))
         else:
             text.append(r"\topic{Measurement status}")
             text.append("Access approval is required. The reader was exercised with a synthetic fixture. No real-file timing or storage measurement is available." if key in CONTROLLED else "The benchmark has not yet produced a completed import for this source. No timing or storage figures have been inferred.")
@@ -89,7 +109,7 @@ Each measured row covers one primary file and its required sidecars. Entries sho
         text.append(note)
         text.append(r"""\topic{Benchmark method}
 Each run uses a fresh MariaDB database. Load time includes decoding, source hashing, compression and committed inserts. It excludes downloading, schema setup and measurement queries. Database size is the estimated allocation for data and indexes after refreshing table statistics. Query time is the median of five annotation counts grouped by action.\par
-{\small\color{teal}Shared SFU host \quad / \quad MariaDB 10.11.14 \quad / \quad Python 3.12.3 \quad / \quad Concurrent downloads}""")
+{\small\color{teal}Load and query times are medians. The database allocation includes the empty schema.}""")
     text.append(r"\end{document}")
     (dest/"benchmarks.tex").write_text("\n".join(text)+"\n")
 

@@ -11,7 +11,7 @@ from pathlib import Path
 import sqlalchemy as sa
 
 from . import store
-from .download import download
+from .download import ACCESS, download
 from .metrics import Metrics
 
 
@@ -65,13 +65,27 @@ def ingest(
 
 def main(dataset, pattern, reader):
     os.umask(0o077)
+    source = (
+        f"Request access at {ACCESS[dataset]} and place authorized files in the input directory."
+        if dataset in ACCESS
+        else "Use --download-only to fetch the public files without opening a database."
+    )
     parser = argparse.ArgumentParser(
-        description=f"{dataset} reader. Default: validate in temporary SQLite."
+        description=f"{dataset} reader. By default, validate local files in temporary SQLite. {source}",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "Examples\n"
+            "  python %(prog)s --limit-files 1\n"
+            "  python %(prog)s --upload --release RELEASE --policy policy.json\n\n"
+            "Uploads require BRAIN_DATABASE_URL and a stable BRAIN_SUBJECT_KEY of at least 32 bytes.\n"
+            "Use the same key for repeat imports. Keep credentials outside the repository."
+        ),
     )
     parser.add_argument(
         "--data-dir",
         type=Path,
         default=Path(__file__).resolve().parents[1] / "datasets" / dataset,
+        help=f"input and download directory (default: datasets/{dataset})",
     )
     parser.add_argument(
         "--download", action="store_true", help="fetch the dataset before reading"
@@ -80,13 +94,14 @@ def main(dataset, pattern, reader):
     parser.add_argument(
         "--sample", action="store_true", help="download a small subset where supported"
     )
-    parser.add_argument("--limit-files", type=int)
+    parser.add_argument("--limit-files", type=int, help="read only the first N matching local files in sorted order")
     parser.add_argument("--release", help="source version or snapshot identifier")
     parser.add_argument("--policy", type=Path, help="JSON with policy metadata")
     parser.add_argument(
         "--upload", action="store_true", help="write to BRAIN_DATABASE_URL"
     )
-    parser.add_argument("--stats-dir", type=Path, default=Path("reports"))
+    parser.add_argument("--stats-dir", type=Path, default=Path("reports"),
+                        help="directory for JSON metrics and channel mapping CSVs (default: reports)")
     parser.add_argument(
         "--analyze",
         action="store_true",
