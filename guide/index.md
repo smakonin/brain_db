@@ -2,10 +2,9 @@
 
 Use **brain_db** to explore EEG, MEG and ECoG recordings in MariaDB. Select the channels you need, extract a window around each cue and keep the participant and recording behind every example.
 
-[Install and run](install.md){ .md-button .md-button--primary }
-[Connect to a database](search.md){ .md-button }
-[Set up a server](server.md){ .md-button }
-[Run BrainVis](brainvis.md){ .md-button }
+[Setup Server/DB](server.md){ .md-button .md-button--primary }
+[Setup BrainVis](brainvis.md){ .md-button }
+[Setup Python Module](install.md){ .md-button }
 
 ## Try one recording
 
