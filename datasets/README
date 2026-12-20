@@ -1,0 +1,4 @@
+Each top-level load_*.py uses datasets/<dataset name>/ by default. Keep
+recordings and restricted metadata private. Install the local Git hook
+from the project README before downloading. The main README lists the
+correct subdirectory and input formats for each dataset.

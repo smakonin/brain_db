@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brain-db"
+version = "0.1.0"
+license = {text = "MIT"}
+description = "Query multichannel recordings and build labelled machine-learning datasets"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.13,<2", "SQLAlchemy>=2.0,<3", "PyMySQL>=1.1,<2"]
+
+[project.optional-dependencies]
+readers = ["pyEDFlib>=0.1.40,<1", "mne>=1.9,<2"]
+test = ["pytest>=8,<10"]
+
+[tool.setuptools]
+packages = ["brain_db","brain_import"]

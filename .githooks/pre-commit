@@ -1,0 +1,6 @@
+#!/bin/sh
+# Reject even forced additions, including ignored source files and archives.
+if git diff --cached --name-only --no-renames --diff-filter=ACMRT -- datasets/ | grep -qvE '^datasets/(BCICIV_1/)?README$'; then
+    echo "Recordings and dataset files must stay outside Git." >&2
+    exit 1
+fi

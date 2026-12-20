@@ -1,0 +1,21 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=8.5in,paperheight=6.4in,margin=0.62in]{geometry}
+\usepackage{fontspec,graphicx,xcolor}
+\setmainfont{Times New Roman}
+\definecolor{navy}{HTML}{152E44}
+\definecolor{teal}{HTML}{006861}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\begin{document}
+{\color{teal}\bfseries BRAIN\_DB \quad / \quad IMPORT BENCHMARK}\par
+{\color{navy}\fontsize{19}{22}\selectfont\bfseries Two single-recording imports into MariaDB}\par
+Each row covers one source file loaded three times into separate, empty databases. The table reports median times and storage estimates. The two recordings illustrate different formats and channel counts.\par
+\renewcommand{\arraystretch}{1.28}
+\resizebox{\linewidth}{!}{\input{pilot/performance.tex}}\par
+{\color{navy}\bfseries What the measurements include}\par
+Load time covers reading, decoding, hashing, compression, database writes and commits. It excludes downloads, table creation and post-load checks. DB size includes data and indexes across all 14 tables, estimated after \textnormal{ANALYZE TABLE}. One MiB is 1,048,576 bytes.\par
+The query groups annotations by action for the selected dataset release. Each run uses the median of five queries. The accompanying files contain the channel mappings, timings and query results.\par
+{\color{navy}\bfseries Scope and limitations}\par
+The files were B0101T.gdf (three EEG and three EOG channels) and S001R04.edf (64 EEG channels). The SFU host used MariaDB 10.11.14, Python 3.12.3 and an Intel Core i7-4790 with 31 GiB of usable memory. Downloads were active and caches were not cleared. These results describe a pilot on a shared host. They do not estimate full-corpus performance.
+\end{document}

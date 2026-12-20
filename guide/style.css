@@ -1,0 +1,8 @@
+:root { --md-text-font: "Times New Roman",Times,serif; --md-primary-fg-color: #075a59; }
+.md-typeset { font-size:.9rem; line-height:1.55; }
+.md-typeset h1,.md-typeset h2 { color:#163753; font-weight:600; letter-spacing:-.01em; }
+.md-typeset h1 {margin-bottom:.5em}
+.md-typeset code {font-size:.79em}
+.md-typeset .md-button {border-width:1px;padding:.4em 1em;margin:.3em .3em .3em 0}
+.md-nav {font-size:.77rem}
+.md-typeset table:not([class]) {font-size:.79em}

@@ -1,0 +1,2 @@
+From the repository root, run python load_bciciv1.py --download-only.
+The importer expects the 1,000 Hz ASCII signal, header and marker files.
