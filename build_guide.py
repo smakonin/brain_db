@@ -34,7 +34,19 @@ Arrows point to the referenced table. PK marks a primary key, FK a foreign key a
 ## Verify an import
 
 """ + body(7))
-page("performance","# Benchmark the import\n\n"+body(8).replace("docs/performance/pilot/","pilot/").replace("(brain_import/metrics.py)", "(https://github.com/smakonin/brain_db/blob/main/brain_import/metrics.py)")+"\n\n[Open the two-file example](performance-note.pdf)")
+def select_page(name, files):
+    source = root / "docs" / "performance" / name
+    dest = guide / name
+    dest.mkdir(parents=True, exist_ok=True)
+    page(f"{name}/index", (source / "README.md").read_text())
+    for filename in files:
+        shutil.copyfile(source / filename, dest / filename)
+
+
+select_files = ("summary.csv", "timings.csv", "expected.csv", "environment.json", "latency.svg")
+select_page("select/preview", select_files)
+select_link = "[View the SELECT performance preview](select/preview/index.md)"
+page("performance","# Database performance\n\n"+select_link+"\n\n"+body(8).replace("docs/performance/pilot/","pilot/").replace("(brain_import/metrics.py)", "(https://github.com/smakonin/brain_db/blob/main/brain_import/metrics.py)")+"\n\n[Open the two-file example](performance-note.pdf)")
 page("licence","# Software and data rights\n\nThe following MIT licence applies to the software and original documentation. Obtain recordings under each provider’s separate terms.\n\n"+(root/"LICENSE").read_text())
 loaders=["# Dataset loaders",body(5),"## Controlled collections",body(6),"## Commands by dataset"]
 names=["BCICIV_1","BCICIV_2a","BCICIV_2b","BCICIV_3","BCICIV_4","EEGMMI","CHB-MIT","Sleep-EDF","HGD","OpenBMI","DEAP","SEED","DREAMER","TUEG","TUSZ"]
@@ -74,6 +86,7 @@ for name in ["brain_db_erd.pdf","brain_db_erd.png","brain_db_erd.tex","performan
     shutil.copyfile(root/"docs"/name if name.startswith("brain_db_erd.") else root/"docs/performance"/name,guide/name)
 
 gallery=["# Dataset benchmarks","[Methods, input files and run data](https://github.com/smakonin/brain_db/tree/main/docs/performance)","[Download the complete PDF](benchmarks/benchmarks.pdf)",
+         select_link,
          "The overview compares one primary file per measured dataset. Dashes indicate that there is no measurement yet. Click a profile to open its full-resolution image.",
          "[Open the overview image](benchmarks/overview.png)"]
 with (root/"docs/performance/runs/performance.csv").open(newline="") as stream:

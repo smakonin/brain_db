@@ -1,7 +1,7 @@
 """Measure read-only SELECTs after all planned imports have completed.
 
 Requires a reviewed CSV of expected dataset,release,recordings counts. Records
-aggregate results only. A different catalogue fails before any timed query.
+timings and aggregate sizes only. A different catalogue fails before timing.
 """
 
 import argparse
@@ -59,7 +59,8 @@ def read_expected(path):
     return expected
 
 
-def measure(conn, expected, repeats):
+def measure(conn, expected, repeats, timings=None):
+    """Fetch each result in full. Optionally retain each measured duration."""
     actual = {(d, v): n for d, v, n in conn.execute(sa.text(CATALOGUE))}
     if actual != expected:
         raise ValueError(
@@ -85,13 +86,15 @@ def measure(conn, expected, repeats):
         for i in range(repeats + 1):
             start = time.perf_counter_ns()
             rows = conn.execute(stmt, parameters).all()
-            elapsed = (time.perf_counter_ns() - start) / 1e6
+            elapsed_ns = time.perf_counter_ns() - start
             if not i:
                 baseline = len(rows)
             else:
                 if len(rows) != baseline:
                     raise RuntimeError("Result size changed during measurement")
-                times.append(elapsed)
+                times.append(elapsed_ns / 1e6)
+                if timings is not None:
+                    timings.append({"query": name, "trial": i, "elapsed_ns": elapsed_ns})
         payload = (
             sum(len(row.payload) for row in rows) if name == "signal_blocks" else 0
         )
@@ -116,6 +119,14 @@ def measure(conn, expected, repeats):
     return summaries
 
 
+def write_csv(path, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -123,33 +134,38 @@ def main():
     )
     parser.add_argument("--output", type=Path, required=True, help="new summary CSV")
     parser.add_argument(
+        "--timings", type=Path,
+        help="optional new CSV of per-trial nanoseconds, excluding warm-ups",
+    )
+    parser.add_argument(
         "--trials", type=int, default=30, help="measured repetitions per SELECT"
     )
     args = parser.parse_args()
     if args.trials < 1 or args.output.exists():
         parser.error("Choose positive trials and a new output file")
+    if args.timings and (
+        args.timings.exists() or args.output.resolve() == args.timings.resolve()
+    ):
+        parser.error("Choose a new timings file distinct from the summary")
     if not os.environ.get("BRAIN_DATABASE_URL"):
         parser.error(
             "Set BRAIN_DATABASE_URL to an authorized read-only database connection"
         )
     expected = read_expected(args.expected)
+    timings = [] if args.timings else None
     engine = sa.create_engine(os.environ["BRAIN_DATABASE_URL"], hide_parameters=True)
     try:
         with engine.connect() as conn:
             if conn.dialect.name not in ("mysql", "mariadb"):
                 parser.error("Use the populated MariaDB service")
             conn.exec_driver_sql("START TRANSACTION READ ONLY")
-            results = measure(conn, expected, args.trials)
+            results = measure(conn, expected, args.trials, timings)
             conn.rollback()
     finally:
         engine.dispose()
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("x", newline="") as stream:
-        writer = csv.DictWriter(
-            stream, fieldnames=list(results[0]), lineterminator="\n"
-        )
-        writer.writeheader()
-        writer.writerows(results)
+    write_csv(args.output, results)
+    if args.timings:
+        write_csv(args.timings, timings)
 
 
 if __name__ == "__main__":

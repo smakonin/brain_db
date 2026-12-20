@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" role="img">
+<title>SELECT latency in milliseconds on a logarithmic scale</title>
+<rect width="820" height="330" rx="12" fill="#f4f8f8"/>
+<g fill="#163753" font-family="Times New Roman, Times, serif" font-size="19">
+<g fill="#075a59" font-weight="bold"><text x="22" y="34">Query</text>
+<text x="418" y="34" text-anchor="middle">Elapsed time (ms, log scale)</text>
+<text x="798" y="34" text-anchor="end">Median (ms)</text></g>
+<path d="M202.00 50v208" stroke="#cbdbdf"/>
+<text x="202.00" y="279" text-anchor="middle" font-size="16">0.1</text>
+<path d="M274.00 50v208" stroke="#cbdbdf"/>
+<text x="274.00" y="279" text-anchor="middle" font-size="16">1</text>
+<path d="M346.00 50v208" stroke="#cbdbdf"/>
+<text x="346.00" y="279" text-anchor="middle" font-size="16">10</text>
+<path d="M418.00 50v208" stroke="#cbdbdf"/>
+<text x="418.00" y="279" text-anchor="middle" font-size="16">100</text>
+<path d="M490.00 50v208" stroke="#cbdbdf"/>
+<text x="490.00" y="279" text-anchor="middle" font-size="16">1,000</text>
+<path d="M562.00 50v208" stroke="#cbdbdf"/>
+<text x="562.00" y="279" text-anchor="middle" font-size="16">10,000</text>
+<path d="M634.00 50v208" stroke="#cbdbdf"/>
+<text x="634.00" y="279" text-anchor="middle" font-size="16">100,000</text>
+<text x="22" y="82">Release counts</text>
+<path d="M320.29 76H357.43" stroke="#508889" stroke-width="2"/>
+<text x="798" y="82" text-anchor="end" font-weight="bold">11.479</text>
+<circle cx="320.29" cy="66" r="3.8" fill="#087c77" opacity=".72"><title>Trial 1 · 4.3943 ms</title></circle>
+<circle cx="340.98" cy="71" r="3.8" fill="#087c77" opacity=".72"><title>Trial 2 · 8.5156 ms</title></circle>
+<circle cx="357.43" cy="76" r="3.8" fill="#087c77" opacity=".72"><title>Trial 3 · 14.4137 ms</title></circle>
+<circle cx="351.03" cy="81" r="3.8" fill="#087c77" opacity=".72"><title>Trial 4 · 11.7453 ms</title></circle>
+<circle cx="350.31" cy="86" r="3.8" fill="#087c77" opacity=".72"><title>Trial 5 · 11.4794 ms</title></circle>
+<path d="M350.31 60v32" stroke="#a14317" stroke-width="3"/>
+<text x="22" y="134">High-density EEG</text>
+<path d="M404.11 128H406.86" stroke="#508889" stroke-width="2"/>
+<text x="798" y="134" text-anchor="end" font-weight="bold">64.744</text>
+<circle cx="404.15" cy="118" r="3.8" fill="#087c77" opacity=".72"><title>Trial 1 · 64.2070 ms</title></circle>
+<circle cx="404.11" cy="123" r="3.8" fill="#087c77" opacity=".72"><title>Trial 2 · 64.1245 ms</title></circle>
+<circle cx="404.41" cy="128" r="3.8" fill="#087c77" opacity=".72"><title>Trial 3 · 64.7436 ms</title></circle>
+<circle cx="406.86" cy="133" r="3.8" fill="#087c77" opacity=".72"><title>Trial 4 · 70.0392 ms</title></circle>
+<circle cx="405.84" cy="138" r="3.8" fill="#087c77" opacity=".72"><title>Trial 5 · 67.7841 ms</title></circle>
+<path d="M404.41 112v32" stroke="#a14317" stroke-width="3"/>
+<text x="22" y="186">Annotation counts</text>
+<path d="M473.84 180H581.05" stroke="#508889" stroke-width="2"/>
+<text x="798" y="186" text-anchor="end" font-weight="bold">600.777</text>
+<circle cx="581.05" cy="170" r="3.8" fill="#087c77" opacity=".72"><title>Trial 1 · 18,390.3798 ms</title></circle>
+<circle cx="574.78" cy="175" r="3.8" fill="#087c77" opacity=".72"><title>Trial 2 · 15,047.4721 ms</title></circle>
+<circle cx="473.87" cy="180" r="3.8" fill="#087c77" opacity=".72"><title>Trial 3 · 596.9127 ms</title></circle>
+<circle cx="473.84" cy="185" r="3.8" fill="#087c77" opacity=".72"><title>Trial 4 · 596.5181 ms</title></circle>
+<circle cx="474.07" cy="190" r="3.8" fill="#087c77" opacity=".72"><title>Trial 5 · 600.7774 ms</title></circle>
+<path d="M474.07 164v32" stroke="#a14317" stroke-width="3"/>
+<text x="22" y="238">Signal blocks</text>
+<path d="M246.42 232H262.31" stroke="#508889" stroke-width="2"/>
+<text x="798" y="238" text-anchor="end" font-weight="bold">0.486</text>
+<circle cx="262.31" cy="222" r="3.8" fill="#087c77" opacity=".72"><title>Trial 1 · 0.6880 ms</title></circle>
+<circle cx="249.71" cy="227" r="3.8" fill="#087c77" opacity=".72"><title>Trial 2 · 0.4599 ms</title></circle>
+<circle cx="252.45" cy="232" r="3.8" fill="#087c77" opacity=".72"><title>Trial 3 · 0.5020 ms</title></circle>
+<circle cx="246.42" cy="237" r="3.8" fill="#087c77" opacity=".72"><title>Trial 4 · 0.4139 ms</title></circle>
+<circle cx="251.42" cy="242" r="3.8" fill="#087c77" opacity=".72"><title>Trial 5 · 0.4857 ms</title></circle>
+<path d="M251.42 216v32" stroke="#a14317" stroke-width="3"/>
+<circle cx="26" cy="308" r="4" fill="#087c77"/>
+<text x="39" y="314" font-size="17">One execution</text>
+<path d="M178 299v18" stroke="#a14317" stroke-width="3"/>
+<text x="190" y="314" font-size="17">Median</text>
+<text x="798" y="314" text-anchor="end" font-size="17">Each step to the right is 10× slower.</text>
+</g></svg>

@@ -62,6 +62,7 @@ nav:
     - Check upload status: status/index.md
     - Database structure: schema.md
     - Performance: performance.md
+    - SELECT performance: select/preview/index.md
     - Dataset benchmarks: benchmarks.md
   - Help:
     - Troubleshooting: help.md

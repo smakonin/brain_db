@@ -1,0 +1,5 @@
+query,releases,recordings,rows,payload_bytes,trials,min_ms,median_ms,p95_ms,max_ms
+catalogue,11,4781,11,0,5,4.3943,11.4794,14.4137,14.4137
+high_density,11,4781,1554,0,5,64.1245,64.7436,70.0392,70.0392
+events,11,4781,55,0,5,596.5181,600.7774,18390.3798,18390.3798
+signal_blocks,11,4781,3,361117,5,0.4139,0.4857,0.688,0.688

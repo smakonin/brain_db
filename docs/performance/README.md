@@ -1,4 +1,10 @@
-# Database import performance
+# Database performance
+
+## SELECT preview during the OpenBMI import
+
+The [interim report](select/preview/README.md) covers 4,781 recordings across 11 releases. The median for three compressed signal blocks was 0.486 ms. Two of the five annotation counts took more than 15 seconds. [View the chart and measurements on the website](https://makonin.com/brain_db/select/preview/).
+
+## Single-file import pilot
 
 This pilot measures the cost of importing one primary recording file and its required sidecars into a fresh MariaDB database. A MATLAB file can yield several recordings. Each measurement covers all channels in the selected input, including auxiliary signals.
 
@@ -20,7 +26,7 @@ The data are useful for checking that the loaders preserve different channel cou
 
 Follow [Check upload status](https://makonin.com/brain_db/status/) or open [status.sql](status.sql) in a MariaDB viewer. The query lists all 15 collections, including those without a committed recording. The percentage uses committed recordings and stays blank when the target is unknown. For OpenBMI release `100542`, 54 participants, two sessions and three tasks give 324 files. Training and test each contribute a task segment and two rest periods, giving a target of 1,944 recordings. Check the source manifest before treating a matching count as complete.
 
-The [post-import SELECT benchmark](../../query_performance.py) is deferred until the planned collections are loaded and reconciled. See the [full database protocol](../../README.md#benchmark-selects-after-the-complete-import) for its expected inventory, queries and timing definitions. The pilot query timings below describe a different workload.
+The [post-import SELECT benchmark](../../query_performance.py) will follow the OpenBMI import and inventory check. See the [full database protocol](../../README.md#benchmark-selects-after-the-complete-import) for the queries and timing definitions. The pilot query timings below describe a different workload.
 
 | Collection | Primary example or required input | Benchmark image |
 |---|---|---|
