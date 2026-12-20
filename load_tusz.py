@@ -1,6 +1,7 @@
 import csv
 import re
 
+from brain_import import tuh_download
 from brain_import.cli import main
 from brain_import.model import Event
 from brain_import.temple import temple
@@ -45,4 +46,4 @@ def read(path):
 
 
 if __name__ == "__main__":
-    main("TUSZ", r"\w+_s\d+_t\d+\.edf", read)
+    main("TUSZ", r"\w+_s\d+_t\d+\.edf", read, remote=tuh_download)

@@ -63,13 +63,15 @@ def ingest(
     return stats
 
 
-def main(dataset, pattern, reader, *, subset_download=None):
+def main(dataset, pattern, reader, *, subset_download=None, remote=None):
     os.umask(0o077)
     source = (
         f"Request access at {ACCESS[dataset]} and place authorized files in the input directory."
         if dataset in ACCESS
         else "Use --download-only to fetch the public files without opening a database."
     )
+    if remote:
+        source = f"After Temple confirms access, run --check-access. Details: {ACCESS[dataset]}"
     parser = argparse.ArgumentParser(
         description=f"{dataset} reader. By default, validate local files in temporary SQLite. {source}",
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -81,6 +83,8 @@ def main(dataset, pattern, reader, *, subset_download=None):
             "Use the same key for repeat imports. Keep credentials outside the repository."
         ),
     )
+    if remote:
+        remote.options(parser, dataset)
     if subset_download:
         parser.add_argument(
             "--kaggle-subset", action="store_true",
@@ -114,6 +118,11 @@ def main(dataset, pattern, reader, *, subset_download=None):
     )
     parser.add_argument("--input-file", type=Path, help="test exactly one source file")
     args = parser.parse_args()
+    if remote:
+        remote.configure(parser, args, dataset)
+        if args.check_access or args.estimate:
+            remote.transfer(dataset, args)
+            return
     subset = subset_download and args.kaggle_subset
     if subset:
         if args.sample:
@@ -154,7 +163,9 @@ def main(dataset, pattern, reader, *, subset_download=None):
     download_s = None
     if args.download or args.download_only:
         t = time.monotonic()
-        if subset:
+        if remote:
+            remote.transfer(dataset, args)
+        elif subset:
             subset_download(args.data_dir)
         else:
             download(dataset, args.data_dir, args.sample)
@@ -165,11 +176,14 @@ def main(dataset, pattern, reader, *, subset_download=None):
         p
         for p in args.data_dir.rglob("*")
         if p.is_file() and re.fullmatch(pattern, p.name, re.IGNORECASE)
+        and (not remote or remote.PARTIAL not in p.parts)
         and (subset or "kaggle-harshilgupta28-v1-subset" not in p.relative_to(args.data_dir).parts)
     )
     if args.input_file:
-        if not args.input_file.is_file() or not re.fullmatch(
-            pattern, args.input_file.name, re.IGNORECASE
+        if (
+            (remote and remote.PARTIAL in args.input_file.parts)
+            or not args.input_file.is_file()
+            or not re.fullmatch(pattern, args.input_file.name, re.IGNORECASE)
         ):
             parser.error("Invalid --input-file for this reader")
         paths = [args.input_file]

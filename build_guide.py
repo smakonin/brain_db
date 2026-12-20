@@ -41,6 +41,8 @@ for i,name in enumerate(names):
     script=next(p for p in root.glob("load_*.py") if '"'+name+'"' in p.read_text())
     command=f"python {script.name}"
     example=command+" --download-only --sample" if i<10 else command+" --limit-files 1"
+    if name in ("TUEG", "TUSZ"):
+        example=command+" --check-access\n"+command+" --estimate\n"+command+" --download-only"
     loaders.append(f"### {name}\n\nInput directory — datasets/{name}/\n\n```bash\n{command} --help\n{example}\n```")
 page("loaders","\n\n".join(loaders))
 for name in ["brain_db_erd.pdf","brain_db_erd.png","brain_db_erd.tex","performance-note.pdf","pilot/performance.csv","pilot/performance.tex"]:

@@ -1,6 +1,34 @@
-#!/bin/sh
-# Reject even forced additions, including ignored source files and archives.
-if git diff --cached --name-only --no-renames --diff-filter=ACMRT -- datasets/ | grep -qvE '^datasets/(BCICIV_1/)?README$'; then
-    echo "Recordings and dataset files must stay outside Git." >&2
-    exit 1
-fi
+#!/usr/bin/env python3
+"""Check the index, including force-added files. Never print matched content."""
+import os
+import re
+import subprocess
+import sys
+from pathlib import PurePosixPath
+
+KEY = re.compile(
+    rb"-----BEGIN (?:[A-Z0-9 ]*PRIVATE KEY|[A-Z0-9 ]*CERTIFICATE(?: REQUEST)?|PUBLIC KEY)-----"
+    rb"|(?:ssh-|ecdsa-|sk-)[a-zA-Z0-9@._+-]+[ \t]+AAAA[A-Za-z0-9+/]{20,}"
+    rb"|PuTTY-User-Key-File-\d+:"
+)
+BLOCKED = {".pub", ".pem", ".key", ".p12", ".pfx", ".crt", ".cert", ".cer", ".der", ".ppk",
+           ".jks", ".keystore", ".csr", ".kdbx", ".cnf", ".edf", ".gdf", ".mat",
+           ".dat", ".bdf", ".partial", ".zip", ".csv_bi"}
+README = {"datasets/README", "datasets/BCICIV_1/README"}
+names = subprocess.check_output(
+    ["git", "diff", "--cached", "--name-only", "-z", "--no-renames", "--diff-filter=ACMRT"]
+)
+for raw in names.split(b"\0"):
+    if not raw:
+        continue
+    name = os.fsdecode(raw)
+    p = PurePosixPath(name.lower())
+    if p.parts[0] == "datasets" and name not in README:
+        sys.exit("Recordings and dataset files must stay outside Git.")
+    if (".ssh" in p.parts or p.suffix in BLOCKED or p.name in {".env", ".envrc"}
+            or p.name.startswith(("id_ed25519", "id_rsa", "id_ecdsa", "id_dsa",
+                                  "tuh_eeg_ed25519", ".env."))):
+        sys.exit("Remove staged keys, certificates, local configuration or raw data.")
+    content = subprocess.check_output(["git", "cat-file", "blob", ":" + name])
+    if KEY.search(content):
+        sys.exit("Key or certificate material detected in the index. Commit blocked.")

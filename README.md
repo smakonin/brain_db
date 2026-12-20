@@ -58,7 +58,7 @@ As the server administrator, install the packages and create an unprivileged ope
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y mariadb-server mariadb-client python3 python3-venv git openssl unzip tmux
+sudo apt-get install -y mariadb-server mariadb-client python3 python3-venv git openssl unzip tmux openssh-client rsync
 sudo systemctl enable --now mariadb
 sudo systemctl is-active mariadb
 sudo mariadb -e "SELECT VERSION(), @@socket, @@datadir, @@max_allowed_packet;"
@@ -185,7 +185,7 @@ The public downloaders fetch the signal distributions used by these readers. Thi
 
 ## 6. Load the five controlled collections
 
-Obtain permission first. The scripts stop with an access link when asked to download a controlled collection. Extract authorized files into the exact directories below. Keep the original subdirectories and sidecars. Store the agreement references and approved terms in a separate policy file per collection.
+Obtain permission first. TUEG and TUSZ support authenticated downloads through Temple. For manual imports, extract authorized files into the directories below. Keep the original subdirectories and sidecars. Store the agreement references and approved terms in a separate policy file per collection.
 
 | Directory | Required source files |
 |---|---|
@@ -194,6 +194,35 @@ Obtain permission first. The scripts stop with an access link when asked to down
 | [DREAMER](https://zenodo.org/records/546113) | DREAMER.mat with baseline, stimuli, EEG, ECG and ratings. |
 | [TUEG](https://isip.piconepress.com/projects/nedc/html/tuh_eeg/index.shtml) | Temple EDF waveform tree with subject_session_trial file stems. Clinical narratives and free-text annotations are excluded. |
 | [TUSZ](https://isip.piconepress.com/projects/nedc/html/tuh_eeg/index.shtml) | Temple EDF with matching .csv and/or .csv_bi seizure annotations. Annotation layers remain separate. Earlier LBL/TSE-only distributions need conversion. |
+
+### Temple SSH downloads for TUEG and TUSZ
+
+Wait for Temple to confirm key activation. Run these commands on the machine that holds your registered identity. Install OpenSSH and rsync on that host. The loaders use `~/.ssh/tuh_eeg_ed25519` by default. To override it, supply `--ssh-key /path/to/private-key` on each command. Keep keys, public certificates, correspondence and access agreements outside the checkout.
+
+Start with the provider's small TEST transfer. Either loader checks the same service. Verify the host fingerprint with Temple before accepting a new host key. The check runs in a temporary directory and does not open MariaDB.
+
+```bash
+python load_tusz.py --check-access
+```
+
+After a successful check, estimate the space needed. These commands contact Temple and request file lists without transferring signals. Compare the total file size to the space available for datasets. Reserve additional space on the database volume before any import.
+
+```bash
+python load_tusz.py --estimate
+python load_tueg.py --estimate
+df -h datasets
+```
+
+Run the downloads separately. Each follows the source links specified in [Temple's download instructions](https://isip.piconepress.com/projects/nedc/html/tuh_eeg/index.shtml). TUEG retrieves EDF files. TUSZ also retrieves CSV and CSV_BI annotations. The filters exclude clinical text reports. Rerun the same command to resume an interrupted transfer. Completed files are reused and partial files are excluded from import.
+
+```bash
+python load_tusz.py --download-only
+python load_tueg.py --download-only
+```
+
+The default destinations are `datasets/TUSZ/v2.0.6/` and `datasets/TUEG/v2.0.2/`. To select a different approved version use `--release vX.Y.Z` consistently for estimation, download and upload. File limits apply only to local reading. Transfers reject `--sample`, `--input-file` and `--limit-files` to prevent unexpected full downloads.
+
+The two download commands never upload data. Review current access grants, permitted users, sidecars, storage and overlap between the two corpora before importing. Use a separate authorized database if existing readers are outside the agreement. Real-file compatibility requires verification against your approved release.
 
 ### Partial DEAP mirror
 
@@ -230,8 +259,8 @@ policies="$HOME/.config/brain_db"
 python load_deap.py    --upload --release deap-mat     --policy "$policies/deap.json"
 python load_seed.py    --upload --release seed-original --policy "$policies/seed.json"
 python load_dreamer.py --upload --release v1           --policy "$policies/dreamer.json"
-python load_tueg.py    --upload --release tueg-snapshot --policy "$policies/tueg.json"
-python load_tusz.py    --upload --release tusz-snapshot --policy "$policies/tusz.json"
+python load_tueg.py    --upload --release v2.0.2 --policy "$policies/tueg.json"
+python load_tusz.py    --upload --release v2.0.6 --policy "$policies/tusz.json"
 )
 ```
 
