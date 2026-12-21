@@ -45,12 +45,12 @@
 \color{body}\raggedright
 \heading{IMPORTS \quad / \quad 20–21 DEC 2026 UTC}{Import time and storage by dataset}
 Ten public collections, DREAMER and an authorized DEAP subset produced 6,239 recordings from
-2,856 primary files. Compression reduced 588.04 GiB of signals to 205.93 GiB (2.86×).\par
+2,856 primary files. Compression reduced 588.04 GiB of signals to 205.93 GiB, saving 64.98\%.\par
 \vspace{13pt}
 \noindent\stat{6,239}{Recordings}\hfill\stat{18 h 55 min}{Approximate load time}\hfill
 \stat{226.29 GiB}{Estimated database growth}\par
 \vspace{12pt}
-{\small\setlength{\tabcolsep}{3pt}\datatable{datasets.tex}}
+{\small\setlength{\tabcolsep}{2pt}\datatable{datasets.tex}}
 \vspace{5pt}
 {\small\color{muted}Channels per recording include auxiliary signals. Time is in hours, minutes and seconds.
 A dash indicates an unavailable measurement or an inapplicable total.\par}
@@ -58,7 +58,7 @@ A dash indicates an unavailable measurement or an inapplicable total.\par}
 \note{Recording units.}{BCI IV-1 includes six synthetic recordings. BCI IV-3 contains MEG trials and BCI IV-4 includes ECoG. DEAP covers 480 restricted trials. DREAMER stores a baseline and a stimulus recording for each of its 414 restricted trials. Each of the 324 OpenBMI files produced six recordings, including the rest segments.}
 \note{Load time.}{The timer covers decoding, source hashing, compression, inserts and commits. It excludes downloads. EEGMMI includes an initial recording and a second pass that skipped it.}
 \note{\textsuperscript{\textdagger} Approximate time.}{Sleep-EDF stopped after 71 recordings. The job log gives 19 min 53 s for this pass. Importing the remaining 126 took 27 min 14 s. The total excludes the gap between passes.}
-\note{Storage.}{DB growth estimates changes in shared data and index allocation. Uncompressed size sums samples times bytes per sample for each block. Compressed size counts the zlib payloads. The ratio divides uncompressed bytes by compressed bytes, using byte totals for the last row.}
+\note{Storage.}{DB growth estimates changes in shared data and index allocation. The ratio divides uncompressed signal bytes by compressed bytes. Savings give the percentage of uncompressed signal bytes saved by zlib. The last row uses combined byte counts.}
 \footline{benchmarks/}{Dataset measurements and import passes}
 \newpage
 \heading{QUERIES \quad / \quad 21 DEC 2026 UTC}{Query performance}

@@ -192,7 +192,7 @@ redirect_select()
 page("benchmarks", "\n\n".join([
     "# Dataset benchmarks",
     moved_section("select-performance", "performance/#query-performance"),
-    "Compare recording counts, channels, import times, signal sizes and compression ratios across the 15 datasets. "
+    "Compare recording counts, channels, import times, signal sizes, compression ratios and storage savings across the 15 datasets. "
     "Select a dataset name to jump to its profile. For query timings across the entire database, "
     "see [Database performance](performance.md#query-performance).",
     "[Dataset CSV](select/imports.csv){ .md-button .md-button--primary } "

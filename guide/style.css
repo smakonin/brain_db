@@ -40,8 +40,8 @@
   background: #e2f4f2;
 }
 .md-typeset .dataset-table table :is(th, td) {
-  font-size: .73rem;
-  padding: .5em .38em;
+  font-size: .7rem;
+  padding: .55em .3em;
 }
 .md-typeset .dataset-table tbody tr:last-child td {
   background: #e2f4f2;

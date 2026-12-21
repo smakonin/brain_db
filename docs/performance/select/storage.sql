@@ -20,7 +20,9 @@ WITH per_recording AS (
 SELECT d.acronym AS dataset, dr.version AS `release`, recordings, channel_samples, signal_blocks,
        compressed_signal_bytes, ROUND(compressed_signal_bytes / 1048576.0, 2) AS compressed_signal_mib,
        uncompressed_signal_bytes, ROUND(uncompressed_signal_bytes / 1048576.0, 2) AS uncompressed_signal_mib,
-       ROUND(CAST(uncompressed_signal_bytes AS DECIMAL(38,8)) / NULLIF(compressed_signal_bytes, 0), 6) AS compression_ratio
+       ROUND(CAST(uncompressed_signal_bytes AS DECIMAL(38,8)) / NULLIF(compressed_signal_bytes, 0), 6) AS compression_ratio,
+       ROUND(100 * (CAST(uncompressed_signal_bytes AS DECIMAL(38,8)) - compressed_signal_bytes)
+             / NULLIF(uncompressed_signal_bytes, 0), 6) AS storage_savings_pct
 FROM per_release
 JOIN dataset_release dr USING (release_id)
 JOIN dataset d USING (dataset_id)

@@ -17,38 +17,38 @@
 \heading{21 DEC 2026}{Import time and storage by dataset}
 
 {\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.07}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
 \toprule
-Dataset & Recordings & Channels & Load time & \shortstack[r]{DB growth\\(MiB)} & \shortstack[r]{Uncompressed\\(MiB)} & \shortstack[r]{Compressed\\(MiB)} & \shortstack[r]{Compression\\ratio} \\
+Dataset & Recordings & Channels & Load time & \shortstack[r]{DB growth\\(MiB)} & \shortstack[r]{Uncompressed\\(MiB)} & \shortstack[r]{Compressed\\(MiB)} & \shortstack[r]{Compression\\ratio} & \shortstack[r]{Storage\\savings} \\
 \midrule
-BCI IV-1 & 14 & 59 & 00:32:54 & 3,089.02 & 3,326.80 & 2,331.13 & 1.43× \\
-BCI IV-2a & 18 & 25 & 00:11:35 & 797.27 & 2,297.72 & 720.45 & 3.19× \\
-BCI IV-2b & 45 & 6 & 00:23:31 & 426.88 & 1,082.50 & 406.43 & 2.66× \\
-BCI IV-3 & 467 & 10 & 00:04:42 & 72.00 & 14.25 & 13.84 & 1.03× \\
-BCI IV-4 & 6 & 48--69 & 00:02:46 & 288.02 & 371.55 & 202.63 & 1.83× \\
-EEGMMI & 1,526 & 64 & 00:40:09 & 2,905.09 & 6,790.38 & 2,467.91 & 2.75× \\
-CHB-MIT & 686 & 22--38 & 03:05:19 & 37,426.48 & 87,265.48 & 31,841.66 & 2.74× \\
-DEAP (subset) & 480 & 40 & 00:22:37 & 993.52 & 1,181.25 & 1,048.89 & 1.13× \\
-SEED & 0 & --- & --- & --- & --- & --- & --- \\
-Sleep-EDF & 197 & 5--7 & 00:47:07\textsuperscript{\textdagger} & 9,388.08 & 16,620.44 & 6,742.00 & 2.47× \\
-TUEG & 0 & --- & --- & --- & --- & --- & --- \\
-HGD & 28 & 133 & 01:13:28 & 11,209.03 & 26,206.14 & 11,623.70 & 2.25× \\
-DREAMER & 828 & 16 & 00:05:14 & 3.05 & 1,625.95 & 428.59 & 3.79× \\
-TUSZ & 0 & --- & --- & --- & --- & --- & --- \\
-OpenBMI & 1,944 & 62--66 & 11:25:30 & 165,120.67 & 455,367.39 & 153,045.62 & 2.98× \\
+BCI IV-1 & 14 & 59 & 00:32:54 & 3,089.02 & 3,326.80 & 2,331.13 & 1.43× & 29.93\% \\
+BCI IV-2a & 18 & 25 & 00:11:35 & 797.27 & 2,297.72 & 720.45 & 3.19× & 68.64\% \\
+BCI IV-2b & 45 & 6 & 00:23:31 & 426.88 & 1,082.50 & 406.43 & 2.66× & 62.45\% \\
+BCI IV-3 & 467 & 10 & 00:04:42 & 72.00 & 14.25 & 13.84 & 1.03× & 2.92\% \\
+BCI IV-4 & 6 & 48--69 & 00:02:46 & 288.02 & 371.55 & 202.63 & 1.83× & 45.46\% \\
+EEGMMI & 1,526 & 64 & 00:40:09 & 2,905.09 & 6,790.38 & 2,467.91 & 2.75× & 63.66\% \\
+CHB-MIT & 686 & 22--38 & 03:05:19 & 37,426.48 & 87,265.48 & 31,841.66 & 2.74× & 63.51\% \\
+DEAP (subset) & 480 & 40 & 00:22:37 & 993.52 & 1,181.25 & 1,048.89 & 1.13× & 11.21\% \\
+SEED & 0 & --- & --- & --- & --- & --- & --- & --- \\
+Sleep-EDF & 197 & 5--7 & 00:47:07\textsuperscript{\textdagger} & 9,388.08 & 16,620.44 & 6,742.00 & 2.47× & 59.44\% \\
+TUEG & 0 & --- & --- & --- & --- & --- & --- & --- \\
+HGD & 28 & 133 & 01:13:28 & 11,209.03 & 26,206.14 & 11,623.70 & 2.25× & 55.65\% \\
+DREAMER & 828 & 16 & 00:05:14 & 3.05 & 1,625.95 & 428.59 & 3.79× & 73.64\% \\
+TUSZ & 0 & --- & --- & --- & --- & --- & --- & --- \\
+OpenBMI & 1,944 & 62--66 & 11:25:30 & 165,120.67 & 455,367.39 & 153,045.62 & 2.98× & 66.39\% \\
 \midrule
-\textbf{Total} & \textbf{6,239} & \textbf{---} & \textbf{18:54:52\textsuperscript{\textdagger}} & \textbf{231,719.09} & \textbf{602,149.85} & \textbf{210,872.86} & \textbf{2.86×} \\
+\textbf{Total} & \textbf{6,239} & \textbf{---} & \textbf{18:54:52\textsuperscript{\textdagger}} & \textbf{231,719.09} & \textbf{602,149.85} & \textbf{210,872.86} & \textbf{2.86×} & \textbf{64.98\%} \\
 \bottomrule
 \end{tabular*}
 
 \par}\vspace{6pt}
-\small Channels include auxiliary signals. Times use hours, minutes and seconds. DB growth estimates the change in MariaDB allocation during import. Signal sizes cover all channels before and after zlib compression. Compression ratio divides uncompressed bytes by compressed bytes. The total uses the sums of bytes. Dashes mark unavailable values. \textsuperscript{\textdagger} The first Sleep-EDF pass uses job-log timing.
+\small Channels include auxiliary signals. Times use hours, minutes and seconds. DB growth estimates the change in MariaDB allocation during import. Signal sizes cover all channels before and after zlib compression. Storage savings show the percentage of uncompressed bytes saved. Totals use combined byte counts. Dashes mark unavailable values. \textsuperscript{\textdagger} The first Sleep-EDF pass uses job-log timing.
 \clearpage\normalsize\heading{01 / 15}{BCI Competition IV, dataset 1}
 \textbf{Complete import}\hfill ASCII \quad / \quad 59 EEG\par\vspace{13pt}
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
 \stat{14}{Recordings}\hfill\stat{59}{Channels}\hfill\stat{00:32:54}{Load time}\hfill\stat{3,089.02}{DB growth (MiB)}
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
-\stat[.32]{3,326.80}{Uncompressed (MiB)}\hfill\stat[.32]{2,331.13}{Compressed (MiB)}\hfill\stat[.32]{1.43×}{Compression ratio}
+\stat{3,326.80}{Uncompressed (MiB)}\hfill\stat{2,331.13}{Compressed (MiB)}\hfill\stat{1.43×}{Compression ratio}\hfill\stat{29.93\%}{Storage savings}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
 14 primary files, 1,744,202,722 channel samples and 1,400 annotations. The 106,967 signal blocks contain 3,488,405,444 bytes before compression and 2,444,371,967 bytes after compression.
@@ -61,7 +61,7 @@ The 14 recordings include eight human and six synthetic signals. The reader reta
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
 \stat{18}{Recordings}\hfill\stat{25}{Channels}\hfill\stat{00:11:35}{Load time}\hfill\stat{797.27}{DB growth (MiB)}
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
-\stat[.32]{2,297.72}{Uncompressed (MiB)}\hfill\stat[.32]{720.45}{Compressed (MiB)}\hfill\stat[.32]{3.19×}{Compression ratio}
+\stat{2,297.72}{Uncompressed (MiB)}\hfill\stat{720.45}{Compressed (MiB)}\hfill\stat{3.19×}{Compression ratio}\hfill\stat{68.64\%}{Storage savings}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
 18 primary files, 301,166,500 channel samples and 11,068 annotations. The 9,375 signal blocks contain 2,409,332,000 bytes before compression and 755,448,806 bytes after compression.
@@ -74,7 +74,7 @@ The reader maps 22 EEG positions, retains three eye-movement channels and distin
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
 \stat{45}{Recordings}\hfill\stat{6}{Channels}\hfill\stat{00:23:31}{Load time}\hfill\stat{426.88}{DB growth (MiB)}
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
-\stat[.32]{1,082.50}{Uncompressed (MiB)}\hfill\stat[.32]{406.43}{Compressed (MiB)}\hfill\stat[.32]{2.66×}{Compression ratio}
+\stat{1,082.50}{Uncompressed (MiB)}\hfill\stat{406.43}{Compressed (MiB)}\hfill\stat{2.66×}{Compression ratio}\hfill\stat{62.45\%}{Storage savings}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
 45 primary files, 141,885,360 channel samples and 19,093 annotations. The 4,506 signal blocks contain 1,135,082,880 bytes before compression and 426,169,394 bytes after compression.
@@ -87,7 +87,7 @@ The three bipolar EEG channels measure the sensorimotor region. Three EOG channe
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
 \stat{467}{Recordings}\hfill\stat{10}{Channels}\hfill\stat{00:04:42}{Load time}\hfill\stat{72.00}{DB growth (MiB)}
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
-\stat[.32]{14.25}{Uncompressed (MiB)}\hfill\stat[.32]{13.84}{Compressed (MiB)}\hfill\stat[.32]{1.03×}{Compression ratio}
+\stat{14.25}{Uncompressed (MiB)}\hfill\stat{13.84}{Compressed (MiB)}\hfill\stat{1.03×}{Compression ratio}\hfill\stat{2.92\%}{Storage savings}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
 2 primary files, 1,868,000 channel samples and 467 annotations. The 4,670 signal blocks contain 14,944,000 bytes before compression and 14,507,584 bytes after compression.
@@ -100,7 +100,7 @@ Each trial is a separate recording. Training trials carry movement directions. T
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
 \stat{6}{Recordings}\hfill\stat{48–69}{Channels}\hfill\stat{00:02:46}{Load time}\hfill\stat{288.02}{DB growth (MiB)}
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
-\stat[.32]{371.55}{Uncompressed (MiB)}\hfill\stat[.32]{202.63}{Compressed (MiB)}\hfill\stat[.32]{1.83×}{Compression ratio}
+\stat{371.55}{Uncompressed (MiB)}\hfill\stat{202.63}{Compressed (MiB)}\hfill\stat{1.83×}{Compression ratio}\hfill\stat{45.46\%}{Storage savings}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
 3 primary files, 110,400,000 channel samples and 0 annotations. The 3,675 signal blocks contain 389,600,000 bytes before compression and 212,475,707 bytes after compression.
@@ -113,7 +113,7 @@ A training recording includes five additional glove signals. The electrode order
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
 \stat{1,526}{Recordings}\hfill\stat{64}{Channels}\hfill\stat{00:40:09}{Load time}\hfill\stat{2,905.09}{DB growth (MiB)}
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
-\stat[.32]{6,790.38}{Uncompressed (MiB)}\hfill\stat[.32]{2,467.91}{Compressed (MiB)}\hfill\stat[.32]{2.75×}{Compression ratio}
+\stat{6,790.38}{Uncompressed (MiB)}\hfill\stat{2,467.91}{Compressed (MiB)}\hfill\stat{2.75×}{Compression ratio}\hfill\stat{63.66\%}{Storage savings}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
 1,526 primary files, 1,780,056,064 channel samples and 39,569 annotations. The 97,664 signal blocks contain 7,120,224,256 bytes before compression and 2,587,791,052 bytes after compression.
@@ -126,7 +126,7 @@ The first pass loaded one recording. The second loaded 1,525 more and skipped th
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
 \stat{686}{Recordings}\hfill\stat{22–38}{Channels}\hfill\stat{03:05:19}{Load time}\hfill\stat{37,426.48}{DB growth (MiB)}
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
-\stat[.32]{87,265.48}{Uncompressed (MiB)}\hfill\stat[.32]{31,841.66}{Compressed (MiB)}\hfill\stat[.32]{2.74×}{Compression ratio}
+\stat{87,265.48}{Uncompressed (MiB)}\hfill\stat{31,841.66}{Compressed (MiB)}\hfill\stat{2.74×}{Compression ratio}\hfill\stat{63.51\%}{Storage savings}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
 686 primary files, 22,876,123,136 channel samples and 198 annotations. The 712,477 signal blocks contain 91,504,492,544 bytes before compression and 33,388,403,174 bytes after compression.
@@ -139,7 +139,7 @@ The seizure summary provides interval boundaries. The channel ordinal distinguis
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
 \stat{480}{Recordings}\hfill\stat{40}{Channels}\hfill\stat{00:22:37}{Load time}\hfill\stat{993.52}{DB growth (MiB)}
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
-\stat[.32]{1,181.25}{Uncompressed (MiB)}\hfill\stat[.32]{1,048.89}{Compressed (MiB)}\hfill\stat[.32]{1.13×}{Compression ratio}
+\stat{1,181.25}{Uncompressed (MiB)}\hfill\stat{1,048.89}{Compressed (MiB)}\hfill\stat{1.13×}{Compression ratio}\hfill\stat{11.21\%}{Storage savings}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
 12 primary files, 154,828,800 channel samples and 480 annotations. The 19,200 signal blocks contain 1,238,630,400 bytes before compression and 1,099,837,903 bytes after compression.
@@ -152,7 +152,7 @@ This restricted subset covers 12 of 32 participants and 40 trials per participan
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
 \stat{0}{Recordings}\hfill\stat{—}{Channels}\hfill\stat{—}{Load time}\hfill\stat{—}{DB growth (MiB)}
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
-\stat[.32]{—}{Uncompressed (MiB)}\hfill\stat[.32]{—}{Compressed (MiB)}\hfill\stat[.32]{—}{Compression ratio}
+\stat{—}{Uncompressed (MiB)}\hfill\stat{—}{Compressed (MiB)}\hfill\stat{—}{Compression ratio}\hfill\stat{—}{Storage savings}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
 No recordings were loaded. Timing and storage measurements are unavailable.
@@ -165,7 +165,7 @@ Use the original preprocessed trial matrices and the accompanying label file. Se
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
 \stat{197}{Recordings}\hfill\stat{5–7}{Channels}\hfill\stat{00:47:07\textsuperscript{\textdagger}}{Load time}\hfill\stat{9,388.08}{DB growth (MiB)}
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
-\stat[.32]{16,620.44}{Uncompressed (MiB)}\hfill\stat[.32]{6,742.00}{Compressed (MiB)}\hfill\stat[.32]{2.47×}{Compression ratio}
+\stat{16,620.44}{Uncompressed (MiB)}\hfill\stat{6,742.00}{Compressed (MiB)}\hfill\stat{2.47×}{Compression ratio}\hfill\stat{59.44\%}{Storage savings}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
 197 primary files, 4,356,948,980 channel samples and 28,452 annotations. The 133,619 signal blocks contain 17,427,795,920 bytes before compression and 7,069,501,295 bytes after compression.
@@ -178,7 +178,7 @@ The first pass loaded 71 recordings in approximately 19 min 53 s. Its allocation
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
 \stat{0}{Recordings}\hfill\stat{—}{Channels}\hfill\stat{—}{Load time}\hfill\stat{—}{DB growth (MiB)}
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
-\stat[.32]{—}{Uncompressed (MiB)}\hfill\stat[.32]{—}{Compressed (MiB)}\hfill\stat[.32]{—}{Compression ratio}
+\stat{—}{Uncompressed (MiB)}\hfill\stat{—}{Compressed (MiB)}\hfill\stat{—}{Compression ratio}\hfill\stat{—}{Storage savings}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
 No recordings were loaded. Timing and storage measurements are unavailable.
@@ -191,7 +191,7 @@ The reader handles the waveform tree. Clinical narratives are excluded. Check re
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
 \stat{28}{Recordings}\hfill\stat{133}{Channels}\hfill\stat{01:13:28}{Load time}\hfill\stat{11,209.03}{DB growth (MiB)}
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
-\stat[.32]{26,206.14}{Uncompressed (MiB)}\hfill\stat[.32]{11,623.70}{Compressed (MiB)}\hfill\stat[.32]{2.25×}{Compression ratio}
+\stat{26,206.14}{Uncompressed (MiB)}\hfill\stat{11,623.70}{Compressed (MiB)}\hfill\stat{2.25×}{Compression ratio}\hfill\stat{55.65\%}{Storage savings}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
 28 primary files, 6,869,782,500 channel samples and 13,484 annotations. The 211,337 signal blocks contain 27,479,130,000 bytes before compression and 12,188,333,151 bytes after compression.
@@ -204,7 +204,7 @@ Training and test partitions are preserved. The import includes the auxiliary ey
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
 \stat{828}{Recordings}\hfill\stat{16}{Channels}\hfill\stat{00:05:14}{Load time}\hfill\stat{3.05}{DB growth (MiB)}
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
-\stat[.32]{1,625.95}{Uncompressed (MiB)}\hfill\stat[.32]{428.59}{Compressed (MiB)}\hfill\stat[.32]{3.79×}{Compression ratio}
+\stat{1,625.95}{Uncompressed (MiB)}\hfill\stat{428.59}{Compressed (MiB)}\hfill\stat{3.79×}{Compression ratio}\hfill\stat{73.64\%}{Storage savings}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
 1 primary file, 255,739,392 channel samples and 828 annotations. The 15,502 signal blocks contain 1,704,929,280 bytes before compression and 449,409,297 bytes after compression.
@@ -217,7 +217,7 @@ The restricted release includes 23 participants and 18 trials each. Each trial h
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
 \stat{0}{Recordings}\hfill\stat{—}{Channels}\hfill\stat{—}{Load time}\hfill\stat{—}{DB growth (MiB)}
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
-\stat[.32]{—}{Uncompressed (MiB)}\hfill\stat[.32]{—}{Compressed (MiB)}\hfill\stat[.32]{—}{Compression ratio}
+\stat{—}{Uncompressed (MiB)}\hfill\stat{—}{Compressed (MiB)}\hfill\stat{—}{Compression ratio}\hfill\stat{—}{Storage savings}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
 No recordings were loaded. Timing and storage measurements are unavailable.
@@ -230,7 +230,7 @@ The event table keeps binary and multiclass seizure layers separate. Check for o
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
 \stat{1,944}{Recordings}\hfill\stat{62–66}{Channels}\hfill\stat{11:25:30}{Load time}\hfill\stat{165,120.67}{DB growth (MiB)}
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
-\stat[.32]{455,367.39}{Uncompressed (MiB)}\hfill\stat[.32]{153,045.62}{Compressed (MiB)}\hfill\stat[.32]{2.98×}{Compression ratio}
+\stat{455,367.39}{Uncompressed (MiB)}\hfill\stat{153,045.62}{Compressed (MiB)}\hfill\stat{2.98×}{Compression ratio}\hfill\stat{66.39\%}{Storage savings}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
 324 primary files, 59,685,914,160 channel samples and 491,616 annotations. The 1,856,838 signal blocks contain 477,487,313,280 bytes before compression and 160,479,965,559 bytes after compression.

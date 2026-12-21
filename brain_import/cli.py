@@ -51,10 +51,12 @@ def ingest(
                     stats[k] += result[k]
         if not found:
             raise ValueError("No recordings decoded from matched file")
+    raw = stats["uncompressed_signal_bytes"]
+    compressed = stats["compressed_signal_bytes"]
     stats.update(
         dataset=dataset,
-        compression_ratio=(stats["uncompressed_signal_bytes"] / stats["compressed_signal_bytes"]
-                           if stats["compressed_signal_bytes"] else None),
+        compression_ratio=raw / compressed if compressed else None,
+        storage_savings_pct=100 * (raw - compressed) / raw if raw else None,
         source_manifest=manifest.hexdigest(),
         seconds=round(time.monotonic() - start, 6),
         primary_files=len(paths),

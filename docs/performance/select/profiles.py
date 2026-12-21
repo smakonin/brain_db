@@ -50,7 +50,7 @@ def generate(records):
             r"\small Channels include auxiliary signals. Times use hours, minutes and seconds. "
             r"DB growth estimates the change in MariaDB allocation during import. "
             r"Signal sizes cover all channels before and after zlib compression. "
-            r"Compression ratio divides uncompressed bytes by compressed bytes. The total uses the sums of bytes. "
+            r"Storage savings show the percentage of uncompressed bytes saved. Totals use combined byte counts. "
             r"Dashes mark unavailable values. "
             r"\textsuperscript{\textdagger} The first Sleep-EDF pass uses job-log timing."]
     for i, row in enumerate(records, 1):
@@ -58,7 +58,7 @@ def generate(records):
         title, expected, fmt, note = sources[key]
         if key == "DEAP":
             fmt = "Preprocessed .dat"
-        _, count, channels, time, size, raw, signals, ratio = metrics[i-1]
+        _, count, channels, time, size, raw, signals, ratio, savings = metrics[i-1]
         loaded = int(row["recordings"]) > 0
         if loaded:
             scope = {"DEAP": "Restricted subset", "DREAMER": "Complete import (restricted)"}.get(key, "Complete import")
@@ -81,9 +81,9 @@ def generate(records):
                            zip((count, channels, time, size),
                                ("Recordings", "Channels", "Load time", "DB growth (MiB)"))),
             r"\par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}",
-            r"\hfill".join(r"\stat[.32]{" + v + "}{" + label + "}" for v, label in
-                           zip((raw, signals, ratio),
-                               ("Uncompressed (MiB)", "Compressed (MiB)", "Compression ratio"))),
+            r"\hfill".join(r"\stat{" + v + "}{" + label + "}" for v, label in
+                           zip((raw, signals, ratio, savings.replace("%", r"\%")),
+                               ("Uncompressed (MiB)", "Compressed (MiB)", "Compression ratio", "Storage savings"))),
             r"\end{minipage}}\endgroup\par",
             r"\topic{Import scope}", detail,
             r"\topic{Recording structure}", NOTES.get(key, note),

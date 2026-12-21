@@ -153,11 +153,13 @@ def test_atomic_and_repeatable(tmp_path, engine):
     assert imported["recordings"] == 1
     assert repeated["skipped"] == 1 and repeated["compressed_signal_bytes"] == 0
     assert repeated["uncompressed_signal_bytes"] == 0 and repeated["compression_ratio"] is None
+    assert repeated["storage_savings_pct"] is None
     with engine.connect() as c:
         size = c.scalar(sa.select(sa.func.sum(sa.func.length(block.c.payload))))
         assert imported["compressed_signal_bytes"] == size > 0
         assert imported["uncompressed_signal_bytes"] == x.nbytes
         assert imported["compression_ratio"] == pytest.approx(x.nbytes / size)
+        assert imported["storage_savings_pct"] == pytest.approx(100 * (1 - size / x.nbytes))
         assert np.array_equal(np.concatenate(list(read_channel(c, 1, 127))), x[:, 127])
     p.write_bytes(b"different")
     with pytest.raises(ValueError, match="changed"):

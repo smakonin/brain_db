@@ -22,6 +22,10 @@ def duration(seconds):
     return f"{hours:02}:{minutes:02}:{seconds:02}"
 
 
+def savings_pct(raw, compressed):
+    return 100 * (raw - compressed) / raw
+
+
 def dataset_rows():
     passes = rows("passes.csv")
     imports = rows("imports.csv")
@@ -47,9 +51,10 @@ def dataset_rows():
         if r["scope"] == "not loaded":
             if (int(r["recordings"]) or r["load_seconds"] or r["db_growth_bytes"]
                     or r["compressed_signal_bytes"] or r["signal_blocks"]
-                    or r["uncompressed_signal_bytes"] or r["compression_ratio"]):
+                    or r["uncompressed_signal_bytes"] or r["compression_ratio"]
+                    or r["storage_savings_pct"]):
                 raise ValueError(f"Unexpected measurements for {dataset}")
-            yield [label, "0", *["—"] * 6]
+            yield [label, "0", *["—"] * 7]
             continue
         signal = int(r["compressed_signal_bytes"])
         raw = int(r["uncompressed_signal_bytes"])
@@ -59,6 +64,9 @@ def dataset_rows():
             raise ValueError(f"Inconsistent compressed signal measurements for {dataset}")
         if raw < int(r["channel_samples"]) or r["compression_ratio"] != f"{raw / signal:.6f}":
             raise ValueError(f"Inconsistent compression ratio for {dataset}")
+        savings = savings_pct(raw, signal)
+        if r["storage_savings_pct"] != f"{savings:.6f}":
+            raise ValueError(f"Inconsistent storage savings for {dataset}")
         parts = [p for p in passes if p["dataset"] == dataset and p["release"] == r["release"]]
         growth = sum(int(p["db_growth_bytes"]) for p in parts)
         elapsed = sum(Decimal(p["load_seconds"]) for p in parts)
@@ -74,7 +82,7 @@ def dataset_rows():
             time += "†"
         yield [label, f"{count:,}", lo if lo == hi else f"{lo}–{hi}", time,
                f"{growth / 2**20:,.2f}", f"{raw / 2**20:,.2f}", f"{signal / 2**20:,.2f}",
-               f"{raw / signal:.2f}×"]
+               f"{raw / signal:.2f}×", f"{savings:.2f}%"]
         total_bytes += growth
         total_raw += raw
         total_signal += signal
@@ -83,7 +91,7 @@ def dataset_rows():
         raise ValueError("Database growth does not reconcile")
     yield ["Total", f"{sum(expected.values()):,}", "—", duration(total_time) + "†",
            f"{total_bytes / 2**20:,.2f}", f"{total_raw / 2**20:,.2f}", f"{total_signal / 2**20:,.2f}",
-           f"{total_raw / total_signal:.2f}×"]
+           f"{total_raw / total_signal:.2f}×", f"{savings_pct(total_raw, total_signal):.2f}%"]
 
 
 def query_rows():
@@ -104,12 +112,13 @@ def render(name, heading, table, document):
 
     def tex(row):
         return (" & ".join(row) + r" \\").replace("–", "--").replace("—", "---").replace(
-            "†", r"\textsuperscript{\textdagger}")
+            "†", r"\textsuperscript{\textdagger}").replace("%", r"\%")
 
     n = len(heading) - 1
     markdown = [md(heading), "|---|" + "---:|" * n]
     tex_heading = [r"\shortstack[r]{" + h.replace(" (MiB)", r"\\(MiB)").replace(
-        "Compression ratio", r"Compression\\ratio") + "}" if name == "datasets" and i >= 4 else h
+        "Compression ratio", r"Compression\\ratio").replace("Storage savings", r"Storage\\savings")
+        + "}" if name == "datasets" and i >= 4 else h
         for i, h in enumerate(heading)]
     latex = [r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l" + "r" * n + "@{}}",
              r"\toprule", tex(tex_heading), r"\midrule"]
@@ -133,7 +142,8 @@ def render(name, heading, table, document):
 
 if __name__ == "__main__":
     render("datasets", ["Dataset", "Recordings", "Channels", "Load time",
-                        "DB growth (MiB)", "Uncompressed (MiB)", "Compressed (MiB)", "Compression ratio"],
+                        "DB growth (MiB)", "Uncompressed (MiB)", "Compressed (MiB)", "Compression ratio",
+                        "Storage savings"],
            dataset_rows(), HERE.parent / "README.md")
     render("queries", ["Query", "Rows", "Min (ms)", "Median (ms)", "P95 (ms)", "Max (ms)"],
            query_rows(), HERE / "README.md")
