@@ -39,8 +39,11 @@ Arrows point to the referenced table. PK marks a primary key, FK a foreign key a
 def report_table(text, key):
     """Style the shared Markdown table without changing its GitHub rendering."""
     css = "results-table dataset-table" if key == "datasets" else "results-table"
+    if key == "queries":
+        text = text.replace("<!-- queries -->",
+                            "Select a heading to sort, then select it again to reverse the order.\n\n<!-- queries -->")
     text = text.replace(f"<!-- {key} -->", f'<div class="{css}" markdown="1">')
-    return text.replace(f"<!-- /{key} -->", "</div>")
+    return text.replace(f"<!-- /{key} -->", '</div>\n\n<script src="../benchmark-sort.js?v=2" defer></script>')
 
 
 def redirect_select():
@@ -199,7 +202,7 @@ page("benchmarks", "\n\n".join([
     "[Dataset CSV](select/imports.csv){ .md-button .md-button--primary } "
     "[All 15 profiles (PDF)](benchmarks/benchmarks.pdf){ .md-button } "
     "[Overview image](benchmarks/overview.png){ .md-button }",
-    "## Dataset imports", dataset_table.strip(), '<script src="../benchmark-sort.js" defer></script>',
+    "## Dataset imports", dataset_table.strip(),
     storage.strip(),
     details("Load time, recording counts and dataset notes", "**Load time**" + notes),
     "[Import passes](select/passes.csv) · [LaTeX table](select/datasets.tex) · "

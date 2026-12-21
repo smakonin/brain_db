@@ -27,7 +27,8 @@
 }
 .md-typeset .results-table table th {
   background: #075a59;
-  color: white;
+  color: #fff;
+  position: relative;
   vertical-align: middle;
 }
 .md-typeset .results-table table td:not(:first-child) {
@@ -43,14 +44,14 @@
   font-size: .7rem;
   padding: .55em .3em;
 }
-.md-typeset .dataset-table th {
-  position: relative;
-}
-.md-typeset .dataset-table .benchmark-sort {
+.md-typeset .results-table .benchmark-sort {
+  appearance: none;
+  background: transparent;
+  border: 0;
   display: block;
   width: 100%;
   padding: 0 0 .72em;
-  color: inherit;
+  color: #fff;
   font: inherit;
   text-align: inherit;
   cursor: pointer;
@@ -83,8 +84,9 @@ th:not([aria-sort]) .benchmark-sort::before {
   height: .76em;
   clip-path: polygon(50% 0, 100% 40%, 0 40%, 0 60%, 100% 60%, 50% 100%, 0 60%, 0 40%);
 }
-.md-typeset .dataset-table table th:is(:hover, :focus-within, [aria-sort]) {
-  background: #103f51;
+.benchmark-sort:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .15em;
 }
 th[aria-sort] .benchmark-sort::before {
   background: white;
@@ -92,7 +94,7 @@ th[aria-sort] .benchmark-sort::before {
 th[aria-sort="descending"] .benchmark-sort::before {
   transform: rotate(180deg);
 }
-.md-typeset .dataset-table :is(tfoot, tbody:last-child) tr:last-child td {
+.md-typeset .dataset-table table > tfoot > tr > td {
   background: #e2f4f2;
   border-top: 2px solid #075a59;
   color: #144443;

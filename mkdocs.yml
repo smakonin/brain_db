@@ -47,7 +47,7 @@ markdown_extensions:
   - pymdownx.details
   - toc:
       permalink: true
-extra_css: [style.css]
+extra_css: ["style.css?v=2"]
 copyright: Copyright © 2026 Stephen Makonin · MIT licence
 nav:
   - Start here: index.md

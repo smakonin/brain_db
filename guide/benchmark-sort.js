@@ -1,12 +1,11 @@
 // Keep the original Markdown table readable when JavaScript is unavailable.
-(() => {
-  const table = document.querySelector(".dataset-table table");
-  if (!table || table.tFoot) return;
-
+document.querySelectorAll(".results-table table").forEach(table => {
+  if (table.querySelector(".benchmark-sort")) return;
   const body = table.tBodies[0];
   const total = body.lastElementChild;
-  if (total?.cells[0].textContent.trim() !== "Total") return;
-  table.createTFoot().append(total);
+  if (total?.cells[0].textContent.trim() === "Total") {
+    table.createTFoot().append(total);
+  }
 
   const names = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
   const rows = Array.from(body.rows);
@@ -45,4 +44,4 @@
       body.append(...sorted.map(item => item.row));
     });
   });
-})();
+});
