@@ -44,13 +44,19 @@
   font-size: .7rem;
   padding: .55em .3em;
 }
+.md-typeset .dataset-table table th {
+  font-size: .68rem;
+  padding-inline: .27em;
+}
 .md-typeset .results-table .benchmark-sort {
   appearance: none;
   background: transparent;
   border: 0;
-  display: block;
-  width: 100%;
-  padding: 0 0 .72em;
+  display: inline-flex;
+  align-items: center;
+  gap: .22em;
+  padding: 0;
+  vertical-align: middle;
   color: #fff;
   font: inherit;
   text-align: inherit;
@@ -68,20 +74,15 @@
 }
 .benchmark-sort::before {
   content: "";
-  position: absolute;
-  bottom: .38em;
-  right: .4em;
-  width: .6em;
-  height: .38em;
+  order: 1;
+  flex: 0 0 .5em;
+  width: .5em;
+  height: .34em;
   background: #9bd4cc;
   clip-path: polygon(0 100%, 50% 0, 100% 100%);
 }
-th:first-child .benchmark-sort::before {
-  left: .4em;
-}
 th:not([aria-sort]) .benchmark-sort::before {
-  bottom: .21em;
-  height: .76em;
+  height: .7em;
   clip-path: polygon(50% 0, 100% 40%, 0 40%, 0 60%, 100% 60%, 50% 100%, 0 60%, 0 40%);
 }
 .benchmark-sort:is(:hover, :focus-visible) {
