@@ -3,6 +3,7 @@
 -- Count matches are a progress check. Reconcile the source manifests separately.
 -- OpenBMI 100542 expects 54 participants x 2 sessions x 3 tasks = 324 files.
 -- Count train and test plus pre-rest and post-rest for each split (6 per file).
+-- DREAMER 1.0.2 has 23 participants x 18 trials x 2 phases = 828 recordings.
 WITH planned (seq, acronym, target_recordings) AS (
     SELECT 1, 'BCICIV_1', 14
     UNION ALL SELECT 2, 'BCICIV_2a', 18
@@ -34,6 +35,7 @@ WITH planned (seq, acronym, target_recordings) AS (
                WHEN p.acronym = 'DEAP' AND i.version = 'kaggle-harshilgupta28-v1-subset'
                    THEN 480
                WHEN p.acronym = 'OpenBMI' AND i.version = '100542' THEN 1944
+               WHEN p.acronym = 'DREAMER' AND i.version = '1.0.2' THEN 828
                ELSE p.target_recordings
            END AS target
     FROM planned p LEFT JOIN inventory i ON i.acronym = p.acronym

@@ -14,7 +14,7 @@
   {\fontsize{16}{19}\selectfont\bfseries #1\par}{\small #2\par}\end{minipage}}
 \begin{document}
 \color{navy}\raggedright
-\heading{20 DEC 2026}{Import time and storage by dataset}
+\heading{21 DEC 2026}{Import time and storage by dataset}
 
 {\small\renewcommand{\arraystretch}{1.07}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
@@ -33,16 +33,16 @@ SEED & 0 & --- & --- & --- \\
 Sleep-EDF & 197 & 5--7 & 00:47:07\textsuperscript{\textdagger} & 9,388.08 \\
 TUEG & 0 & --- & --- & --- \\
 HGD & 28 & 133 & 01:13:28 & 11,209.03 \\
-DREAMER & 0 & --- & --- & --- \\
+DREAMER & 828 & 16 & 00:05:14 & 3.05 \\
 TUSZ & 0 & --- & --- & --- \\
 OpenBMI & 1,944 & 62--66 & 11:25:30 & 165,120.67 \\
 \midrule
-\textbf{Total} & \textbf{5,411} & \textbf{---} & \textbf{18:49:38\textsuperscript{\textdagger}} & \textbf{231,716.05} \\
+\textbf{Total} & \textbf{6,239} & \textbf{---} & \textbf{18:54:52\textsuperscript{\textdagger}} & \textbf{231,719.09} \\
 \bottomrule
 \end{tabular*}
 
 \par}\vspace{6pt}
-\small Channels include auxiliary signals. Times use hours, minutes and seconds. DB size estimates growth in data and index allocation during each import. DEAP covers 12 participants. Dashes mark unavailable or inapplicable values. \textsuperscript{\textdagger} The first Sleep-EDF pass uses job-log timing.
+\small Channels include auxiliary signals. Times use hours, minutes and seconds. DB size estimates growth in data and index allocation during each import. DREAMER contains 428.59 MiB of compressed signals despite the 3.05 MiB allocation increase. Dashes mark unavailable values. \textsuperscript{\textdagger} The first Sleep-EDF pass uses job-log timing.
 \clearpage\normalsize\heading{01 / 15}{BCI Competition IV, dataset 1}
 \textbf{Complete import}\hfill ASCII \quad / \quad 59 EEG\par\vspace{13pt}
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
@@ -176,14 +176,14 @@ Training and test partitions are preserved. The import includes the auxiliary ey
 \vfill{\small\color{teal}\hrule}\vspace{6pt}
 \small Channels are counted per recording. Load time (hh:mm:ss) includes decoding, hashing, compression and database writes. DB size estimates the increase in allocated data and index space across the shared tables. Downloads and source files are excluded.\par
 \clearpage\normalsize\heading{13 / 15}{DREAMER}
-\textbf{Awaiting authorized files}\hfill MATLAB \quad / \quad 14 EEG + 2 ECG\par\vspace{13pt}
+\textbf{Complete import (restricted)}\hfill MATLAB \quad / \quad 14 EEG + 2 ECG\par\vspace{13pt}
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
-\stat{0}{Recordings}\hfill\stat{—}{Channels}\hfill\stat{—}{Load time}\hfill\stat{—}{DB size (MiB)}
+\stat{828}{Recordings}\hfill\stat{16}{Channels}\hfill\stat{00:05:14}{Load time}\hfill\stat{3.05}{DB size (MiB)}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
-No recordings were loaded. Timing and storage measurements are unavailable.
+1 primary file, 255,739,392 channel samples and 828 annotations. The compressed signals occupy 428.59 MiB. MariaDB reported only 3.05 MiB of additional allocation across the shared tables.
 \topic{Recording structure}
-EEG and ECG have independent sampling rates. The reader stores baseline and stimulus segments separately, with ratings attached to the stimulus.
+The restricted release includes 23 participants and 18 trials each. Each trial has a baseline and a stimulus recording. The reader retains 14 EEG channels at 128 Hz and two ECG channels at 256 Hz. Stimulus annotations carry ratings of valence, arousal and dominance.
 \vfill{\small\color{teal}\hrule}\vspace{6pt}
 \small Channels are counted per recording. Load time (hh:mm:ss) includes decoding, hashing, compression and database writes. DB size estimates the increase in allocated data and index space across the shared tables. Downloads and source files are excluded.\par
 \clearpage\normalsize\heading{14 / 15}{Temple University Hospital Seizure Detection}

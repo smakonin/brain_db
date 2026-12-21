@@ -18,141 +18,141 @@
 <path d="M634.00 50v208" stroke="#cbdbdf"/>
 <text x="634.00" y="279" text-anchor="middle" font-size="16">10,000</text>
 <text x="22" y="82">Release counts</text>
-<path d="M335.62 76H353.59" stroke="#508889" stroke-width="2"/>
-<text x="798" y="82" text-anchor="end" font-weight="bold">4.470</text>
-<circle cx="349.43" cy="66" r="3.8" fill="#087c77" opacity=".72"><title>Trial 1 · 5.0861 ms</title></circle>
-<circle cx="353.55" cy="71" r="3.8" fill="#087c77" opacity=".72"><title>Trial 2 · 5.6755 ms</title></circle>
-<circle cx="353.59" cy="76" r="3.8" fill="#087c77" opacity=".72"><title>Trial 3 · 5.6821 ms</title></circle>
-<circle cx="353.33" cy="81" r="3.8" fill="#087c77" opacity=".72"><title>Trial 4 · 5.6422 ms</title></circle>
-<circle cx="353.55" cy="86" r="3.8" fill="#087c77" opacity=".72"><title>Trial 5 · 5.6765 ms</title></circle>
-<circle cx="353.41" cy="66" r="3.8" fill="#087c77" opacity=".72"><title>Trial 6 · 5.6551 ms</title></circle>
-<circle cx="353.12" cy="71" r="3.8" fill="#087c77" opacity=".72"><title>Trial 7 · 5.6117 ms</title></circle>
-<circle cx="351.74" cy="76" r="3.8" fill="#087c77" opacity=".72"><title>Trial 8 · 5.4092 ms</title></circle>
-<circle cx="350.50" cy="81" r="3.8" fill="#087c77" opacity=".72"><title>Trial 9 · 5.2334 ms</title></circle>
-<circle cx="350.14" cy="86" r="3.8" fill="#087c77" opacity=".72"><title>Trial 10 · 5.1832 ms</title></circle>
-<circle cx="348.92" cy="66" r="3.8" fill="#087c77" opacity=".72"><title>Trial 11 · 5.0177 ms</title></circle>
-<circle cx="347.84" cy="71" r="3.8" fill="#087c77" opacity=".72"><title>Trial 12 · 4.8749 ms</title></circle>
-<circle cx="346.43" cy="76" r="3.8" fill="#087c77" opacity=".72"><title>Trial 13 · 4.6956 ms</title></circle>
-<circle cx="345.97" cy="81" r="3.8" fill="#087c77" opacity=".72"><title>Trial 14 · 4.6384 ms</title></circle>
-<circle cx="345.11" cy="86" r="3.8" fill="#087c77" opacity=".72"><title>Trial 15 · 4.5324 ms</title></circle>
-<circle cx="344.06" cy="66" r="3.8" fill="#087c77" opacity=".72"><title>Trial 16 · 4.4073 ms</title></circle>
-<circle cx="342.86" cy="71" r="3.8" fill="#087c77" opacity=".72"><title>Trial 17 · 4.2695 ms</title></circle>
-<circle cx="342.59" cy="76" r="3.8" fill="#087c77" opacity=".72"><title>Trial 18 · 4.2387 ms</title></circle>
-<circle cx="341.97" cy="81" r="3.8" fill="#087c77" opacity=".72"><title>Trial 19 · 4.1692 ms</title></circle>
-<circle cx="340.87" cy="86" r="3.8" fill="#087c77" opacity=".72"><title>Trial 20 · 4.0487 ms</title></circle>
-<circle cx="339.52" cy="66" r="3.8" fill="#087c77" opacity=".72"><title>Trial 21 · 3.9049 ms</title></circle>
-<circle cx="339.22" cy="71" r="3.8" fill="#087c77" opacity=".72"><title>Trial 22 · 3.8743 ms</title></circle>
-<circle cx="338.56" cy="76" r="3.8" fill="#087c77" opacity=".72"><title>Trial 23 · 3.8069 ms</title></circle>
-<circle cx="337.58" cy="81" r="3.8" fill="#087c77" opacity=".72"><title>Trial 24 · 3.7088 ms</title></circle>
-<circle cx="336.86" cy="86" r="3.8" fill="#087c77" opacity=".72"><title>Trial 25 · 3.6381 ms</title></circle>
-<circle cx="336.37" cy="66" r="3.8" fill="#087c77" opacity=".72"><title>Trial 26 · 3.5909 ms</title></circle>
-<circle cx="335.81" cy="71" r="3.8" fill="#087c77" opacity=".72"><title>Trial 27 · 3.5377 ms</title></circle>
-<circle cx="335.62" cy="76" r="3.8" fill="#087c77" opacity=".72"><title>Trial 28 · 3.5202 ms</title></circle>
-<circle cx="335.64" cy="81" r="3.8" fill="#087c77" opacity=".72"><title>Trial 29 · 3.5218 ms</title></circle>
-<circle cx="335.62" cy="86" r="3.8" fill="#087c77" opacity=".72"><title>Trial 30 · 3.5196 ms</title></circle>
-<path d="M344.59 60v32" stroke="#a14317" stroke-width="3"/>
+<path d="M340.14 76H341.02" stroke="#508889" stroke-width="2"/>
+<text x="798" y="82" text-anchor="end" font-weight="bold">4.010</text>
+<circle cx="341.02" cy="66" r="3.8" fill="#087c77" opacity=".72"><title>Trial 1 · 4.0643 ms</title></circle>
+<circle cx="340.54" cy="71" r="3.8" fill="#087c77" opacity=".72"><title>Trial 2 · 4.0134 ms</title></circle>
+<circle cx="340.48" cy="76" r="3.8" fill="#087c77" opacity=".72"><title>Trial 3 · 4.0071 ms</title></circle>
+<circle cx="340.48" cy="81" r="3.8" fill="#087c77" opacity=".72"><title>Trial 4 · 4.0065 ms</title></circle>
+<circle cx="340.50" cy="86" r="3.8" fill="#087c77" opacity=".72"><title>Trial 5 · 4.0089 ms</title></circle>
+<circle cx="340.29" cy="66" r="3.8" fill="#087c77" opacity=".72"><title>Trial 6 · 3.9867 ms</title></circle>
+<circle cx="340.27" cy="71" r="3.8" fill="#087c77" opacity=".72"><title>Trial 7 · 3.9844 ms</title></circle>
+<circle cx="340.19" cy="76" r="3.8" fill="#087c77" opacity=".72"><title>Trial 8 · 3.9763 ms</title></circle>
+<circle cx="340.57" cy="81" r="3.8" fill="#087c77" opacity=".72"><title>Trial 9 · 4.0165 ms</title></circle>
+<circle cx="340.51" cy="86" r="3.8" fill="#087c77" opacity=".72"><title>Trial 10 · 4.0101 ms</title></circle>
+<circle cx="340.50" cy="66" r="3.8" fill="#087c77" opacity=".72"><title>Trial 11 · 4.0083 ms</title></circle>
+<circle cx="340.61" cy="71" r="3.8" fill="#087c77" opacity=".72"><title>Trial 12 · 4.0200 ms</title></circle>
+<circle cx="340.57" cy="76" r="3.8" fill="#087c77" opacity=".72"><title>Trial 13 · 4.0166 ms</title></circle>
+<circle cx="340.57" cy="81" r="3.8" fill="#087c77" opacity=".72"><title>Trial 14 · 4.0167 ms</title></circle>
+<circle cx="340.20" cy="86" r="3.8" fill="#087c77" opacity=".72"><title>Trial 15 · 3.9767 ms</title></circle>
+<circle cx="340.16" cy="66" r="3.8" fill="#087c77" opacity=".72"><title>Trial 16 · 3.9723 ms</title></circle>
+<circle cx="340.31" cy="71" r="3.8" fill="#087c77" opacity=".72"><title>Trial 17 · 3.9883 ms</title></circle>
+<circle cx="340.14" cy="76" r="3.8" fill="#087c77" opacity=".72"><title>Trial 18 · 3.9710 ms</title></circle>
+<circle cx="340.74" cy="81" r="3.8" fill="#087c77" opacity=".72"><title>Trial 19 · 4.0343 ms</title></circle>
+<circle cx="340.51" cy="86" r="3.8" fill="#087c77" opacity=".72"><title>Trial 20 · 4.0100 ms</title></circle>
+<circle cx="340.60" cy="66" r="3.8" fill="#087c77" opacity=".72"><title>Trial 21 · 4.0190 ms</title></circle>
+<circle cx="340.62" cy="71" r="3.8" fill="#087c77" opacity=".72"><title>Trial 22 · 4.0218 ms</title></circle>
+<circle cx="340.75" cy="76" r="3.8" fill="#087c77" opacity=".72"><title>Trial 23 · 4.0356 ms</title></circle>
+<circle cx="340.58" cy="81" r="3.8" fill="#087c77" opacity=".72"><title>Trial 24 · 4.0176 ms</title></circle>
+<circle cx="340.48" cy="86" r="3.8" fill="#087c77" opacity=".72"><title>Trial 25 · 4.0070 ms</title></circle>
+<circle cx="340.61" cy="66" r="3.8" fill="#087c77" opacity=".72"><title>Trial 26 · 4.0209 ms</title></circle>
+<circle cx="340.47" cy="71" r="3.8" fill="#087c77" opacity=".72"><title>Trial 27 · 4.0058 ms</title></circle>
+<circle cx="340.43" cy="76" r="3.8" fill="#087c77" opacity=".72"><title>Trial 28 · 4.0017 ms</title></circle>
+<circle cx="340.58" cy="81" r="3.8" fill="#087c77" opacity=".72"><title>Trial 29 · 4.0170 ms</title></circle>
+<circle cx="340.58" cy="86" r="3.8" fill="#087c77" opacity=".72"><title>Trial 30 · 4.0170 ms</title></circle>
+<path d="M340.51 60v32" stroke="#a14317" stroke-width="3"/>
 <text x="22" y="134">High-density EEG</text>
-<path d="M449.37 128H451.55" stroke="#508889" stroke-width="2"/>
-<text x="798" y="134" text-anchor="end" font-weight="bold">74.941</text>
-<circle cx="451.55" cy="118" r="3.8" fill="#087c77" opacity=".72"><title>Trial 1 · 77.3185 ms</title></circle>
-<circle cx="451.48" cy="123" r="3.8" fill="#087c77" opacity=".72"><title>Trial 2 · 77.1874 ms</title></circle>
-<circle cx="450.37" cy="128" r="3.8" fill="#087c77" opacity=".72"><title>Trial 3 · 74.9290 ms</title></circle>
-<circle cx="450.77" cy="133" r="3.8" fill="#087c77" opacity=".72"><title>Trial 4 · 75.7285 ms</title></circle>
-<circle cx="450.77" cy="138" r="3.8" fill="#087c77" opacity=".72"><title>Trial 5 · 75.7374 ms</title></circle>
-<circle cx="450.73" cy="118" r="3.8" fill="#087c77" opacity=".72"><title>Trial 6 · 75.6499 ms</title></circle>
-<circle cx="450.10" cy="123" r="3.8" fill="#087c77" opacity=".72"><title>Trial 7 · 74.3902 ms</title></circle>
-<circle cx="450.57" cy="128" r="3.8" fill="#087c77" opacity=".72"><title>Trial 8 · 75.3303 ms</title></circle>
-<circle cx="449.55" cy="133" r="3.8" fill="#087c77" opacity=".72"><title>Trial 9 · 73.3152 ms</title></circle>
-<circle cx="450.51" cy="138" r="3.8" fill="#087c77" opacity=".72"><title>Trial 10 · 75.2180 ms</title></circle>
-<circle cx="450.49" cy="118" r="3.8" fill="#087c77" opacity=".72"><title>Trial 11 · 75.1655 ms</title></circle>
-<circle cx="450.15" cy="123" r="3.8" fill="#087c77" opacity=".72"><title>Trial 12 · 74.4920 ms</title></circle>
-<circle cx="450.40" cy="128" r="3.8" fill="#087c77" opacity=".72"><title>Trial 13 · 74.9809 ms</title></circle>
-<circle cx="449.37" cy="133" r="3.8" fill="#087c77" opacity=".72"><title>Trial 14 · 72.9627 ms</title></circle>
-<circle cx="450.34" cy="138" r="3.8" fill="#087c77" opacity=".72"><title>Trial 15 · 74.8599 ms</title></circle>
-<circle cx="450.38" cy="118" r="3.8" fill="#087c77" opacity=".72"><title>Trial 16 · 74.9524 ms</title></circle>
-<circle cx="449.54" cy="123" r="3.8" fill="#087c77" opacity=".72"><title>Trial 17 · 73.2966 ms</title></circle>
-<circle cx="450.47" cy="128" r="3.8" fill="#087c77" opacity=".72"><title>Trial 18 · 75.1247 ms</title></circle>
-<circle cx="450.41" cy="133" r="3.8" fill="#087c77" opacity=".72"><title>Trial 19 · 75.0031 ms</title></circle>
-<circle cx="449.72" cy="138" r="3.8" fill="#087c77" opacity=".72"><title>Trial 20 · 73.6382 ms</title></circle>
-<circle cx="449.53" cy="118" r="3.8" fill="#087c77" opacity=".72"><title>Trial 21 · 73.2697 ms</title></circle>
-<circle cx="450.10" cy="123" r="3.8" fill="#087c77" opacity=".72"><title>Trial 22 · 74.3839 ms</title></circle>
-<circle cx="449.63" cy="128" r="3.8" fill="#087c77" opacity=".72"><title>Trial 23 · 73.4675 ms</title></circle>
-<circle cx="450.42" cy="133" r="3.8" fill="#087c77" opacity=".72"><title>Trial 24 · 75.0208 ms</title></circle>
-<circle cx="450.40" cy="138" r="3.8" fill="#087c77" opacity=".72"><title>Trial 25 · 74.9844 ms</title></circle>
-<circle cx="450.40" cy="118" r="3.8" fill="#087c77" opacity=".72"><title>Trial 26 · 74.9825 ms</title></circle>
-<circle cx="449.87" cy="123" r="3.8" fill="#087c77" opacity=".72"><title>Trial 27 · 73.9396 ms</title></circle>
-<circle cx="449.41" cy="128" r="3.8" fill="#087c77" opacity=".72"><title>Trial 28 · 73.0387 ms</title></circle>
-<circle cx="450.33" cy="133" r="3.8" fill="#087c77" opacity=".72"><title>Trial 29 · 74.8567 ms</title></circle>
-<circle cx="449.97" cy="138" r="3.8" fill="#087c77" opacity=".72"><title>Trial 30 · 74.1379 ms</title></circle>
-<path d="M450.38 112v32" stroke="#a14317" stroke-width="3"/>
+<path d="M451.47 128H459.34" stroke="#508889" stroke-width="2"/>
+<text x="798" y="134" text-anchor="end" font-weight="bold">79.322</text>
+<circle cx="452.95" cy="118" r="3.8" fill="#087c77" opacity=".72"><title>Trial 1 · 80.2691 ms</title></circle>
+<circle cx="452.99" cy="123" r="3.8" fill="#087c77" opacity=".72"><title>Trial 2 · 80.3378 ms</title></circle>
+<circle cx="452.84" cy="128" r="3.8" fill="#087c77" opacity=".72"><title>Trial 3 · 80.0262 ms</title></circle>
+<circle cx="452.87" cy="133" r="3.8" fill="#087c77" opacity=".72"><title>Trial 4 · 80.1002 ms</title></circle>
+<circle cx="452.82" cy="138" r="3.8" fill="#087c77" opacity=".72"><title>Trial 5 · 79.9870 ms</title></circle>
+<circle cx="452.78" cy="118" r="3.8" fill="#087c77" opacity=".72"><title>Trial 6 · 79.8919 ms</title></circle>
+<circle cx="452.79" cy="123" r="3.8" fill="#087c77" opacity=".72"><title>Trial 7 · 79.9172 ms</title></circle>
+<circle cx="459.34" cy="128" r="3.8" fill="#087c77" opacity=".72"><title>Trial 8 · 95.1604 ms</title></circle>
+<circle cx="452.64" cy="133" r="3.8" fill="#087c77" opacity=".72"><title>Trial 9 · 79.5977 ms</title></circle>
+<circle cx="452.54" cy="138" r="3.8" fill="#087c77" opacity=".72"><title>Trial 10 · 79.3945 ms</title></circle>
+<circle cx="451.85" cy="118" r="3.8" fill="#087c77" opacity=".72"><title>Trial 11 · 77.9343 ms</title></circle>
+<circle cx="451.74" cy="123" r="3.8" fill="#087c77" opacity=".72"><title>Trial 12 · 77.7235 ms</title></circle>
+<circle cx="452.52" cy="128" r="3.8" fill="#087c77" opacity=".72"><title>Trial 13 · 79.3385 ms</title></circle>
+<circle cx="452.50" cy="133" r="3.8" fill="#087c77" opacity=".72"><title>Trial 14 · 79.3074 ms</title></circle>
+<circle cx="452.51" cy="138" r="3.8" fill="#087c77" opacity=".72"><title>Trial 15 · 79.3375 ms</title></circle>
+<circle cx="452.44" cy="118" r="3.8" fill="#087c77" opacity=".72"><title>Trial 16 · 79.1692 ms</title></circle>
+<circle cx="451.65" cy="123" r="3.8" fill="#087c77" opacity=".72"><title>Trial 17 · 77.5293 ms</title></circle>
+<circle cx="452.57" cy="128" r="3.8" fill="#087c77" opacity=".72"><title>Trial 18 · 79.4632 ms</title></circle>
+<circle cx="452.49" cy="133" r="3.8" fill="#087c77" opacity=".72"><title>Trial 19 · 79.2822 ms</title></circle>
+<circle cx="452.54" cy="138" r="3.8" fill="#087c77" opacity=".72"><title>Trial 20 · 79.3843 ms</title></circle>
+<circle cx="451.47" cy="118" r="3.8" fill="#087c77" opacity=".72"><title>Trial 21 · 77.1542 ms</title></circle>
+<circle cx="452.44" cy="123" r="3.8" fill="#087c77" opacity=".72"><title>Trial 22 · 79.1697 ms</title></circle>
+<circle cx="452.40" cy="128" r="3.8" fill="#087c77" opacity=".72"><title>Trial 23 · 79.0887 ms</title></circle>
+<circle cx="452.23" cy="133" r="3.8" fill="#087c77" opacity=".72"><title>Trial 24 · 78.7412 ms</title></circle>
+<circle cx="452.61" cy="138" r="3.8" fill="#087c77" opacity=".72"><title>Trial 25 · 79.5366 ms</title></circle>
+<circle cx="452.44" cy="118" r="3.8" fill="#087c77" opacity=".72"><title>Trial 26 · 79.1818 ms</title></circle>
+<circle cx="452.50" cy="123" r="3.8" fill="#087c77" opacity=".72"><title>Trial 27 · 79.2964 ms</title></circle>
+<circle cx="452.47" cy="128" r="3.8" fill="#087c77" opacity=".72"><title>Trial 28 · 79.2413 ms</title></circle>
+<circle cx="452.47" cy="133" r="3.8" fill="#087c77" opacity=".72"><title>Trial 29 · 79.2503 ms</title></circle>
+<circle cx="452.45" cy="138" r="3.8" fill="#087c77" opacity=".72"><title>Trial 30 · 79.1964 ms</title></circle>
+<path d="M452.51 112v32" stroke="#a14317" stroke-width="3"/>
 <text x="22" y="186">Annotation counts</text>
-<path d="M538.11 180H551.62" stroke="#508889" stroke-width="2"/>
-<text x="798" y="186" text-anchor="end" font-weight="bold">777.461</text>
-<circle cx="551.62" cy="170" r="3.8" fill="#087c77" opacity=".72"><title>Trial 1 · 1,113.2079 ms</title></circle>
-<circle cx="538.46" cy="175" r="3.8" fill="#087c77" opacity=".72"><title>Trial 2 · 783.7106 ms</title></circle>
-<circle cx="538.16" cy="180" r="3.8" fill="#087c77" opacity=".72"><title>Trial 3 · 777.5189 ms</title></circle>
-<circle cx="538.13" cy="185" r="3.8" fill="#087c77" opacity=".72"><title>Trial 4 · 776.9513 ms</title></circle>
-<circle cx="538.16" cy="190" r="3.8" fill="#087c77" opacity=".72"><title>Trial 5 · 777.5984 ms</title></circle>
-<circle cx="538.53" cy="170" r="3.8" fill="#087c77" opacity=".72"><title>Trial 6 · 785.1759 ms</title></circle>
-<circle cx="538.12" cy="175" r="3.8" fill="#087c77" opacity=".72"><title>Trial 7 · 776.7868 ms</title></circle>
-<circle cx="538.38" cy="180" r="3.8" fill="#087c77" opacity=".72"><title>Trial 8 · 782.2274 ms</title></circle>
-<circle cx="538.48" cy="185" r="3.8" fill="#087c77" opacity=".72"><title>Trial 9 · 784.3048 ms</title></circle>
-<circle cx="538.15" cy="190" r="3.8" fill="#087c77" opacity=".72"><title>Trial 10 · 777.3612 ms</title></circle>
-<circle cx="538.15" cy="170" r="3.8" fill="#087c77" opacity=".72"><title>Trial 11 · 777.2974 ms</title></circle>
-<circle cx="538.16" cy="175" r="3.8" fill="#087c77" opacity=".72"><title>Trial 12 · 777.5539 ms</title></circle>
-<circle cx="538.12" cy="180" r="3.8" fill="#087c77" opacity=".72"><title>Trial 13 · 776.7754 ms</title></circle>
-<circle cx="538.23" cy="185" r="3.8" fill="#087c77" opacity=".72"><title>Trial 14 · 779.0131 ms</title></circle>
-<circle cx="538.15" cy="190" r="3.8" fill="#087c77" opacity=".72"><title>Trial 15 · 777.4023 ms</title></circle>
-<circle cx="538.12" cy="170" r="3.8" fill="#087c77" opacity=".72"><title>Trial 16 · 776.7611 ms</title></circle>
-<circle cx="538.15" cy="175" r="3.8" fill="#087c77" opacity=".72"><title>Trial 17 · 777.2732 ms</title></circle>
-<circle cx="538.18" cy="180" r="3.8" fill="#087c77" opacity=".72"><title>Trial 18 · 778.0603 ms</title></circle>
-<circle cx="538.17" cy="185" r="3.8" fill="#087c77" opacity=".72"><title>Trial 19 · 777.7445 ms</title></circle>
-<circle cx="538.14" cy="190" r="3.8" fill="#087c77" opacity=".72"><title>Trial 20 · 777.2148 ms</title></circle>
-<circle cx="538.18" cy="170" r="3.8" fill="#087c77" opacity=".72"><title>Trial 21 · 778.0406 ms</title></circle>
-<circle cx="538.13" cy="175" r="3.8" fill="#087c77" opacity=".72"><title>Trial 22 · 777.0402 ms</title></circle>
-<circle cx="538.15" cy="180" r="3.8" fill="#087c77" opacity=".72"><title>Trial 23 · 777.3708 ms</title></circle>
-<circle cx="538.12" cy="185" r="3.8" fill="#087c77" opacity=".72"><title>Trial 24 · 776.6911 ms</title></circle>
-<circle cx="538.11" cy="190" r="3.8" fill="#087c77" opacity=".72"><title>Trial 25 · 776.5397 ms</title></circle>
-<circle cx="538.30" cy="170" r="3.8" fill="#087c77" opacity=".72"><title>Trial 26 · 780.5481 ms</title></circle>
-<circle cx="538.47" cy="175" r="3.8" fill="#087c77" opacity=".72"><title>Trial 27 · 784.0042 ms</title></circle>
-<circle cx="538.12" cy="180" r="3.8" fill="#087c77" opacity=".72"><title>Trial 28 · 776.8325 ms</title></circle>
-<circle cx="538.11" cy="185" r="3.8" fill="#087c77" opacity=".72"><title>Trial 29 · 776.4708 ms</title></circle>
-<circle cx="538.19" cy="190" r="3.8" fill="#087c77" opacity=".72"><title>Trial 30 · 778.2718 ms</title></circle>
-<path d="M538.15 164v32" stroke="#a14317" stroke-width="3"/>
+<path d="M537.86 180H554.93" stroke="#508889" stroke-width="2"/>
+<text x="798" y="186" text-anchor="end" font-weight="bold">772.183</text>
+<circle cx="554.93" cy="170" r="3.8" fill="#087c77" opacity=".72"><title>Trial 1 · 1,215.8747 ms</title></circle>
+<circle cx="537.98" cy="175" r="3.8" fill="#087c77" opacity=".72"><title>Trial 2 · 773.9523 ms</title></circle>
+<circle cx="537.89" cy="180" r="3.8" fill="#087c77" opacity=".72"><title>Trial 3 · 771.9465 ms</title></circle>
+<circle cx="537.89" cy="185" r="3.8" fill="#087c77" opacity=".72"><title>Trial 4 · 771.9805 ms</title></circle>
+<circle cx="537.88" cy="190" r="3.8" fill="#087c77" opacity=".72"><title>Trial 5 · 771.7402 ms</title></circle>
+<circle cx="537.87" cy="170" r="3.8" fill="#087c77" opacity=".72"><title>Trial 6 · 771.6267 ms</title></circle>
+<circle cx="537.87" cy="175" r="3.8" fill="#087c77" opacity=".72"><title>Trial 7 · 771.5629 ms</title></circle>
+<circle cx="538.22" cy="180" r="3.8" fill="#087c77" opacity=".72"><title>Trial 8 · 778.8811 ms</title></circle>
+<circle cx="537.89" cy="185" r="3.8" fill="#087c77" opacity=".72"><title>Trial 9 · 771.9670 ms</title></circle>
+<circle cx="538.26" cy="190" r="3.8" fill="#087c77" opacity=".72"><title>Trial 10 · 779.6567 ms</title></circle>
+<circle cx="537.88" cy="170" r="3.8" fill="#087c77" opacity=".72"><title>Trial 11 · 771.8766 ms</title></circle>
+<circle cx="537.88" cy="175" r="3.8" fill="#087c77" opacity=".72"><title>Trial 12 · 771.8016 ms</title></circle>
+<circle cx="537.86" cy="180" r="3.8" fill="#087c77" opacity=".72"><title>Trial 13 · 771.4377 ms</title></circle>
+<circle cx="537.90" cy="185" r="3.8" fill="#087c77" opacity=".72"><title>Trial 14 · 772.2960 ms</title></circle>
+<circle cx="537.95" cy="190" r="3.8" fill="#087c77" opacity=".72"><title>Trial 15 · 773.1898 ms</title></circle>
+<circle cx="538.19" cy="170" r="3.8" fill="#087c77" opacity=".72"><title>Trial 16 · 778.1650 ms</title></circle>
+<circle cx="537.95" cy="175" r="3.8" fill="#087c77" opacity=".72"><title>Trial 17 · 773.1388 ms</title></circle>
+<circle cx="537.90" cy="180" r="3.8" fill="#087c77" opacity=".72"><title>Trial 18 · 772.2621 ms</title></circle>
+<circle cx="538.03" cy="185" r="3.8" fill="#087c77" opacity=".72"><title>Trial 19 · 774.9068 ms</title></circle>
+<circle cx="537.87" cy="190" r="3.8" fill="#087c77" opacity=".72"><title>Trial 20 · 771.6277 ms</title></circle>
+<circle cx="537.91" cy="170" r="3.8" fill="#087c77" opacity=".72"><title>Trial 21 · 772.3908 ms</title></circle>
+<circle cx="537.87" cy="175" r="3.8" fill="#087c77" opacity=".72"><title>Trial 22 · 771.4934 ms</title></circle>
+<circle cx="537.87" cy="180" r="3.8" fill="#087c77" opacity=".72"><title>Trial 23 · 771.6706 ms</title></circle>
+<circle cx="538.19" cy="185" r="3.8" fill="#087c77" opacity=".72"><title>Trial 24 · 778.1796 ms</title></circle>
+<circle cx="538.31" cy="190" r="3.8" fill="#087c77" opacity=".72"><title>Trial 25 · 780.7735 ms</title></circle>
+<circle cx="537.90" cy="170" r="3.8" fill="#087c77" opacity=".72"><title>Trial 26 · 772.1046 ms</title></circle>
+<circle cx="538.31" cy="175" r="3.8" fill="#087c77" opacity=".72"><title>Trial 27 · 780.7419 ms</title></circle>
+<circle cx="537.87" cy="180" r="3.8" fill="#087c77" opacity=".72"><title>Trial 28 · 771.6498 ms</title></circle>
+<circle cx="537.89" cy="185" r="3.8" fill="#087c77" opacity=".72"><title>Trial 29 · 772.0245 ms</title></circle>
+<circle cx="538.30" cy="190" r="3.8" fill="#087c77" opacity=".72"><title>Trial 30 · 780.5128 ms</title></circle>
+<path d="M537.90 164v32" stroke="#a14317" stroke-width="3"/>
 <text x="22" y="238">Signal blocks</text>
-<path d="M272.29 232H306.10" stroke="#508889" stroke-width="2"/>
-<text x="798" y="238" text-anchor="end" font-weight="bold">1.296</text>
-<circle cx="272.29" cy="222" r="3.8" fill="#087c77" opacity=".72"><title>Trial 1 · 0.6509 ms</title></circle>
-<circle cx="292.77" cy="227" r="3.8" fill="#087c77" opacity=".72"><title>Trial 2 · 1.1237 ms</title></circle>
-<circle cx="295.55" cy="232" r="3.8" fill="#087c77" opacity=".72"><title>Trial 3 · 1.2098 ms</title></circle>
-<circle cx="290.69" cy="237" r="3.8" fill="#087c77" opacity=".72"><title>Trial 4 · 1.0628 ms</title></circle>
-<circle cx="302.51" cy="242" r="3.8" fill="#087c77" opacity=".72"><title>Trial 5 · 1.4565 ms</title></circle>
-<circle cx="306.10" cy="222" r="3.8" fill="#087c77" opacity=".72"><title>Trial 6 · 1.6026 ms</title></circle>
-<circle cx="299.07" cy="227" r="3.8" fill="#087c77" opacity=".72"><title>Trial 7 · 1.3290 ms</title></circle>
-<circle cx="298.31" cy="232" r="3.8" fill="#087c77" opacity=".72"><title>Trial 8 · 1.3024 ms</title></circle>
-<circle cx="299.13" cy="237" r="3.8" fill="#087c77" opacity=".72"><title>Trial 9 · 1.3310 ms</title></circle>
-<circle cx="297.72" cy="242" r="3.8" fill="#087c77" opacity=".72"><title>Trial 10 · 1.2819 ms</title></circle>
-<circle cx="299.96" cy="222" r="3.8" fill="#087c77" opacity=".72"><title>Trial 11 · 1.3609 ms</title></circle>
-<circle cx="297.27" cy="227" r="3.8" fill="#087c77" opacity=".72"><title>Trial 12 · 1.2667 ms</title></circle>
-<circle cx="297.19" cy="232" r="3.8" fill="#087c77" opacity=".72"><title>Trial 13 · 1.2640 ms</title></circle>
-<circle cx="299.85" cy="237" r="3.8" fill="#087c77" opacity=".72"><title>Trial 14 · 1.3567 ms</title></circle>
-<circle cx="299.88" cy="242" r="3.8" fill="#087c77" opacity=".72"><title>Trial 15 · 1.3578 ms</title></circle>
-<circle cx="298.13" cy="222" r="3.8" fill="#087c77" opacity=".72"><title>Trial 16 · 1.2961 ms</title></circle>
-<circle cx="297.13" cy="227" r="3.8" fill="#087c77" opacity=".72"><title>Trial 17 · 1.2620 ms</title></circle>
-<circle cx="296.67" cy="232" r="3.8" fill="#087c77" opacity=".72"><title>Trial 18 · 1.2464 ms</title></circle>
-<circle cx="299.62" cy="237" r="3.8" fill="#087c77" opacity=".72"><title>Trial 19 · 1.3484 ms</title></circle>
-<circle cx="304.54" cy="242" r="3.8" fill="#087c77" opacity=".72"><title>Trial 20 · 1.5375 ms</title></circle>
-<circle cx="298.77" cy="222" r="3.8" fill="#087c77" opacity=".72"><title>Trial 21 · 1.3182 ms</title></circle>
-<circle cx="299.70" cy="227" r="3.8" fill="#087c77" opacity=".72"><title>Trial 22 · 1.3515 ms</title></circle>
-<circle cx="299.44" cy="232" r="3.8" fill="#087c77" opacity=".72"><title>Trial 23 · 1.3422 ms</title></circle>
-<circle cx="299.35" cy="237" r="3.8" fill="#087c77" opacity=".72"><title>Trial 24 · 1.3387 ms</title></circle>
-<circle cx="297.16" cy="242" r="3.8" fill="#087c77" opacity=".72"><title>Trial 25 · 1.2629 ms</title></circle>
-<circle cx="298.12" cy="222" r="3.8" fill="#087c77" opacity=".72"><title>Trial 26 · 1.2957 ms</title></circle>
-<circle cx="294.35" cy="227" r="3.8" fill="#087c77" opacity=".72"><title>Trial 27 · 1.1717 ms</title></circle>
-<circle cx="293.37" cy="232" r="3.8" fill="#087c77" opacity=".72"><title>Trial 28 · 1.1417 ms</title></circle>
-<circle cx="295.70" cy="237" r="3.8" fill="#087c77" opacity=".72"><title>Trial 29 · 1.2148 ms</title></circle>
-<circle cx="297.71" cy="242" r="3.8" fill="#087c77" opacity=".72"><title>Trial 30 · 1.2816 ms</title></circle>
-<path d="M298.13 216v32" stroke="#a14317" stroke-width="3"/>
+<path d="M246.21 232H271.79" stroke="#508889" stroke-width="2"/>
+<text x="798" y="238" text-anchor="end" font-weight="bold">0.342</text>
+<circle cx="271.79" cy="222" r="3.8" fill="#087c77" opacity=".72"><title>Trial 1 · 0.6424 ms</title></circle>
+<circle cx="257.15" cy="227" r="3.8" fill="#087c77" opacity=".72"><title>Trial 2 · 0.4348 ms</title></circle>
+<circle cx="256.40" cy="232" r="3.8" fill="#087c77" opacity=".72"><title>Trial 3 · 0.4262 ms</title></circle>
+<circle cx="253.68" cy="237" r="3.8" fill="#087c77" opacity=".72"><title>Trial 4 · 0.3964 ms</title></circle>
+<circle cx="253.45" cy="242" r="3.8" fill="#087c77" opacity=".72"><title>Trial 5 · 0.3940 ms</title></circle>
+<circle cx="252.24" cy="222" r="3.8" fill="#087c77" opacity=".72"><title>Trial 6 · 0.3815 ms</title></circle>
+<circle cx="252.12" cy="227" r="3.8" fill="#087c77" opacity=".72"><title>Trial 7 · 0.3803 ms</title></circle>
+<circle cx="247.53" cy="232" r="3.8" fill="#087c77" opacity=".72"><title>Trial 8 · 0.3364 ms</title></circle>
+<circle cx="246.78" cy="237" r="3.8" fill="#087c77" opacity=".72"><title>Trial 9 · 0.3298 ms</title></circle>
+<circle cx="248.17" cy="242" r="3.8" fill="#087c77" opacity=".72"><title>Trial 10 · 0.3423 ms</title></circle>
+<circle cx="247.06" cy="222" r="3.8" fill="#087c77" opacity=".72"><title>Trial 11 · 0.3323 ms</title></circle>
+<circle cx="249.92" cy="227" r="3.8" fill="#087c77" opacity=".72"><title>Trial 12 · 0.3586 ms</title></circle>
+<circle cx="251.20" cy="232" r="3.8" fill="#087c77" opacity=".72"><title>Trial 13 · 0.3711 ms</title></circle>
+<circle cx="250.58" cy="237" r="3.8" fill="#087c77" opacity=".72"><title>Trial 14 · 0.3650 ms</title></circle>
+<circle cx="251.37" cy="242" r="3.8" fill="#087c77" opacity=".72"><title>Trial 15 · 0.3727 ms</title></circle>
+<circle cx="247.55" cy="222" r="3.8" fill="#087c77" opacity=".72"><title>Trial 16 · 0.3366 ms</title></circle>
+<circle cx="247.14" cy="227" r="3.8" fill="#087c77" opacity=".72"><title>Trial 17 · 0.3330 ms</title></circle>
+<circle cx="247.22" cy="232" r="3.8" fill="#087c77" opacity=".72"><title>Trial 18 · 0.3337 ms</title></circle>
+<circle cx="248.03" cy="237" r="3.8" fill="#087c77" opacity=".72"><title>Trial 19 · 0.3410 ms</title></circle>
+<circle cx="251.85" cy="242" r="3.8" fill="#087c77" opacity=".72"><title>Trial 20 · 0.3775 ms</title></circle>
+<circle cx="250.34" cy="222" r="3.8" fill="#087c77" opacity=".72"><title>Trial 21 · 0.3627 ms</title></circle>
+<circle cx="246.94" cy="227" r="3.8" fill="#087c77" opacity=".72"><title>Trial 22 · 0.3312 ms</title></circle>
+<circle cx="246.52" cy="232" r="3.8" fill="#087c77" opacity=".72"><title>Trial 23 · 0.3276 ms</title></circle>
+<circle cx="248.30" cy="237" r="3.8" fill="#087c77" opacity=".72"><title>Trial 24 · 0.3434 ms</title></circle>
+<circle cx="247.80" cy="242" r="3.8" fill="#087c77" opacity=".72"><title>Trial 25 · 0.3390 ms</title></circle>
+<circle cx="246.64" cy="222" r="3.8" fill="#087c77" opacity=".72"><title>Trial 26 · 0.3286 ms</title></circle>
+<circle cx="247.04" cy="227" r="3.8" fill="#087c77" opacity=".72"><title>Trial 27 · 0.3321 ms</title></circle>
+<circle cx="246.78" cy="232" r="3.8" fill="#087c77" opacity=".72"><title>Trial 28 · 0.3299 ms</title></circle>
+<circle cx="246.21" cy="237" r="3.8" fill="#087c77" opacity=".72"><title>Trial 29 · 0.3249 ms</title></circle>
+<circle cx="247.30" cy="242" r="3.8" fill="#087c77" opacity=".72"><title>Trial 30 · 0.3345 ms</title></circle>
+<path d="M248.10 216v32" stroke="#a14317" stroke-width="3"/>
 <circle cx="26" cy="308" r="4" fill="#087c77"/>
 <text x="39" y="314" font-size="17">One execution</text>
 <path d="M178 299v18" stroke="#a14317" stroke-width="3"/>

@@ -30,9 +30,13 @@ def dataset_rows():
                 if r["scope"] != "not loaded"}
     if observed != expected or len(imports) != len({r["dataset"] for r in imports}):
         raise ValueError("Check the imported releases against expected.csv")
+    # Allocation changes outside timed imports are not attributable to a dataset.
+    between = 0
     for previous, current in zip(passes, passes[1:]):
-        if previous["db_after_bytes"] != current["db_before_bytes"]:
-            raise ValueError("Missing allocation boundary between passes")
+        delta = int(current["db_before_bytes"]) - int(previous["db_after_bytes"])
+        if delta != int(current.get("between_passes_bytes", 0)):
+            raise ValueError("Unexplained allocation change between passes")
+        between += delta
     for p in passes:
         if int(p["db_after_bytes"]) - int(p["db_before_bytes"]) != int(p["db_growth_bytes"]):
             raise ValueError("Inconsistent allocation measurement")
@@ -61,7 +65,7 @@ def dataset_rows():
         yield [label, f"{count:,}", lo if lo == hi else f"{lo}–{hi}", time, f"{growth / 2**20:,.2f}"]
         total_bytes += growth
         total_time += elapsed
-    if total_bytes != int(passes[-1]["db_after_bytes"]) - int(passes[0]["db_before_bytes"]):
+    if total_bytes + between != int(passes[-1]["db_after_bytes"]) - int(passes[0]["db_before_bytes"]):
         raise ValueError("Database growth does not reconcile")
     yield ["Total", f"{sum(expected.values()):,}", "—", duration(total_time) + "†",
            f"{total_bytes / 2**20:,.2f}"]
@@ -69,7 +73,11 @@ def dataset_rows():
 
 def query_rows():
     series = read(HERE)  # Round directly from the trials after checking the summary.
+    inventory = rows("expected.csv")
+    recordings = sum(int(r["recordings"]) for r in inventory)
     for r in rows("summary.csv"):
+        if int(r["releases"]) != len(inventory) or int(r["recordings"]) != recordings:
+            raise ValueError("Re-run the SELECT measurements for the current inventory")
         times = sorted(series[r["query"]])
         values = times[0], statistics.median(times), times[math.ceil(.95 * len(times)) - 1], times[-1]
         yield [LABELS[r["query"]], f'{int(r["rows"]):,}', *(f"{x:,.3f}" for x in values)]

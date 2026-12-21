@@ -1,14 +1,14 @@
 # SELECT performance after import
 
-**SFU · 21 December 2026, 00:51 UTC · 30 trials per query**
+**SFU · 21 December 2026, 17:59 UTC · 30 trials per query**
 
-The benchmark covered **5,411 recordings** and **605,827 annotations** across 11 releases. It began after the OpenBMI import finished. The release counts, source file counts and stored import fingerprints matched the import reports.
+The benchmark covered **6,239 recordings** and **606,655 annotations** across 12 releases. It began after the DREAMER import finished. The 828 restricted DREAMER recordings contribute to the database queries and remain excluded from public BrainVis access.
 
 [Full report (PDF)](report.pdf) · [Dataset table](../README.md#dataset-imports) · [Individual timings](timings.csv)
 
-Fetching three compressed signal blocks took **1.296 ms** at the median. Grouping annotations across the database took **777.461 ms** at the median. Each point in the chart represents one measured execution.
+Fetching three compressed signal blocks took **0.342 ms** at the median. Grouping annotations across the database took **772.183 ms** at the median. Each point in the chart represents one measured execution.
 
-![SELECT latency on a logarithmic scale. Median times range from 1.296 milliseconds for signal blocks to 777.461 milliseconds for annotation counts.](latency.svg)
+![SELECT latency on a logarithmic scale. Median times range from 0.342 milliseconds for signal blocks to 772.183 milliseconds for annotation counts.](latency.svg)
 
 ## Query timings
 
@@ -16,10 +16,10 @@ Fetching three compressed signal blocks took **1.296 ms** at the median. Groupin
 
 | Query | Rows | Min (ms) | Median (ms) | P95 (ms) | Max (ms) |
 |---|---:|---:|---:|---:|---:|
-| Release counts | 11 | 3.520 | 4.470 | 5.677 | 5.682 |
-| High-density EEG | 1,554 | 72.963 | 74.941 | 77.187 | 77.318 |
-| Annotation counts | 55 | 776.471 | 777.461 | 785.176 | 1,113.208 |
-| Signal blocks | 3 | 0.651 | 1.296 | 1.537 | 1.603 |
+| Release counts | 12 | 3.971 | 4.010 | 4.036 | 4.064 |
+| High-density EEG | 1,554 | 77.154 | 79.322 | 80.338 | 95.160 |
+| Annotation counts | 57 | 771.438 | 772.183 | 780.774 | 1,215.875 |
+| Signal blocks | 3 | 0.325 | 0.342 | 0.435 | 0.642 |
 
 <!-- /queries -->
 
@@ -29,7 +29,7 @@ Each time covers the complete result, including transfer and fetching all rows. 
 
 - **Release counts** gives the number of recordings for each dataset and release.
 - **High-density EEG** finds recordings with at least 64 EEG channels sampled at 128 Hz or higher. Auxiliary channels do not count toward that threshold.
-- **Annotation counts** groups all annotations into 55 combinations of release and action, including unlabelled events.
+- **Annotation counts** groups all annotations into 57 combinations of release and action, including unlabelled events.
 - **Signal blocks** fetches the first 32,768 samples on each of the first three EEG channels of the lowest eligible recording ID. The three blocks contained 361,117 compressed bytes. Decompression and further processing are outside the timed interval.
 
 ## How the benchmark ran
@@ -38,11 +38,11 @@ One client used a read-only transaction and a loopback TCP connection to MariaDB
 
 The host had an Intel Core i7-4790, 31.3 GiB of RAM and a 128 MiB InnoDB buffer pool. The MariaDB query cache was off. The operating system and InnoDB caches remained intact. These results describe repeated reads by one client. Concurrent users, remote connections and different signal windows can produce different timings.
 
-The [mid-import preview](preview/README.md) used five trials and 4,781 recordings. The database contents, background activity and trial counts differed between the two runs. The preview cannot isolate the effect of concurrent imports.
+The [previous 30-trial run](https://github.com/smakonin/brain_db/tree/23b62bb490d0172138f53b0c3a14b01a277d32d0/docs/performance/select) covered 5,411 recordings before DREAMER was added. The [mid-import preview](preview/README.md) used five trials and 4,781 recordings. Differences in the database contents and background activity limit comparisons between runs.
 
 ## Reproduce and inspect
 
-Review the [release inventory](expected.csv) against your own installation. The published inventory includes the authorized 12-participant DEAP subset. Use an authorized read-only connection and a new output path for each run.
+Review the [release inventory](expected.csv) against your own installation. The published inventory includes DREAMER 1.0.2 and the authorized 12-participant DEAP subset. Use an authorized read-only connection and a new output path for each run.
 
 ```bash
 python query_performance.py --expected docs/performance/select/expected.csv \

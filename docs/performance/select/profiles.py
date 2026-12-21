@@ -12,6 +12,7 @@ from benchmark_pages import SOURCES, escape
 
 OUT = HERE / "profiles"
 NOTES = {
+    "DREAMER": "The restricted release includes 23 participants and 18 trials each. Each trial has a baseline and a stimulus recording. The reader retains 14 EEG channels at 128 Hz and two ECG channels at 256 Hz. Stimulus annotations carry ratings of valence, arousal and dominance.",
     "BCICIV_1": "The 14 recordings include eight human and six synthetic signals. The reader retains the original counts and the calibration cues.",
     "EEGMMI": "The first pass loaded one recording. The second loaded 1,525 more and skipped the existing recording. Both passes contribute to the totals. Run numbers distinguish executed and imagined movements.",
     "DEAP": "This restricted subset covers 12 of 32 participants and 40 trials per participant. The 32 EEG and eight auxiliary channels are retained. The figures apply only to the approved subset.",
@@ -35,7 +36,7 @@ PREAMBLE = r"""\documentclass[11pt]{article}
   {\fontsize{16}{19}\selectfont\bfseries #1\par}{\small #2\par}\end{minipage}}
 \begin{document}
 \color{navy}\raggedright
-\heading{20 DEC 2026}{Import time and storage by dataset}
+\heading{21 DEC 2026}{Import time and storage by dataset}
 """
 
 
@@ -48,7 +49,7 @@ def generate(records):
             (HERE / "datasets.tex").read_text(), r"\par}\vspace{6pt}",
             r"\small Channels include auxiliary signals. Times use hours, minutes and seconds. "
             r"DB size estimates growth in data and index allocation during each import. "
-            r"DEAP covers 12 participants. Dashes mark unavailable or inapplicable values. "
+            r"DREAMER contains 428.59 MiB of compressed signals despite the 3.05 MiB allocation increase. Dashes mark unavailable values. "
             r"\textsuperscript{\textdagger} The first Sleep-EDF pass uses job-log timing."]
     for i, row in enumerate(records, 1):
         key = row["dataset"]
@@ -58,10 +59,14 @@ def generate(records):
         _, count, channels, time, size = metrics[i-1]
         loaded = int(row["recordings"]) > 0
         if loaded:
-            scope = "Restricted subset" if key == "DEAP" else "Complete import"
-            detail = (f"{int(row['primary_files']):,} primary files, "
+            scope = {"DEAP": "Restricted subset", "DREAMER": "Complete import (restricted)"}.get(key, "Complete import")
+            files = int(row["primary_files"])
+            detail = (f"{files:,} primary file{'s' if files != 1 else ''}, "
                       f"{int(row['channel_samples']):,} channel samples and "
                       f"{int(row['annotations']):,} annotations.")
+            if key == "DREAMER":
+                detail += (" The compressed signals occupy 428.59 MiB. MariaDB reported only "
+                           "3.05 MiB of additional allocation across the shared tables.")
         else:
             scope = "Awaiting authorized files"
             detail = "No recordings were loaded. Timing and storage measurements are unavailable."

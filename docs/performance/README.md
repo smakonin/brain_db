@@ -1,6 +1,6 @@
 # Database performance
 
-The SFU import produced **5,411 recordings** from **2,855 primary files**. Ten public collections and the authorized DEAP subset increased MariaDB's estimated allocation by **226.29 GiB**. OpenBMI accounted for **71.3%** of this increase.
+The SFU import produced **6,239 recordings** from **2,856 primary files**. Ten public collections, DREAMER and the authorized DEAP subset increased MariaDB's estimated allocation by **226.29 GiB**. OpenBMI accounted for **71.3%** of this increase.
 
 [Two-page report (PDF)](select/report.pdf) · [All 15 profiles (PDF)](select/profiles/benchmarks.pdf) · [SELECT results](select/README.md) · [Dataset CSV](select/imports.csv) · [LaTeX table](select/datasets.tex)
 
@@ -24,26 +24,30 @@ Channels are counted per recording, including auxiliary signals. A range shows t
 | Sleep-EDF | 197 | 5–7 | 00:47:07† | 9,388.08 |
 | TUEG | 0 | — | — | — |
 | HGD | 28 | 133 | 01:13:28 | 11,209.03 |
-| DREAMER | 0 | — | — | — |
+| DREAMER | 828 | 16 | 00:05:14 | 3.05 |
 | TUSZ | 0 | — | — | — |
 | OpenBMI | 1,944 | 62–66 | 11:25:30 | 165,120.67 |
-| **Total** | **5,411** | **—** | **18:49:38†** | **231,716.05** |
+| **Total** | **6,239** | **—** | **18:54:52†** | **231,719.09** |
 
 <!-- /datasets -->
 
-**DB size** estimates the increase in data and index allocation across the 14 shared tables during each import. It excludes source files, server logs and backups. One MiB is 1,048,576 bytes. MariaDB allocates space in pages, so the estimate can include unused space. The total uses unrounded bytes.
+**DB size** estimates the increase in data and index allocation across the 14 shared tables during each import. It excludes source files, server logs and backups. One MiB is 1,048,576 bytes. MariaDB allocates space in pages, so the estimate can include unused space. The total uses unrounded bytes and excludes the 32,768-byte change in allocation between the OpenBMI and DREAMER imports.
+
+**DREAMER storage.** MariaDB reported an allocation increase of just 3.05 MiB. Allocation statistics can lag inserts or reflect space already reserved. The compressed signal blocks alone contain **449,409,297 bytes (428.59 MiB)**, measured by summing their lengths during verification. This payload excludes metadata and indexes. The table uses the same allocation metric for every dataset.
 
 **Load time** includes decoding, source hashing, compression, inserts and commits. It excludes download time. EEGMMI includes the initial recording and a later pass that skipped that recording. Sleep-EDF resumed after 71 recordings and imported the remaining 126. The totals count each recording once.
 
 **† Approximate time.** The first Sleep-EDF pass ended before its report was saved. The job log records 19 minutes 53 seconds for that pass. The retry took 27 minutes 14 seconds. Its first pass added an estimated 2,863 MiB, measured between the preceding and following allocation snapshots. The import audit confirmed that only Sleep-EDF added recordings in that interval. Time spent importing HGD between the two passes is excluded.
 
-DEAP covers 12 participants and 480 restricted trials. BCI IV-1 includes six synthetic recordings. BCI IV-3 contains MEG trials and BCI IV-4 contains ECoG data. Each OpenBMI file contributes six recordings, including the rest segments before and after each training and test block.
+**DREAMER 1.0.2** contains 414 trials from 23 participants. Each trial contributes a baseline recording and a stimulus recording, for 828 recordings in total. A read-back check matched all 255,739,392 signal samples and all 414 sets of valence, arousal and dominance ratings to the source file. The 14 EEG channels retain their 128 Hz sampling rate and the two ECG channels retain theirs at 256 Hz. DREAMER and the 480 trials in the 12-participant DEAP subset are restricted and excluded from the public BrainVis viewer.
+
+BCI IV-1 includes six synthetic recordings. BCI IV-3 contains MEG trials and BCI IV-4 contains ECoG data. Each OpenBMI file contributes six recordings, including the rest segments before and after each training and test block.
 
 [Per-dataset measurements](select/imports.csv) · [Import passes and allocation boundaries](select/passes.csv) · [LaTeX table](select/datasets.tex)
 
 ## SELECT performance after loading
 
-The [final SELECT report](select/README.md) covers 30 executions of each of four queries on all 5,411 recordings. The median for three signal blocks was **1.296 ms**. Grouping annotations across releases took **777.461 ms** at the median. The [earlier five-trial preview](select/preview/README.md) preserves the measurements from the ongoing import.
+The [final SELECT report](select/README.md) covers 30 executions of each of four queries on all 6,239 recordings. The median for three signal blocks was **0.342 ms**. Grouping annotations across releases took **772.183 ms** at the median. The [earlier five-trial preview](select/preview/README.md) preserves the measurements from the OpenBMI import.
 
 ## Single-file import pilot
 
@@ -55,7 +59,7 @@ This pilot measures the cost of importing one primary recording file and its req
 
 ## How to read the results
 
-The pilot contains 13 completed imports across nine public collections. EEGMMI and BCIC IV-2b each have three independent runs. The other seven measurements are single observations. The OpenBMI trial was stopped before completion and is excluded. The five controlled collections need authorized input before a real-file benchmark. Dashes mark unavailable results. Synthetic test fixtures are excluded.
+The pilot contains 13 completed imports across nine public collections. EEGMMI and BCIC IV-2b each have three independent runs. The other seven measurements are single observations. The OpenBMI pilot stopped before completion. The pilot did not include controlled collections or synthetic fixtures. Dashes mark unavailable results for that earlier experiment.
 
 The HGD example stored 133 channels and 163,058,000 values in 638.172 seconds. Its estimated allocation was 313.98 MiB. The annotation query found 80 events in each of four classes. The EEGMMI example stored 64 channels and 1,280,000 values with a median load time of 8.055 seconds. Its estimated allocation was 2.92 MiB.
 

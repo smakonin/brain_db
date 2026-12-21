@@ -103,6 +103,8 @@ Each row shows the dataset, release, subject count, committed recordings, target
 
 For OpenBMI release `100542`, the expected 324 files each contain training and test data with a rest segment before and after each. That gives 1,944 recordings. For the 12-participant DEAP subset, 100% means all 480 trials in that subset.
 
+For DREAMER release `1.0.2`, the loader stores two recordings per trial. The 23 participants completed 18 trials each, giving 414 baselines and 414 stimulus recordings.
+
 ## Inventory query
 
 ```{ .sql .copy }
