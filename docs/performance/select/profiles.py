@@ -32,8 +32,8 @@ PREAMBLE = r"""\documentclass[11pt]{article}
 \newcommand{\heading}[2]{{\color{teal}\bfseries brain\_db \quad / \quad DATASET IMPORTS \hfill #1}\par
   \vspace{7pt}{\color{navy}\fontsize{20}{23}\selectfont\bfseries #2\par}\vspace{8pt}}
 \newcommand{\topic}[1]{\par\vspace{10pt}{\color{teal}\bfseries #1}\par\vspace{2pt}}
-\newcommand{\stat}[2]{\begin{minipage}[t]{.194\linewidth}\centering
-  {\fontsize{15}{18}\selectfont\bfseries #1\par}{\small #2\par}\end{minipage}}
+\newcommand{\stat}[3][.24]{\begin{minipage}[t]{#1\linewidth}\centering
+  {\fontsize{15}{18}\selectfont\bfseries #2\par}{\small #3\par}\end{minipage}}
 \begin{document}
 \color{navy}\raggedright
 \heading{21 DEC 2026}{Import time and storage by dataset}
@@ -49,15 +49,16 @@ def generate(records):
             (HERE / "datasets.tex").read_text(), r"\par}\vspace{6pt}",
             r"\small Channels include auxiliary signals. Times use hours, minutes and seconds. "
             r"DB growth estimates the change in MariaDB allocation during import. "
-            r"Compressed signals count the stored bytes of all signal blocks, excluding metadata and indexes. "
-            r"Totals use unrounded bytes. Dashes mark unavailable values. "
+            r"Signal sizes cover all channels before and after zlib compression. "
+            r"Compression ratio divides uncompressed bytes by compressed bytes. The total uses the sums of bytes. "
+            r"Dashes mark unavailable values. "
             r"\textsuperscript{\textdagger} The first Sleep-EDF pass uses job-log timing."]
     for i, row in enumerate(records, 1):
         key = row["dataset"]
         title, expected, fmt, note = sources[key]
         if key == "DEAP":
             fmt = "Preprocessed .dat"
-        _, count, channels, time, size, signals = metrics[i-1]
+        _, count, channels, time, size, raw, signals, ratio = metrics[i-1]
         loaded = int(row["recordings"]) > 0
         if loaded:
             scope = {"DEAP": "Restricted subset", "DREAMER": "Complete import (restricted)"}.get(key, "Complete import")
@@ -65,8 +66,9 @@ def generate(records):
             detail = (f"{files:,} primary file{'s' if files != 1 else ''}, "
                       f"{int(row['channel_samples']):,} channel samples and "
                       f"{int(row['annotations']):,} annotations. "
-                      f"The {int(row['signal_blocks']):,} compressed signal blocks contain "
-                      f"{int(row['compressed_signal_bytes']):,} bytes.")
+                      f"The {int(row['signal_blocks']):,} signal blocks contain "
+                      f"{int(row['uncompressed_signal_bytes']):,} bytes before compression and "
+                      f"{int(row['compressed_signal_bytes']):,} bytes after compression.")
         else:
             scope = "Awaiting authorized files"
             detail = "No recordings were loaded. Timing and storage measurements are unavailable."
@@ -76,16 +78,19 @@ def generate(records):
             r"\textbf{" + scope + r"}\hfill " + fmt + r" \quad / \quad " + expected + r"\par\vspace{13pt}",
             r"\begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}",
             r"\hfill".join(r"\stat{" + v + "}{" + label + "}" for v, label in
-                           zip((count, channels, time, size, signals),
-                               ("Recordings", "Channels", "Load time", r"DB growth\\(MiB)",
-                                r"Compressed\\signals (MiB)"))),
+                           zip((count, channels, time, size),
+                               ("Recordings", "Channels", "Load time", "DB growth (MiB)"))),
+            r"\par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}",
+            r"\hfill".join(r"\stat[.32]{" + v + "}{" + label + "}" for v, label in
+                           zip((raw, signals, ratio),
+                               ("Uncompressed (MiB)", "Compressed (MiB)", "Compression ratio"))),
             r"\end{minipage}}\endgroup\par",
             r"\topic{Import scope}", detail,
             r"\topic{Recording structure}", NOTES.get(key, note),
             r"\vfill{\small\color{teal}\hrule}\vspace{6pt}",
             r"\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. "
             r"DB growth estimates the change in shared data and index allocation during import. "
-            r"Compressed signals count stored payload bytes across all channels. One MiB is 1,048,576 bytes.\par",
+            r"The ratio divides uncompressed signal bytes by compressed signal bytes. One MiB is 1,048,576 bytes.\par",
         ])
     text.append(r"\end{document}")
     (OUT / "benchmarks.tex").write_text("\n".join(text) + "\n", encoding="utf-8")

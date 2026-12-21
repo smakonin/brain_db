@@ -39,6 +39,10 @@
 .md-typeset .results-table tbody tr:hover {
   background: #e2f4f2;
 }
+.md-typeset .dataset-table table :is(th, td) {
+  font-size: .73rem;
+  padding: .5em .38em;
+}
 .md-typeset .dataset-table tbody tr:last-child td {
   background: #e2f4f2;
   border-top: 2px solid #075a59;

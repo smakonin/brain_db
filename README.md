@@ -327,15 +327,15 @@ The native channel is stored as typed, zlib-compressed binary blocks. Physical v
 
 Every successful import writes a JSON report and a channel-mapping CSV under reports/ unless --stats-dir is provided. The JSON includes source and primary file counts, channel ranges, capture rates, durations, annotation counts, decoded values, load time, throughput and database allocation. Acquisition duration sums the longest channel in each imported recording. It may include separately supplied rest windows. Routine loads leave query timings empty.
 
-### Measure compressed signal storage
+### Measure signal storage and compression
 
-The loader reports `compressed_signal_bytes` for newly committed recordings. A pass that skips every recording reports zero new bytes. To measure a whole release, including earlier passes, run [storage.sql](docs/performance/select/storage.sql) on the populated database with a read-only account. It sums the stored lengths of all compressed signal blocks, including auxiliary channels. Compare the recording and sample counts with the import inventory.
+The loader reports `uncompressed_signal_bytes`, `compressed_signal_bytes` and `compression_ratio` for newly committed recordings. A pass that skips every recording reports zero new bytes and a null ratio. To measure a whole release, including earlier passes, run [storage.sql](docs/performance/select/storage.sql) on the populated database with a read-only account. It uses the sample count and numeric type of each block to measure the signal bytes before compression, then sums the stored zlib payload lengths. The ratio divides total uncompressed bytes by total compressed bytes, including auxiliary channels. Compare the recording and sample counts with the import inventory.
 
-This query can read the entire signal table. Run it separately from timing tests. The result excludes database indexes, metadata, page overhead and unused space. The DB growth column measures the change in estimated allocation during import. These figures overlap.
+This query can read the entire signal table. Run it separately from timing tests. The result excludes database indexes, metadata, page overhead and unused space. The DB growth column measures the change in estimated allocation during import. DB growth plays no part in the compression ratio.
 
 ### Benchmark SELECTs after the complete import
 
-The [dataset benchmarks](https://makonin.com/brain_db/benchmarks/#dataset-imports) give recording counts, channel ranges, load times, estimated DB growth and measured compressed signal storage by dataset. The [query measurements](https://makonin.com/brain_db/performance/#query-performance) cover 30 trials of each query on all 6,239 recordings, including DREAMER. The [five-trial preview](https://makonin.com/brain_db/select/preview/) preserves the interim snapshot taken during the OpenBMI import.
+The [dataset benchmarks](https://makonin.com/brain_db/benchmarks/#dataset-imports) give recording counts, channel ranges, load times, estimated DB growth, signal sizes and compression ratios by dataset. The [query measurements](https://makonin.com/brain_db/performance/#query-performance) cover 30 trials of each query on all 6,239 recordings, including DREAMER. The [five-trial preview](https://makonin.com/brain_db/select/preview/) preserves the interim snapshot taken during the OpenBMI import.
 
 Wait for all planned datasets to finish loading. Reconcile counts against the source inventory and import reports using step 7. Create `reports/expected.csv` with the header `dataset,release,recordings` and one row per planned release. For example, the complete EEGMMI release contributes `EEGMMI,1.0.0,1526`. Include every planned collection. Count recordings, since a single MATLAB file can produce multiple recordings.
 

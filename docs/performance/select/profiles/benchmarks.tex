@@ -10,202 +10,232 @@
 \newcommand{\heading}[2]{{\color{teal}\bfseries brain\_db \quad / \quad DATASET IMPORTS \hfill #1}\par
   \vspace{7pt}{\color{navy}\fontsize{20}{23}\selectfont\bfseries #2\par}\vspace{8pt}}
 \newcommand{\topic}[1]{\par\vspace{10pt}{\color{teal}\bfseries #1}\par\vspace{2pt}}
-\newcommand{\stat}[2]{\begin{minipage}[t]{.194\linewidth}\centering
-  {\fontsize{15}{18}\selectfont\bfseries #1\par}{\small #2\par}\end{minipage}}
+\newcommand{\stat}[3][.24]{\begin{minipage}[t]{#1\linewidth}\centering
+  {\fontsize{15}{18}\selectfont\bfseries #2\par}{\small #3\par}\end{minipage}}
 \begin{document}
 \color{navy}\raggedright
 \heading{21 DEC 2026}{Import time and storage by dataset}
 
 {\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.07}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
 \toprule
-Dataset & Recordings & Channels & Load time & DB growth (MiB) & Compressed signals (MiB) \\
+Dataset & Recordings & Channels & Load time & \shortstack[r]{DB growth\\(MiB)} & \shortstack[r]{Uncompressed\\(MiB)} & \shortstack[r]{Compressed\\(MiB)} & \shortstack[r]{Compression\\ratio} \\
 \midrule
-BCI IV-1 & 14 & 59 & 00:32:54 & 3,089.02 & 2,331.13 \\
-BCI IV-2a & 18 & 25 & 00:11:35 & 797.27 & 720.45 \\
-BCI IV-2b & 45 & 6 & 00:23:31 & 426.88 & 406.43 \\
-BCI IV-3 & 467 & 10 & 00:04:42 & 72.00 & 13.84 \\
-BCI IV-4 & 6 & 48--69 & 00:02:46 & 288.02 & 202.63 \\
-EEGMMI & 1,526 & 64 & 00:40:09 & 2,905.09 & 2,467.91 \\
-CHB-MIT & 686 & 22--38 & 03:05:19 & 37,426.48 & 31,841.66 \\
-DEAP (subset) & 480 & 40 & 00:22:37 & 993.52 & 1,048.89 \\
-SEED & 0 & --- & --- & --- & --- \\
-Sleep-EDF & 197 & 5--7 & 00:47:07\textsuperscript{\textdagger} & 9,388.08 & 6,742.00 \\
-TUEG & 0 & --- & --- & --- & --- \\
-HGD & 28 & 133 & 01:13:28 & 11,209.03 & 11,623.70 \\
-DREAMER & 828 & 16 & 00:05:14 & 3.05 & 428.59 \\
-TUSZ & 0 & --- & --- & --- & --- \\
-OpenBMI & 1,944 & 62--66 & 11:25:30 & 165,120.67 & 153,045.62 \\
+BCI IV-1 & 14 & 59 & 00:32:54 & 3,089.02 & 3,326.80 & 2,331.13 & 1.43× \\
+BCI IV-2a & 18 & 25 & 00:11:35 & 797.27 & 2,297.72 & 720.45 & 3.19× \\
+BCI IV-2b & 45 & 6 & 00:23:31 & 426.88 & 1,082.50 & 406.43 & 2.66× \\
+BCI IV-3 & 467 & 10 & 00:04:42 & 72.00 & 14.25 & 13.84 & 1.03× \\
+BCI IV-4 & 6 & 48--69 & 00:02:46 & 288.02 & 371.55 & 202.63 & 1.83× \\
+EEGMMI & 1,526 & 64 & 00:40:09 & 2,905.09 & 6,790.38 & 2,467.91 & 2.75× \\
+CHB-MIT & 686 & 22--38 & 03:05:19 & 37,426.48 & 87,265.48 & 31,841.66 & 2.74× \\
+DEAP (subset) & 480 & 40 & 00:22:37 & 993.52 & 1,181.25 & 1,048.89 & 1.13× \\
+SEED & 0 & --- & --- & --- & --- & --- & --- \\
+Sleep-EDF & 197 & 5--7 & 00:47:07\textsuperscript{\textdagger} & 9,388.08 & 16,620.44 & 6,742.00 & 2.47× \\
+TUEG & 0 & --- & --- & --- & --- & --- & --- \\
+HGD & 28 & 133 & 01:13:28 & 11,209.03 & 26,206.14 & 11,623.70 & 2.25× \\
+DREAMER & 828 & 16 & 00:05:14 & 3.05 & 1,625.95 & 428.59 & 3.79× \\
+TUSZ & 0 & --- & --- & --- & --- & --- & --- \\
+OpenBMI & 1,944 & 62--66 & 11:25:30 & 165,120.67 & 455,367.39 & 153,045.62 & 2.98× \\
 \midrule
-\textbf{Total} & \textbf{6,239} & \textbf{---} & \textbf{18:54:52\textsuperscript{\textdagger}} & \textbf{231,719.09} & \textbf{210,872.86} \\
+\textbf{Total} & \textbf{6,239} & \textbf{---} & \textbf{18:54:52\textsuperscript{\textdagger}} & \textbf{231,719.09} & \textbf{602,149.85} & \textbf{210,872.86} & \textbf{2.86×} \\
 \bottomrule
 \end{tabular*}
 
 \par}\vspace{6pt}
-\small Channels include auxiliary signals. Times use hours, minutes and seconds. DB growth estimates the change in MariaDB allocation during import. Compressed signals count the stored bytes of all signal blocks, excluding metadata and indexes. Totals use unrounded bytes. Dashes mark unavailable values. \textsuperscript{\textdagger} The first Sleep-EDF pass uses job-log timing.
+\small Channels include auxiliary signals. Times use hours, minutes and seconds. DB growth estimates the change in MariaDB allocation during import. Signal sizes cover all channels before and after zlib compression. Compression ratio divides uncompressed bytes by compressed bytes. The total uses the sums of bytes. Dashes mark unavailable values. \textsuperscript{\textdagger} The first Sleep-EDF pass uses job-log timing.
 \clearpage\normalsize\heading{01 / 15}{BCI Competition IV, dataset 1}
 \textbf{Complete import}\hfill ASCII \quad / \quad 59 EEG\par\vspace{13pt}
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
-\stat{14}{Recordings}\hfill\stat{59}{Channels}\hfill\stat{00:32:54}{Load time}\hfill\stat{3,089.02}{DB growth\\(MiB)}\hfill\stat{2,331.13}{Compressed\\signals (MiB)}
+\stat{14}{Recordings}\hfill\stat{59}{Channels}\hfill\stat{00:32:54}{Load time}\hfill\stat{3,089.02}{DB growth (MiB)}
+\par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
+\stat[.32]{3,326.80}{Uncompressed (MiB)}\hfill\stat[.32]{2,331.13}{Compressed (MiB)}\hfill\stat[.32]{1.43×}{Compression ratio}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
-14 primary files, 1,744,202,722 channel samples and 1,400 annotations. The 106,967 compressed signal blocks contain 2,444,371,967 bytes.
+14 primary files, 1,744,202,722 channel samples and 1,400 annotations. The 106,967 signal blocks contain 3,488,405,444 bytes before compression and 2,444,371,967 bytes after compression.
 \topic{Recording structure}
 The 14 recordings include eight human and six synthetic signals. The reader retains the original counts and the calibration cues.
 \vfill{\small\color{teal}\hrule}\vspace{6pt}
-\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. Compressed signals count stored payload bytes across all channels. One MiB is 1,048,576 bytes.\par
+\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. The ratio divides uncompressed signal bytes by compressed signal bytes. One MiB is 1,048,576 bytes.\par
 \clearpage\normalsize\heading{02 / 15}{BCI Competition IV, dataset 2a}
 \textbf{Complete import}\hfill GDF \quad / \quad 22 EEG + 3 EOG\par\vspace{13pt}
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
-\stat{18}{Recordings}\hfill\stat{25}{Channels}\hfill\stat{00:11:35}{Load time}\hfill\stat{797.27}{DB growth\\(MiB)}\hfill\stat{720.45}{Compressed\\signals (MiB)}
+\stat{18}{Recordings}\hfill\stat{25}{Channels}\hfill\stat{00:11:35}{Load time}\hfill\stat{797.27}{DB growth (MiB)}
+\par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
+\stat[.32]{2,297.72}{Uncompressed (MiB)}\hfill\stat[.32]{720.45}{Compressed (MiB)}\hfill\stat[.32]{3.19×}{Compression ratio}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
-18 primary files, 301,166,500 channel samples and 11,068 annotations. The 9,375 compressed signal blocks contain 755,448,806 bytes.
+18 primary files, 301,166,500 channel samples and 11,068 annotations. The 9,375 signal blocks contain 2,409,332,000 bytes before compression and 755,448,806 bytes after compression.
 \topic{Recording structure}
 The reader maps 22 EEG positions, retains three eye-movement channels and distinguishes four cued motor imagery classes.
 \vfill{\small\color{teal}\hrule}\vspace{6pt}
-\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. Compressed signals count stored payload bytes across all channels. One MiB is 1,048,576 bytes.\par
+\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. The ratio divides uncompressed signal bytes by compressed signal bytes. One MiB is 1,048,576 bytes.\par
 \clearpage\normalsize\heading{03 / 15}{BCI Competition IV, dataset 2b}
 \textbf{Complete import}\hfill GDF \quad / \quad 3 EEG + 3 EOG\par\vspace{13pt}
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
-\stat{45}{Recordings}\hfill\stat{6}{Channels}\hfill\stat{00:23:31}{Load time}\hfill\stat{426.88}{DB growth\\(MiB)}\hfill\stat{406.43}{Compressed\\signals (MiB)}
+\stat{45}{Recordings}\hfill\stat{6}{Channels}\hfill\stat{00:23:31}{Load time}\hfill\stat{426.88}{DB growth (MiB)}
+\par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
+\stat[.32]{1,082.50}{Uncompressed (MiB)}\hfill\stat[.32]{406.43}{Compressed (MiB)}\hfill\stat[.32]{2.66×}{Compression ratio}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
-45 primary files, 141,885,360 channel samples and 19,093 annotations. The 4,506 compressed signal blocks contain 426,169,394 bytes.
+45 primary files, 141,885,360 channel samples and 19,093 annotations. The 4,506 signal blocks contain 1,135,082,880 bytes before compression and 426,169,394 bytes after compression.
 \topic{Recording structure}
 The three bipolar EEG channels measure the sensorimotor region. Three EOG channels remain available for artifact analysis.
 \vfill{\small\color{teal}\hrule}\vspace{6pt}
-\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. Compressed signals count stored payload bytes across all channels. One MiB is 1,048,576 bytes.\par
+\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. The ratio divides uncompressed signal bytes by compressed signal bytes. One MiB is 1,048,576 bytes.\par
 \clearpage\normalsize\heading{04 / 15}{BCI Competition IV, dataset 3}
 \textbf{Complete import}\hfill MATLAB \quad / \quad 10 MEG\par\vspace{13pt}
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
-\stat{467}{Recordings}\hfill\stat{10}{Channels}\hfill\stat{00:04:42}{Load time}\hfill\stat{72.00}{DB growth\\(MiB)}\hfill\stat{13.84}{Compressed\\signals (MiB)}
+\stat{467}{Recordings}\hfill\stat{10}{Channels}\hfill\stat{00:04:42}{Load time}\hfill\stat{72.00}{DB growth (MiB)}
+\par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
+\stat[.32]{14.25}{Uncompressed (MiB)}\hfill\stat[.32]{13.84}{Compressed (MiB)}\hfill\stat[.32]{1.03×}{Compression ratio}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
-2 primary files, 1,868,000 channel samples and 467 annotations. The 4,670 compressed signal blocks contain 14,507,584 bytes.
+2 primary files, 1,868,000 channel samples and 467 annotations. The 4,670 signal blocks contain 14,944,000 bytes before compression and 14,507,584 bytes after compression.
 \topic{Recording structure}
 Each trial is a separate recording. Training trials carry movement directions. The original test trials lack class labels.
 \vfill{\small\color{teal}\hrule}\vspace{6pt}
-\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. Compressed signals count stored payload bytes across all channels. One MiB is 1,048,576 bytes.\par
+\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. The ratio divides uncompressed signal bytes by compressed signal bytes. One MiB is 1,048,576 bytes.\par
 \clearpage\normalsize\heading{05 / 15}{BCI Competition IV, dataset 4}
 \textbf{Complete import}\hfill MATLAB \quad / \quad 48–64 ECoG\par\vspace{13pt}
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
-\stat{6}{Recordings}\hfill\stat{48–69}{Channels}\hfill\stat{00:02:46}{Load time}\hfill\stat{288.02}{DB growth\\(MiB)}\hfill\stat{202.63}{Compressed\\signals (MiB)}
+\stat{6}{Recordings}\hfill\stat{48–69}{Channels}\hfill\stat{00:02:46}{Load time}\hfill\stat{288.02}{DB growth (MiB)}
+\par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
+\stat[.32]{371.55}{Uncompressed (MiB)}\hfill\stat[.32]{202.63}{Compressed (MiB)}\hfill\stat[.32]{1.83×}{Compression ratio}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
-3 primary files, 110,400,000 channel samples and 0 annotations. The 3,675 compressed signal blocks contain 212,475,707 bytes.
+3 primary files, 110,400,000 channel samples and 0 annotations. The 3,675 signal blocks contain 389,600,000 bytes before compression and 212,475,707 bytes after compression.
 \topic{Recording structure}
 A training recording includes five additional glove signals. The electrode order was scrambled in the release. Training and test recordings have different channel counts.
 \vfill{\small\color{teal}\hrule}\vspace{6pt}
-\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. Compressed signals count stored payload bytes across all channels. One MiB is 1,048,576 bytes.\par
+\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. The ratio divides uncompressed signal bytes by compressed signal bytes. One MiB is 1,048,576 bytes.\par
 \clearpage\normalsize\heading{06 / 15}{EEG Motor Movement/Imagery}
 \textbf{Complete import}\hfill EDF+ \quad / \quad 64 EEG\par\vspace{13pt}
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
-\stat{1,526}{Recordings}\hfill\stat{64}{Channels}\hfill\stat{00:40:09}{Load time}\hfill\stat{2,905.09}{DB growth\\(MiB)}\hfill\stat{2,467.91}{Compressed\\signals (MiB)}
+\stat{1,526}{Recordings}\hfill\stat{64}{Channels}\hfill\stat{00:40:09}{Load time}\hfill\stat{2,905.09}{DB growth (MiB)}
+\par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
+\stat[.32]{6,790.38}{Uncompressed (MiB)}\hfill\stat[.32]{2,467.91}{Compressed (MiB)}\hfill\stat[.32]{2.75×}{Compression ratio}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
-1,526 primary files, 1,780,056,064 channel samples and 39,569 annotations. The 97,664 compressed signal blocks contain 2,587,791,052 bytes.
+1,526 primary files, 1,780,056,064 channel samples and 39,569 annotations. The 97,664 signal blocks contain 7,120,224,256 bytes before compression and 2,587,791,052 bytes after compression.
 \topic{Recording structure}
 The first pass loaded one recording. The second loaded 1,525 more and skipped the existing recording. Both passes contribute to the totals. Run numbers distinguish executed and imagined movements.
 \vfill{\small\color{teal}\hrule}\vspace{6pt}
-\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. Compressed signals count stored payload bytes across all channels. One MiB is 1,048,576 bytes.\par
+\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. The ratio divides uncompressed signal bytes by compressed signal bytes. One MiB is 1,048,576 bytes.\par
 \clearpage\normalsize\heading{07 / 15}{CHB-MIT Scalp EEG}
 \textbf{Complete import}\hfill EDF \quad / \quad Variable\par\vspace{13pt}
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
-\stat{686}{Recordings}\hfill\stat{22–38}{Channels}\hfill\stat{03:05:19}{Load time}\hfill\stat{37,426.48}{DB growth\\(MiB)}\hfill\stat{31,841.66}{Compressed\\signals (MiB)}
+\stat{686}{Recordings}\hfill\stat{22–38}{Channels}\hfill\stat{03:05:19}{Load time}\hfill\stat{37,426.48}{DB growth (MiB)}
+\par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
+\stat[.32]{87,265.48}{Uncompressed (MiB)}\hfill\stat[.32]{31,841.66}{Compressed (MiB)}\hfill\stat[.32]{2.74×}{Compression ratio}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
-686 primary files, 22,876,123,136 channel samples and 198 annotations. The 712,477 compressed signal blocks contain 33,388,403,174 bytes.
+686 primary files, 22,876,123,136 channel samples and 198 annotations. The 712,477 signal blocks contain 91,504,492,544 bytes before compression and 33,388,403,174 bytes after compression.
 \topic{Recording structure}
 The seizure summary provides interval boundaries. The channel ordinal distinguishes repeated bipolar labels. Cases 01 and 21 correspond to the same participant.
 \vfill{\small\color{teal}\hrule}\vspace{6pt}
-\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. Compressed signals count stored payload bytes across all channels. One MiB is 1,048,576 bytes.\par
+\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. The ratio divides uncompressed signal bytes by compressed signal bytes. One MiB is 1,048,576 bytes.\par
 \clearpage\normalsize\heading{08 / 15}{DEAP}
 \textbf{Restricted subset}\hfill Preprocessed .dat \quad / \quad 32 EEG + 8 auxiliary\par\vspace{13pt}
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
-\stat{480}{Recordings}\hfill\stat{40}{Channels}\hfill\stat{00:22:37}{Load time}\hfill\stat{993.52}{DB growth\\(MiB)}\hfill\stat{1,048.89}{Compressed\\signals (MiB)}
+\stat{480}{Recordings}\hfill\stat{40}{Channels}\hfill\stat{00:22:37}{Load time}\hfill\stat{993.52}{DB growth (MiB)}
+\par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
+\stat[.32]{1,181.25}{Uncompressed (MiB)}\hfill\stat[.32]{1,048.89}{Compressed (MiB)}\hfill\stat[.32]{1.13×}{Compression ratio}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
-12 primary files, 154,828,800 channel samples and 480 annotations. The 19,200 compressed signal blocks contain 1,099,837,903 bytes.
+12 primary files, 154,828,800 channel samples and 480 annotations. The 19,200 signal blocks contain 1,238,630,400 bytes before compression and 1,099,837,903 bytes after compression.
 \topic{Recording structure}
 This restricted subset covers 12 of 32 participants and 40 trials per participant. The 32 EEG and eight auxiliary channels are retained. The figures apply only to the approved subset.
 \vfill{\small\color{teal}\hrule}\vspace{6pt}
-\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. Compressed signals count stored payload bytes across all channels. One MiB is 1,048,576 bytes.\par
+\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. The ratio divides uncompressed signal bytes by compressed signal bytes. One MiB is 1,048,576 bytes.\par
 \clearpage\normalsize\heading{09 / 15}{SEED}
 \textbf{Awaiting authorized files}\hfill MATLAB \quad / \quad 62 EEG\par\vspace{13pt}
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
-\stat{0}{Recordings}\hfill\stat{—}{Channels}\hfill\stat{—}{Load time}\hfill\stat{—}{DB growth\\(MiB)}\hfill\stat{—}{Compressed\\signals (MiB)}
+\stat{0}{Recordings}\hfill\stat{—}{Channels}\hfill\stat{—}{Load time}\hfill\stat{—}{DB growth (MiB)}
+\par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
+\stat[.32]{—}{Uncompressed (MiB)}\hfill\stat[.32]{—}{Compressed (MiB)}\hfill\stat[.32]{—}{Compression ratio}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
 No recordings were loaded. Timing and storage measurements are unavailable.
 \topic{Recording structure}
 Use the original preprocessed trial matrices and the accompanying label file. Sessions are ordered within a participant. Supply all sessions together.
 \vfill{\small\color{teal}\hrule}\vspace{6pt}
-\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. Compressed signals count stored payload bytes across all channels. One MiB is 1,048,576 bytes.\par
+\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. The ratio divides uncompressed signal bytes by compressed signal bytes. One MiB is 1,048,576 bytes.\par
 \clearpage\normalsize\heading{10 / 15}{Sleep-EDF Expanded}
 \textbf{Complete import}\hfill EDF \quad / \quad 2 EEG + auxiliary\par\vspace{13pt}
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
-\stat{197}{Recordings}\hfill\stat{5–7}{Channels}\hfill\stat{00:47:07\textsuperscript{\textdagger}}{Load time}\hfill\stat{9,388.08}{DB growth\\(MiB)}\hfill\stat{6,742.00}{Compressed\\signals (MiB)}
+\stat{197}{Recordings}\hfill\stat{5–7}{Channels}\hfill\stat{00:47:07\textsuperscript{\textdagger}}{Load time}\hfill\stat{9,388.08}{DB growth (MiB)}
+\par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
+\stat[.32]{16,620.44}{Uncompressed (MiB)}\hfill\stat[.32]{6,742.00}{Compressed (MiB)}\hfill\stat[.32]{2.47×}{Compression ratio}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
-197 primary files, 4,356,948,980 channel samples and 28,452 annotations. The 133,619 compressed signal blocks contain 7,069,501,295 bytes.
+197 primary files, 4,356,948,980 channel samples and 28,452 annotations. The 133,619 signal blocks contain 17,427,795,920 bytes before compression and 7,069,501,295 bytes after compression.
 \topic{Recording structure}
 The first pass loaded 71 recordings in approximately 19 min 53 s. Its allocation change comes from adjacent snapshots. The retry loaded the remaining 126 in 27 min 14 s. The total excludes the intervening pause.
 \vfill{\small\color{teal}\hrule}\vspace{6pt}
-\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. Compressed signals count stored payload bytes across all channels. One MiB is 1,048,576 bytes.\par
+\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. The ratio divides uncompressed signal bytes by compressed signal bytes. One MiB is 1,048,576 bytes.\par
 \clearpage\normalsize\heading{11 / 15}{Temple University Hospital EEG}
 \textbf{Awaiting authorized files}\hfill EDF \quad / \quad Variable\par\vspace{13pt}
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
-\stat{0}{Recordings}\hfill\stat{—}{Channels}\hfill\stat{—}{Load time}\hfill\stat{—}{DB growth\\(MiB)}\hfill\stat{—}{Compressed\\signals (MiB)}
+\stat{0}{Recordings}\hfill\stat{—}{Channels}\hfill\stat{—}{Load time}\hfill\stat{—}{DB growth (MiB)}
+\par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
+\stat[.32]{—}{Uncompressed (MiB)}\hfill\stat[.32]{—}{Compressed (MiB)}\hfill\stat[.32]{—}{Compression ratio}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
 No recordings were loaded. Timing and storage measurements are unavailable.
 \topic{Recording structure}
 The reader handles the waveform tree. Clinical narratives are excluded. Check references, montage codes and channel naming against the acquired release.
 \vfill{\small\color{teal}\hrule}\vspace{6pt}
-\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. Compressed signals count stored payload bytes across all channels. One MiB is 1,048,576 bytes.\par
+\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. The ratio divides uncompressed signal bytes by compressed signal bytes. One MiB is 1,048,576 bytes.\par
 \clearpage\normalsize\heading{12 / 15}{High Gamma Dataset}
 \textbf{Complete import}\hfill EDF \quad / \quad 128 EEG + auxiliary\par\vspace{13pt}
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
-\stat{28}{Recordings}\hfill\stat{133}{Channels}\hfill\stat{01:13:28}{Load time}\hfill\stat{11,209.03}{DB growth\\(MiB)}\hfill\stat{11,623.70}{Compressed\\signals (MiB)}
+\stat{28}{Recordings}\hfill\stat{133}{Channels}\hfill\stat{01:13:28}{Load time}\hfill\stat{11,209.03}{DB growth (MiB)}
+\par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
+\stat[.32]{26,206.14}{Uncompressed (MiB)}\hfill\stat[.32]{11,623.70}{Compressed (MiB)}\hfill\stat[.32]{2.25×}{Compression ratio}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
-28 primary files, 6,869,782,500 channel samples and 13,484 annotations. The 211,337 compressed signal blocks contain 12,188,333,151 bytes.
+28 primary files, 6,869,782,500 channel samples and 13,484 annotations. The 211,337 signal blocks contain 27,479,130,000 bytes before compression and 12,188,333,151 bytes after compression.
 \topic{Recording structure}
 Training and test partitions are preserved. The import includes the auxiliary eye and muscle channels supplied alongside the high-density EEG.
 \vfill{\small\color{teal}\hrule}\vspace{6pt}
-\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. Compressed signals count stored payload bytes across all channels. One MiB is 1,048,576 bytes.\par
+\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. The ratio divides uncompressed signal bytes by compressed signal bytes. One MiB is 1,048,576 bytes.\par
 \clearpage\normalsize\heading{13 / 15}{DREAMER}
 \textbf{Complete import (restricted)}\hfill MATLAB \quad / \quad 14 EEG + 2 ECG\par\vspace{13pt}
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
-\stat{828}{Recordings}\hfill\stat{16}{Channels}\hfill\stat{00:05:14}{Load time}\hfill\stat{3.05}{DB growth\\(MiB)}\hfill\stat{428.59}{Compressed\\signals (MiB)}
+\stat{828}{Recordings}\hfill\stat{16}{Channels}\hfill\stat{00:05:14}{Load time}\hfill\stat{3.05}{DB growth (MiB)}
+\par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
+\stat[.32]{1,625.95}{Uncompressed (MiB)}\hfill\stat[.32]{428.59}{Compressed (MiB)}\hfill\stat[.32]{3.79×}{Compression ratio}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
-1 primary file, 255,739,392 channel samples and 828 annotations. The 15,502 compressed signal blocks contain 449,409,297 bytes.
+1 primary file, 255,739,392 channel samples and 828 annotations. The 15,502 signal blocks contain 1,704,929,280 bytes before compression and 449,409,297 bytes after compression.
 \topic{Recording structure}
 The restricted release includes 23 participants and 18 trials each. Each trial has a baseline and a stimulus recording. The reader retains 14 EEG channels at 128 Hz and two ECG channels at 256 Hz. Stimulus annotations carry ratings of valence, arousal and dominance.
 \vfill{\small\color{teal}\hrule}\vspace{6pt}
-\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. Compressed signals count stored payload bytes across all channels. One MiB is 1,048,576 bytes.\par
+\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. The ratio divides uncompressed signal bytes by compressed signal bytes. One MiB is 1,048,576 bytes.\par
 \clearpage\normalsize\heading{14 / 15}{Temple University Hospital Seizure Detection}
 \textbf{Awaiting authorized files}\hfill EDF + CSV \quad / \quad Variable\par\vspace{13pt}
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
-\stat{0}{Recordings}\hfill\stat{—}{Channels}\hfill\stat{—}{Load time}\hfill\stat{—}{DB growth\\(MiB)}\hfill\stat{—}{Compressed\\signals (MiB)}
+\stat{0}{Recordings}\hfill\stat{—}{Channels}\hfill\stat{—}{Load time}\hfill\stat{—}{DB growth (MiB)}
+\par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
+\stat[.32]{—}{Uncompressed (MiB)}\hfill\stat[.32]{—}{Compressed (MiB)}\hfill\stat[.32]{—}{Compression ratio}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
 No recordings were loaded. Timing and storage measurements are unavailable.
 \topic{Recording structure}
 The event table keeps binary and multiclass seizure layers separate. Check for overlapping participants before combining TUSZ with TUEG.
 \vfill{\small\color{teal}\hrule}\vspace{6pt}
-\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. Compressed signals count stored payload bytes across all channels. One MiB is 1,048,576 bytes.\par
+\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. The ratio divides uncompressed signal bytes by compressed signal bytes. One MiB is 1,048,576 bytes.\par
 \clearpage\normalsize\heading{15 / 15}{OpenBMI}
 \textbf{Complete import}\hfill MATLAB \quad / \quad 62 EEG + auxiliary\par\vspace{13pt}
 \begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
-\stat{1,944}{Recordings}\hfill\stat{62–66}{Channels}\hfill\stat{11:25:30}{Load time}\hfill\stat{165,120.67}{DB growth\\(MiB)}\hfill\stat{153,045.62}{Compressed\\signals (MiB)}
+\stat{1,944}{Recordings}\hfill\stat{62–66}{Channels}\hfill\stat{11:25:30}{Load time}\hfill\stat{165,120.67}{DB growth (MiB)}
+\par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
+\stat[.32]{455,367.39}{Uncompressed (MiB)}\hfill\stat[.32]{153,045.62}{Compressed (MiB)}\hfill\stat[.32]{2.98×}{Compression ratio}
 \end{minipage}}\endgroup\par
 \topic{Import scope}
-324 primary files, 59,685,914,160 channel samples and 491,616 annotations. The 1,856,838 compressed signal blocks contain 160,479,965,559 bytes.
+324 primary files, 59,685,914,160 channel samples and 491,616 annotations. The 1,856,838 signal blocks contain 477,487,313,280 bytes before compression and 160,479,965,559 bytes after compression.
 \topic{Recording structure}
 All 54 participants contributed two sessions and three tasks. Each of the 324 files produced training and test recordings with separate rest periods before and after each. Some recordings include EMG.
 \vfill{\small\color{teal}\hrule}\vspace{6pt}
-\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. Compressed signals count stored payload bytes across all channels. One MiB is 1,048,576 bytes.\par
+\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. The ratio divides uncompressed signal bytes by compressed signal bytes. One MiB is 1,048,576 bytes.\par
 \end{document}

@@ -40,21 +40,25 @@ def dataset_rows():
     for p in passes:
         if int(p["db_after_bytes"]) - int(p["db_before_bytes"]) != int(p["db_growth_bytes"]):
             raise ValueError("Inconsistent allocation measurement")
-    total_bytes, total_signal, total_time = 0, 0, Decimal(0)
+    total_bytes, total_raw, total_signal, total_time = 0, 0, 0, Decimal(0)
     for r in imports:
         dataset = r["dataset"]
         label = dataset.replace("BCICIV_", "BCI IV-")
         if r["scope"] == "not loaded":
             if (int(r["recordings"]) or r["load_seconds"] or r["db_growth_bytes"]
-                    or r["compressed_signal_bytes"] or r["signal_blocks"]):
+                    or r["compressed_signal_bytes"] or r["signal_blocks"]
+                    or r["uncompressed_signal_bytes"] or r["compression_ratio"]):
                 raise ValueError(f"Unexpected measurements for {dataset}")
-            yield [label, "0", "—", "—", "—", "—"]
+            yield [label, "0", *["—"] * 6]
             continue
         signal = int(r["compressed_signal_bytes"])
+        raw = int(r["uncompressed_signal_bytes"])
         blocks = int(r["signal_blocks"])
         if not (int(r["channel_instances"]) <= blocks <= signal
                 and blocks <= int(r["channel_samples"]) <= 32768 * blocks):
             raise ValueError(f"Inconsistent compressed signal measurements for {dataset}")
+        if raw < int(r["channel_samples"]) or r["compression_ratio"] != f"{raw / signal:.6f}":
+            raise ValueError(f"Inconsistent compression ratio for {dataset}")
         parts = [p for p in passes if p["dataset"] == dataset and p["release"] == r["release"]]
         growth = sum(int(p["db_growth_bytes"]) for p in parts)
         elapsed = sum(Decimal(p["load_seconds"]) for p in parts)
@@ -69,14 +73,17 @@ def dataset_rows():
         if r["approximate_time"] == "1":
             time += "†"
         yield [label, f"{count:,}", lo if lo == hi else f"{lo}–{hi}", time,
-               f"{growth / 2**20:,.2f}", f"{signal / 2**20:,.2f}"]
+               f"{growth / 2**20:,.2f}", f"{raw / 2**20:,.2f}", f"{signal / 2**20:,.2f}",
+               f"{raw / signal:.2f}×"]
         total_bytes += growth
+        total_raw += raw
         total_signal += signal
         total_time += elapsed
     if total_bytes + between != int(passes[-1]["db_after_bytes"]) - int(passes[0]["db_before_bytes"]):
         raise ValueError("Database growth does not reconcile")
     yield ["Total", f"{sum(expected.values()):,}", "—", duration(total_time) + "†",
-           f"{total_bytes / 2**20:,.2f}", f"{total_signal / 2**20:,.2f}"]
+           f"{total_bytes / 2**20:,.2f}", f"{total_raw / 2**20:,.2f}", f"{total_signal / 2**20:,.2f}",
+           f"{total_raw / total_signal:.2f}×"]
 
 
 def query_rows():
@@ -101,8 +108,11 @@ def render(name, heading, table, document):
 
     n = len(heading) - 1
     markdown = [md(heading), "|---|" + "---:|" * n]
+    tex_heading = [r"\shortstack[r]{" + h.replace(" (MiB)", r"\\(MiB)").replace(
+        "Compression ratio", r"Compression\\ratio") + "}" if name == "datasets" and i >= 4 else h
+        for i, h in enumerate(heading)]
     latex = [r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l" + "r" * n + "@{}}",
-             r"\toprule", tex(heading), r"\midrule"]
+             r"\toprule", tex(tex_heading), r"\midrule"]
     for row in table:
         if row[0] == "Total":
             latex.append(r"\midrule")
@@ -123,7 +133,7 @@ def render(name, heading, table, document):
 
 if __name__ == "__main__":
     render("datasets", ["Dataset", "Recordings", "Channels", "Load time",
-                        "DB growth (MiB)", "Compressed signals (MiB)"],
+                        "DB growth (MiB)", "Uncompressed (MiB)", "Compressed (MiB)", "Compression ratio"],
            dataset_rows(), HERE.parent / "README.md")
     render("queries", ["Query", "Rows", "Min (ms)", "Median (ms)", "P95 (ms)", "Max (ms)"],
            query_rows(), HERE / "README.md")

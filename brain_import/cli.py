@@ -25,7 +25,8 @@ def ingest(
         )
     store.db.schema.create_all(engine)
     metrics = Metrics(engine, analyze)
-    stats = dict(recordings=0, skipped=0, events=0, values=0, compressed_signal_bytes=0)
+    stats = dict(recordings=0, skipped=0, events=0, values=0,
+                 compressed_signal_bytes=0, uncompressed_signal_bytes=0)
     manifest = hashlib.sha256()
     start = time.monotonic()
     for path in paths:
@@ -46,12 +47,14 @@ def ingest(
                 stats["skipped"] += 1
             else:
                 stats["recordings"] += 1
-                for k in ["events", "values", "compressed_signal_bytes"]:
+                for k in ["events", "values", "compressed_signal_bytes", "uncompressed_signal_bytes"]:
                     stats[k] += result[k]
         if not found:
             raise ValueError("No recordings decoded from matched file")
     stats.update(
         dataset=dataset,
+        compression_ratio=(stats["uncompressed_signal_bytes"] / stats["compressed_signal_bytes"]
+                           if stats["compressed_signal_bytes"] else None),
         source_manifest=manifest.hexdigest(),
         seconds=round(time.monotonic() - start, 6),
         primary_files=len(paths),
