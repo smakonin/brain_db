@@ -44,6 +44,22 @@
   border-top: 2px solid #075a59;
   color: #144443;
 }
+.md-typeset .profile-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.md-typeset .profile-gallery strong[id] {
+  scroll-margin-top: 5rem;
+}
+.md-typeset .profile-gallery > ul > li:has(:target) {
+  grid-column: 1 / -1;
+  border-color: #075a59;
+}
+.md-typeset .profile-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
 @media (max-width: 600px) {
   .md-typeset .results-table table {
     font-size: clamp(12px, 3.55vw, 16px);

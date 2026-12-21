@@ -327,9 +327,15 @@ The native channel is stored as typed, zlib-compressed binary blocks. Physical v
 
 Every successful import writes a JSON report and a channel-mapping CSV under reports/ unless --stats-dir is provided. The JSON includes source and primary file counts, channel ranges, capture rates, durations, annotation counts, decoded values, load time, throughput and database allocation. Acquisition duration sums the longest channel in each imported recording. It may include separately supplied rest windows. Routine loads leave query timings empty.
 
+### Measure compressed signal storage
+
+The loader reports `compressed_signal_bytes` for newly committed recordings. A pass that skips every recording reports zero new bytes. To measure a whole release, including earlier passes, run [storage.sql](docs/performance/select/storage.sql) on the populated database with a read-only account. It sums the stored lengths of all compressed signal blocks, including auxiliary channels. Compare the recording and sample counts with the import inventory.
+
+This query can read the entire signal table. Run it separately from timing tests. The result excludes database indexes, metadata, page overhead and unused space. The DB growth column measures the change in estimated allocation during import. These figures overlap.
+
 ### Benchmark SELECTs after the complete import
 
-The [performance report](https://makonin.com/brain_db/performance/#dataset-imports) gives recording counts, channel ranges, load times and estimated database size by dataset. The [SELECT measurements](https://makonin.com/brain_db/select/) cover 30 trials of each query on all 6,239 recordings, including DREAMER. The [five-trial preview](https://makonin.com/brain_db/select/preview/) preserves the interim snapshot taken during the OpenBMI import.
+The [dataset benchmarks](https://makonin.com/brain_db/benchmarks/#dataset-imports) give recording counts, channel ranges, load times, estimated DB growth and measured compressed signal storage by dataset. The [query measurements](https://makonin.com/brain_db/performance/#query-performance) cover 30 trials of each query on all 6,239 recordings, including DREAMER. The [five-trial preview](https://makonin.com/brain_db/select/preview/) preserves the interim snapshot taken during the OpenBMI import.
 
 Wait for all planned datasets to finish loading. Reconcile counts against the source inventory and import reports using step 7. Create `reports/expected.csv` with the header `dataset,release,recordings` and one row per planned release. For example, the complete EEGMMI release contributes `EEGMMI,1.0.0,1526`. Include every planned collection. Count recordings, since a single MATLAB file can produce multiple recordings.
 
@@ -380,10 +386,14 @@ Use a new report directory and fresh databases for each benchmark. Hold the inpu
 
 Database size is an estimate of allocated data plus index bytes over all 14 tables from information_schema.TABLES. It includes empty-table overhead and excludes server logs, backups and raw files. The growth field subtracts the pre-import allocation. On a shared schema these metrics reflect the entire schema. --analyze refreshes statistics outside the measured load interval. Load time includes reader startup, source hashing, decoding, compression, inserts and commits. It excludes network download, schema setup, the post-load query and report generation. Concurrent downloads, cache state and storage contention can affect the results.
 
-The [benchmark gallery](https://makonin.com/brain_db/benchmarks/) uses the shared database measurements. To rebuild its profiles from the published CSVs, run these commands from the repository root with Times New Roman, XeLaTeX and Poppler installed.
+### Rebuild the charts, report and dataset profiles
+
+To rebuild the [dataset profiles](https://makonin.com/brain_db/benchmarks/#dataset-profiles) and report from the published CSVs, run these commands from the repository root with Times New Roman, XeLaTeX and Poppler installed.
 
 ```bash
+python docs/performance/select/plot.py docs/performance/select
 python docs/performance/select/tables.py
+(cd docs/performance/select && xelatex -halt-on-error report.tex)
 python docs/performance/select/profiles.py
 (cd docs/performance/select/profiles && xelatex -halt-on-error benchmarks.tex)
 python docs/performance/select/profiles.py --render

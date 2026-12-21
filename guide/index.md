@@ -44,7 +44,8 @@ with BrainDB() as db:
 | Combine motor imagery from two corpora | [Cross-dataset epochs](epochs.md) |
 | Prepare arrays for classifiers or neural networks | [Training and testing](training.md) |
 | Understand a table or trace a foreign key | [Database structure and ERD](schema.md) |
-| Download recordings or inspect import speed | [Loader directory](loaders.md) and [benchmarks](benchmarks.md) |
+| Download recordings or inspect import speed | [Loader directory](loaders.md) and [Dataset benchmarks](benchmarks.md) |
+| Check database query speed | [Database performance](performance.md#query-performance) |
 
 Use the search box to look up a method such as **iter_epochs**, a channel such as **C3**, or a dataset such as **Sleep-EDF**. In Python, use `help(BrainDB)` or `help(BrainDB.window)`. Each loader accepts `--help`.
 

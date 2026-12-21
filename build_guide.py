@@ -43,36 +43,48 @@ def report_table(text, key):
     return text.replace(f"<!-- /{key} -->", "</div>")
 
 
-def select_page(name, files, text):
-    source = root / "docs" / "performance" / name
-    dest = guide / name
-    dest.mkdir(parents=True, exist_ok=True)
-    page(f"{name}/index", text)
-    for filename in files:
-        shutil.copyfile(source / filename, dest / filename)
+def redirect_select():
+    """Keep the old page and fragment links out of search, with a non-JS fallback."""
+    target = "../performance/"
+    (guide / "select/index.html").write_text(f"""<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Database performance · brain_db</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{target}">
+<script>location.replace("{target}" + location.search + (location.hash || "#query-performance"))</script>
+<meta http-equiv="refresh" content="0;url={target}#query-performance">
+</head><body><a href="{target}#query-performance">Database performance</a></body></html>
+""")
+
+
+def moved_section(old, new):
+    """Support bookmarks opened in a new tab or on an already loaded page."""
+    return f"""<script>
+function followSection() {{
+    if (location.hash === "#{old}") location.replace("../{new}");
+}}
+window.addEventListener("hashchange", followSection);
+followSection();
+</script>"""
+
+
+def details(title, content):
+    from textwrap import indent
+    return f'??? info "{title}"\n\n' + indent(content.strip(), "    ")
 
 
 report_dir = root / "docs" / "performance"
-intro = (report_dir / "README.md").read_text().split("## Single-file import pilot", 1)[0]
-intro = intro.replace("select/README.md", "select/index.md").replace(
-    "select/preview/README.md", "select/preview/index.md"
-)
-intro = report_table(intro, "datasets")
-intro = intro.replace("select/profiles/benchmarks.pdf", "benchmarks/benchmarks.pdf")
-dataset_section = intro[intro.index("## Dataset imports"):intro.index("## SELECT performance")]
+select = report_dir / "select"
 select_files = ("summary.csv", "timings.csv", "expected.csv", "environment.json", "latency.svg")
-preview = (report_dir / "select/preview/README.md").read_text()
-select_page("select/preview", select_files, preview)
-results = (report_dir / "select/README.md").read_text()
-results = report_table(results, "queries")
-results = results.replace("../README.md#dataset-imports", "#dataset-imports").replace(
-    "preview/README.md", "preview/index.md"
-)
-results = results.replace("## How the benchmark ran",
-                          dataset_section.replace("](select/", "](") + "## How the benchmark ran")
-select_page("select", select_files + ("imports.csv", "passes.csv", "report.pdf",
-            "report.tex", "datasets.tex", "queries.tex"), results)
-page("performance",intro + "## Reproduce the measurements\n\n" + body(8).replace("docs/performance/pilot/","pilot/").replace("(brain_import/metrics.py)", "(https://github.com/smakonin/brain_db/blob/main/brain_import/metrics.py)")+"\n\n[Open the two-file example](performance-note.pdf)")
+for folder in ("select", "select/preview"):
+    (guide / folder).mkdir(parents=True, exist_ok=True)
+    for filename in select_files:
+        shutil.copyfile(report_dir / folder / filename, guide / folder / filename)
+for filename in ("imports.csv", "passes.csv", "report.pdf", "report.tex",
+                 "datasets.tex", "queries.tex", "storage.sql"):
+    shutil.copyfile(select / filename, guide / "select" / filename)
+page("select/preview/index", (select / "preview/README.md").read_text())
 page("licence","# Software and data rights\n\nThe following MIT licence applies to the software and original documentation. Obtain recordings under each provider’s separate terms.\n\n"+(root/"LICENSE").read_text())
 loaders=["# Dataset loaders",body(5),"## Controlled collections",body(6),"## Commands by dataset"]
 names=["BCICIV_1","BCICIV_2a","BCICIV_2b","BCICIV_3","BCICIV_4","EEGMMI","CHB-MIT","Sleep-EDF","HGD","OpenBMI","DEAP","SEED","DREAMER","TUEG","TUSZ"]
@@ -113,33 +125,88 @@ for name in ["brain_db_erd.pdf","brain_db_erd.png","brain_db_erd.tex","performan
     (guide/name).parent.mkdir(exist_ok=True)
     shutil.copyfile(root/"docs"/name if name.startswith("brain_db_erd.") else root/"docs/performance"/name,guide/name)
 
-# Use the same published tables as Performance and SELECT performance.
-profiles = report_dir / "select" / "profiles"
-with (report_dir / "select" / "imports.csv").open(newline="") as stream:
+# Publish import comparisons separately from whole-database query measurements.
+profiles = select / "profiles"
+with (select / "imports.csv").open(newline="") as stream:
     imports = list(csv.DictReader(stream))
 if sorted(r["dataset"] for r in imports) != sorted(names):
     raise ValueError("The profile inventory differs from the dataset list")
-gallery = [
-    "# Dataset benchmarks",
-    intro.split("\n\n")[1],
-    "[All 15 profiles (PDF)](benchmarks/benchmarks.pdf) · [Overview image](benchmarks/overview.png) · "
-    "[Dataset CSV](select/imports.csv) · [Two-page report](select/report.pdf)",
-    dataset_section.strip(),
-    "## SELECT performance",
-    "These timings cover four database queries after the imports finished. Each query ran "
-    "30 times. The results apply to the shared database as a whole.",
-    results.split("## Query timings", 1)[1].split("## What the queries return", 1)[0].strip(),
-    "[Query definitions and timings](select/index.md) · "
-    "[Earlier single-file pilot](benchmarks/pilot.pdf)",
-]
 dest = guide / "benchmarks"
 dest.mkdir(exist_ok=True)
 shutil.copyfile(report_dir / "benchmarks" / "benchmarks.pdf", dest / "pilot.pdf")
 for filename in ["overview.png", "benchmarks.pdf", *(r["dataset"] + ".png" for r in imports)]:
     shutil.copyfile(profiles / filename, dest / filename)
+
+summary, section = (report_dir / "README.md").read_text().split("## Dataset imports", 1)
+intro = summary.split("[Two-page report", 1)[0].strip()
+dataset_table, notes = section.split("<!-- /datasets -->", 1)
+dataset_table = report_table(dataset_table + "<!-- /datasets -->", "datasets")
+storage, notes = notes.split("[Per-dataset measurements]", 1)[0].split("**Load time**", 1)
+gallery = []
 for row in imports:
     name = row["dataset"]
-    scope = row["scope"]
-    alt = f"{name}, {scope}, {int(row['recordings']):,} recordings"
-    gallery.append(f"## {name}\n\n[![{alt}](benchmarks/{name}.png)](benchmarks/{name}.png)")
-page("benchmarks", "\n\n".join(gallery))
+    anchor = name.lower()
+    title = name.replace("BCICIV_", "BCI IV-")
+    if name == "DEAP":
+        title += " (subset)"
+    dataset_table = dataset_table.replace(f"| {title} |", f"| [{title}](#{anchor}) |")
+    alt = f"{name}, {row['scope']}, {int(row['recordings']):,} recordings"
+    image = f"benchmarks/{name}.png"
+    gallery.append(f'-   **{title}**{{ #{anchor} }}\n\n'
+                   f'    [![{alt}]({image}){{ loading=lazy width=1530 height=1170 }}]({image})')
+
+queries = report_table((select / "README.md").read_text(), "queries")
+queries = queries.replace("](latency.svg)", "](select/latency.svg)").replace(
+    "](preview/README.md)", "](select/preview/index.md)"
+)
+query_section = queries.split("### Reproduce and inspect", 1)[0].strip()
+query_section = re.sub(r"(?m)^\[Full report.*\n\n", "", query_section)
+howto = body(8).replace("docs/performance/select/storage.sql", "select/storage.sql")
+setup, pilot = howto.split("### Reproduce the historical single-file pilot", 1)
+pilot, gallery_commands = pilot.split("### Rebuild the charts, report and dataset profiles", 1)
+pilot = pilot.replace("docs/performance/pilot/", "pilot/").replace(
+    "(brain_import/metrics.py)", "(https://github.com/smakonin/brain_db/blob/main/brain_import/metrics.py)"
+)
+setup, benchmark = setup.split("### Benchmark SELECTs after the complete import", 1)
+instructions = benchmark[benchmark.index("Wait for all planned"):benchmark.index("The four SELECTs")]
+
+page("performance", "\n\n".join([
+    intro,
+    moved_section("dataset-imports", "benchmarks/#dataset-imports"),
+    "[Two-page report (PDF)](select/report.pdf){ .md-button .md-button--primary } "
+    "[Dataset benchmarks](benchmarks.md#dataset-imports){ .md-button }",
+    '<span id="select-performance"></span>'
+    '<span id="select-performance-after-loading"></span><span id="select-performance-after-import"></span>',
+    query_section,
+    "[Summary CSV](select/summary.csv) · [120 measured trials](select/timings.csv) · "
+    "[Server settings](select/environment.json) · [LaTeX table](select/queries.tex)",
+    '<span id="reproduce-and-inspect"></span>',
+    "## Reproduce the measurements", instructions.strip(),
+    "[Release inventory](select/expected.csv) · "
+    "[Benchmark SQL and Python](https://github.com/smakonin/brain_db/blob/main/query_performance.py) · "
+    "[Report source](select/report.tex) · [Latency chart](select/latency.svg)",
+    details("Rebuild the charts, report and dataset profiles", gallery_commands),
+]))
+redirect_select()
+
+page("benchmarks", "\n\n".join([
+    "# Dataset benchmarks",
+    moved_section("select-performance", "performance/#query-performance"),
+    "Compare recording counts, channels, import times and storage across the 15 datasets. "
+    "Select a dataset name to jump to its profile. For query timings across the entire database, "
+    "see [Database performance](performance.md#query-performance).",
+    "[Dataset CSV](select/imports.csv){ .md-button .md-button--primary } "
+    "[All 15 profiles (PDF)](benchmarks/benchmarks.pdf){ .md-button } "
+    "[Overview image](benchmarks/overview.png){ .md-button }",
+    "## Dataset imports", dataset_table.strip(), storage.strip(),
+    details("Load time, recording counts and dataset notes", "**Load time**" + notes),
+    "[Import passes](select/passes.csv) · [LaTeX table](select/datasets.tex) · "
+    "[Two-page report (PDF)](select/report.pdf)",
+    "## Dataset profiles",
+    "Choose a name in the table to expand its profile here. Select the image for the full-size version.",
+    '<div class="grid cards profile-gallery" markdown>', "\n\n".join(gallery), "</div>",
+    "## Reproduce the import benchmarks", setup.strip(),
+    "[Rebuild the report and profiles](performance.md#reproduce-the-measurements)",
+    details("Reproduce the historical single-file pilot", pilot),
+    "[Earlier single-file pilot (PDF)](benchmarks/pilot.pdf) · [Two-file example (PDF)](performance-note.pdf)",
+]))

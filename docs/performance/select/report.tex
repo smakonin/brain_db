@@ -4,7 +4,7 @@
 \usepackage{fontspec,booktabs,tikz}
 \usepackage{colortbl}
 \usepackage[colorlinks=true,urlcolor=teal,pdfauthor={brain\_db},
-  pdftitle={brain\_db | Dataset imports and SELECT performance}]{hyperref}
+  pdftitle={brain\_db | Dataset imports and query performance}]{hyperref}
 \setmainfont{Times New Roman}
 \setsansfont{Times New Roman}
 \setmonofont{Times New Roman}
@@ -30,7 +30,7 @@
   {\small\color{muted}\href{https://makonin.com/brain_db/#1}{#2}%
   \hfill SFU \enspace / \enspace December 2026 \enspace / \enspace \thepage\ of 2}\par}
 \newcommand{\datatable}[1]{\par\begingroup\centering
-  \renewcommand{\arraystretch}{1.17}\setlength{\tabcolsep}{6pt}%
+  \renewcommand{\arraystretch}{1.17}%
   \arrayrulecolor{teal}\color{ink}\input{#1}\par\endgroup}
 \newcommand{\stat}[2]{\begin{minipage}[t]{.308\linewidth}\centering
   {\fontsize{19}{21}\selectfont\bfseries\color{teal}#1\par}\vspace{1pt}
@@ -45,12 +45,12 @@
 \color{body}\raggedright
 \heading{IMPORTS \quad / \quad 20–21 DEC 2026 UTC}{Import time and storage by dataset}
 Ten public collections, DREAMER and an authorized DEAP subset produced 6,239 recordings from
-2,856 primary files. OpenBMI accounted for 71.3\% of the increase in database allocation.\par
+2,856 primary files. The 3,175,830 signal blocks contain 205.93 GiB of compressed data.\par
 \vspace{13pt}
 \noindent\stat{6,239}{Recordings}\hfill\stat{18 h 55 min}{Approximate load time}\hfill
 \stat{226.29 GiB}{Estimated database growth}\par
 \vspace{12pt}
-\datatable{datasets.tex}
+{\small\setlength{\tabcolsep}{3pt}\datatable{datasets.tex}}
 \vspace{5pt}
 {\small\color{muted}Channels per recording include auxiliary signals. Time is in hours, minutes and seconds.
 A dash indicates an unavailable measurement or an inapplicable total.\par}
@@ -58,10 +58,10 @@ A dash indicates an unavailable measurement or an inapplicable total.\par}
 \note{Recording units.}{BCI IV-1 includes six synthetic recordings. BCI IV-3 contains MEG trials and BCI IV-4 includes ECoG. DEAP covers 480 restricted trials. DREAMER stores a baseline and a stimulus recording for each of its 414 restricted trials. Each of the 324 OpenBMI files produced six recordings, including the rest segments.}
 \note{Load time.}{The timer covers decoding, source hashing, compression, inserts and commits. It excludes downloads. EEGMMI includes an initial recording and a second pass that skipped it.}
 \note{\textsuperscript{\textdagger} Approximate time.}{Sleep-EDF stopped after 71 recordings. The job log gives 19 min 53 s for this pass. Importing the remaining 126 took 27 min 14 s. The total excludes the gap between passes.}
-\note{Database size.}{Each row estimates the increase in MariaDB data and index allocation across 14 shared tables. The first Sleep-EDF pass uses adjacent allocation snapshots. DREAMER’s reported increase of 3.05 MiB understates its 428.59 MiB of compressed signals. Source files, backups and logs are excluded.}
-\footline{performance/}{Dataset measurements and import passes}
+\note{Storage.}{DB growth estimates changes in data and index allocation across 14 shared tables. Allocation statistics can lag inserts. Compressed signals sum the stored bytes of every signal block across all channels, excluding metadata and indexes. Totals use unrounded bytes.}
+\footline{benchmarks/}{Dataset measurements and import passes}
 \newpage
-\heading{QUERIES \quad / \quad 21 DEC 2026 UTC}{SELECT performance after import}
+\heading{QUERIES \quad / \quad 21 DEC 2026 UTC}{Query performance}
 A read-only client queried all 12 releases on the SFU server. The database contained 606,655
 annotations and 98.28 billion individual channel samples. Each query ran once to warm up,
 then 30 times in succession.\par
@@ -98,5 +98,5 @@ One local client connected over TCP to MariaDB 10.11.14 on an Intel Core i7-4790
 31.3 GiB of RAM. Python 3.12.3, SQLAlchemy 2.1.10 and PyMySQL 1.2.4 fetched the results.
 The InnoDB buffer pool was 128 MiB. The query cache was off. Other caches stayed intact.
 Timings describe repeated reads by one client. Network and concurrent workloads can differ.
-\footline{select/}{Query definitions and all 120 timed executions}
+\footline{performance/\#query-performance}{Query definitions and all 120 timed executions}
 \end{document}

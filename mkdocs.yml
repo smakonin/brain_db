@@ -4,6 +4,8 @@ site_url: https://makonin.com/brain_db/
 repo_url: https://github.com/smakonin/brain_db
 repo_name: smakonin/brain_db
 docs_dir: guide
+exclude_docs: |
+  /select/index.md
 theme:
   name: material
   font: false
@@ -62,8 +64,7 @@ nav:
     - All 15 loaders: loaders.md
     - Check upload status: status/index.md
     - Database structure: schema.md
-    - Performance: performance.md
-    - SELECT performance: select/index.md
+    - Database performance: performance.md
     - Dataset benchmarks: benchmarks.md
   - Help:
     - Troubleshooting: help.md

@@ -173,6 +173,7 @@ def write(conn, dataset, release, rec, digest, key, policy):
     counts = [0] * len(channels)
     pending = []
     size = 0
+    compressed_signal_bytes = 0
     for first, values in rec.chunks:
         if (
             values.ndim != 2
@@ -197,6 +198,7 @@ def write(conn, dataset, release, rec, digest, key, policy):
                 )
                 counts[i] += len(x)
                 size += len(data)
+                compressed_signal_bytes += len(data)
                 if size >= 512000 or len(pending) >= 128:
                     conn.execute(block.insert(), pending)
                     size, pending = 0, []
@@ -244,5 +246,6 @@ def write(conn, dataset, release, rec, digest, key, policy):
         )
     )
     return dict(
-        duration=end, channels=len(counts), values=sum(counts), events=len(events)
+        duration=end, channels=len(counts), values=sum(counts), events=len(events),
+        compressed_signal_bytes=compressed_signal_bytes,
     )

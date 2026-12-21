@@ -1,4 +1,4 @@
-# SELECT performance after import
+## Query performance
 
 **SFU · 21 December 2026, 17:59 UTC · 30 trials per query**
 
@@ -10,7 +10,7 @@ Fetching three compressed signal blocks took **0.342 ms** at the median. Groupin
 
 ![SELECT latency on a logarithmic scale. Median times range from 0.342 milliseconds for signal blocks to 772.183 milliseconds for annotation counts.](latency.svg)
 
-## Query timings
+### Query timings
 
 <!-- queries -->
 
@@ -25,14 +25,14 @@ Fetching three compressed signal blocks took **0.342 ms** at the median. Groupin
 
 Each time covers the complete result, including transfer and fetching all rows. P95 is the 29th value when the 30 measurements are sorted from fastest to slowest.
 
-## What the queries return
+### What the queries return
 
 - **Release counts** gives the number of recordings for each dataset and release.
 - **High-density EEG** finds recordings with at least 64 EEG channels sampled at 128 Hz or higher. Auxiliary channels do not count toward that threshold.
 - **Annotation counts** groups all annotations into 57 combinations of release and action, including unlabelled events.
 - **Signal blocks** fetches the first 32,768 samples on each of the first three EEG channels of the lowest eligible recording ID. The three blocks contained 361,117 compressed bytes. Decompression and further processing are outside the timed interval.
 
-## How the benchmark ran
+### How the benchmark ran
 
 One client used a read-only transaction and a loopback TCP connection to MariaDB 10.11.14. Each query ran once to warm up, then 30 times in succession. The timer covered SQL execution, transfer and fetching rows through SQLAlchemy and PyMySQL. Connection setup and inventory verification ran outside the timed interval.
 
@@ -40,7 +40,7 @@ The host had an Intel Core i7-4790, 31.3 GiB of RAM and a 128 MiB InnoDB buffer 
 
 The [previous 30-trial run](https://github.com/smakonin/brain_db/tree/23b62bb490d0172138f53b0c3a14b01a277d32d0/docs/performance/select) covered 5,411 recordings before DREAMER was added. The [mid-import preview](preview/README.md) used five trials and 4,781 recordings. Differences in the database contents and background activity limit comparisons between runs.
 
-## Reproduce and inspect
+### Reproduce and inspect
 
 Review the [release inventory](expected.csv) against your own installation. The published inventory includes DREAMER 1.0.2 and the authorized 12-participant DEAP subset. Use an authorized read-only connection and a new output path for each run.
 

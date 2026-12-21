@@ -1,8 +1,8 @@
 # Database performance
 
-The SFU import produced **6,239 recordings** from **2,856 primary files**. Ten public collections, DREAMER and the authorized DEAP subset increased MariaDB's estimated allocation by **226.29 GiB**. OpenBMI accounted for **71.3%** of this increase.
+The SFU import produced **6,239 recordings** from **2,856 primary files** across ten public collections, DREAMER and the authorized DEAP subset. The **3,175,830 signal blocks** contain **205.93 GiB** of compressed data. MariaDB’s estimated allocation grew by **226.29 GiB** during the imports.
 
-[Two-page report (PDF)](select/report.pdf) · [All 15 profiles (PDF)](select/profiles/benchmarks.pdf) · [SELECT results](select/README.md) · [Dataset CSV](select/imports.csv) · [LaTeX table](select/datasets.tex)
+[Two-page report (PDF)](select/report.pdf) · [All 15 profiles (PDF)](select/profiles/benchmarks.pdf) · [Query performance](select/README.md) · [Dataset CSV](select/imports.csv) · [LaTeX table](select/datasets.tex)
 
 ## Dataset imports
 
@@ -10,30 +10,30 @@ Channels are counted per recording, including auxiliary signals. A range shows t
 
 <!-- datasets -->
 
-| Dataset | Recordings | Channels | Load time | DB size (MiB) |
-|---|---:|---:|---:|---:|
-| BCI IV-1 | 14 | 59 | 00:32:54 | 3,089.02 |
-| BCI IV-2a | 18 | 25 | 00:11:35 | 797.27 |
-| BCI IV-2b | 45 | 6 | 00:23:31 | 426.88 |
-| BCI IV-3 | 467 | 10 | 00:04:42 | 72.00 |
-| BCI IV-4 | 6 | 48–69 | 00:02:46 | 288.02 |
-| EEGMMI | 1,526 | 64 | 00:40:09 | 2,905.09 |
-| CHB-MIT | 686 | 22–38 | 03:05:19 | 37,426.48 |
-| DEAP (subset) | 480 | 40 | 00:22:37 | 993.52 |
-| SEED | 0 | — | — | — |
-| Sleep-EDF | 197 | 5–7 | 00:47:07† | 9,388.08 |
-| TUEG | 0 | — | — | — |
-| HGD | 28 | 133 | 01:13:28 | 11,209.03 |
-| DREAMER | 828 | 16 | 00:05:14 | 3.05 |
-| TUSZ | 0 | — | — | — |
-| OpenBMI | 1,944 | 62–66 | 11:25:30 | 165,120.67 |
-| **Total** | **6,239** | **—** | **18:54:52†** | **231,719.09** |
+| Dataset | Recordings | Channels | Load time | DB growth (MiB) | Compressed signals (MiB) |
+|---|---:|---:|---:|---:|---:|
+| BCI IV-1 | 14 | 59 | 00:32:54 | 3,089.02 | 2,331.13 |
+| BCI IV-2a | 18 | 25 | 00:11:35 | 797.27 | 720.45 |
+| BCI IV-2b | 45 | 6 | 00:23:31 | 426.88 | 406.43 |
+| BCI IV-3 | 467 | 10 | 00:04:42 | 72.00 | 13.84 |
+| BCI IV-4 | 6 | 48–69 | 00:02:46 | 288.02 | 202.63 |
+| EEGMMI | 1,526 | 64 | 00:40:09 | 2,905.09 | 2,467.91 |
+| CHB-MIT | 686 | 22–38 | 03:05:19 | 37,426.48 | 31,841.66 |
+| DEAP (subset) | 480 | 40 | 00:22:37 | 993.52 | 1,048.89 |
+| SEED | 0 | — | — | — | — |
+| Sleep-EDF | 197 | 5–7 | 00:47:07† | 9,388.08 | 6,742.00 |
+| TUEG | 0 | — | — | — | — |
+| HGD | 28 | 133 | 01:13:28 | 11,209.03 | 11,623.70 |
+| DREAMER | 828 | 16 | 00:05:14 | 3.05 | 428.59 |
+| TUSZ | 0 | — | — | — | — |
+| OpenBMI | 1,944 | 62–66 | 11:25:30 | 165,120.67 | 153,045.62 |
+| **Total** | **6,239** | **—** | **18:54:52†** | **231,719.09** | **210,872.86** |
 
 <!-- /datasets -->
 
-**DB size** estimates the increase in data and index allocation across the 14 shared tables during each import. It excludes source files, server logs and backups. One MiB is 1,048,576 bytes. MariaDB allocates space in pages, so the estimate can include unused space. The total uses unrounded bytes and excludes the 32,768-byte change in allocation between the OpenBMI and DREAMER imports.
+**Compressed signals** measures the bytes in every stored zlib-compressed signal block, including auxiliary channels. It excludes metadata, indexes and unused space. The [storage query](select/storage.sql) sums `OCTET_LENGTH(payload)` for each release. The [dataset CSV](select/imports.csv) gives exact byte and block counts. One MiB is 1,048,576 bytes. Both storage totals use unrounded bytes.
 
-**DREAMER storage.** MariaDB reported an allocation increase of just 3.05 MiB. Allocation statistics can lag inserts or reflect space already reserved. The compressed signal blocks alone contain **449,409,297 bytes (428.59 MiB)**, measured by summing their lengths during verification. This payload excludes metadata and indexes. The table uses the same allocation metric for every dataset.
+**DB growth** estimates the change in data and index allocation across 14 shared tables during each import. MariaDB statistics can lag inserts, and imports can reuse reserved space. For example, DREAMER contains **428.59 MiB** of compressed signals while reported allocation grew by **3.05 MiB**. The total excludes a 32,768-byte change between the OpenBMI and DREAMER imports. The two storage columns overlap and should not be added together.
 
 **Load time** includes decoding, source hashing, compression, inserts and commits. It excludes download time. EEGMMI includes the initial recording and a later pass that skipped that recording. Sleep-EDF resumed after 71 recordings and imported the remaining 126. The totals count each recording once.
 
@@ -45,9 +45,9 @@ BCI IV-1 includes six synthetic recordings. BCI IV-3 contains MEG trials and BCI
 
 [Per-dataset measurements](select/imports.csv) · [Import passes and allocation boundaries](select/passes.csv) · [LaTeX table](select/datasets.tex)
 
-## SELECT performance after loading
+## Query performance
 
-The [final SELECT report](select/README.md) covers 30 executions of each of four queries on all 6,239 recordings. The median for three signal blocks was **0.342 ms**. Grouping annotations across releases took **772.183 ms** at the median. The [earlier five-trial preview](select/preview/README.md) preserves the measurements from the OpenBMI import.
+The [query report](select/README.md) covers 30 executions of each of four queries on all 6,239 recordings. The median for three signal blocks was **0.342 ms**. Grouping annotations across releases took **772.183 ms** at the median. The [earlier five-trial preview](select/preview/README.md) preserves the measurements from the OpenBMI import.
 
 ## Single-file import pilot
 

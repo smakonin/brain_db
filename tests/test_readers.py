@@ -16,7 +16,7 @@ import load_tusz
 from brain_import.cli import ingest
 from brain_import.download import ACCESS, download, extract
 from brain_import.model import Recording, named
-from brain_import.schema import action
+from brain_import.schema import action, block
 from brain_import.store import channel, event, read_channel, recording
 
 
@@ -148,9 +148,13 @@ def test_atomic_and_repeatable(tmp_path, engine):
             engine, "demo", "1", [p], reader, b"x" * 32, {"access_tier": "restricted"}
         )
 
-    assert attempt()["recordings"] == 1
-    assert attempt()["skipped"] == 1
+    imported = attempt()
+    repeated = attempt()
+    assert imported["recordings"] == 1
+    assert repeated["skipped"] == 1 and repeated["compressed_signal_bytes"] == 0
     with engine.connect() as c:
+        size = c.scalar(sa.select(sa.func.sum(sa.func.length(block.c.payload))))
+        assert imported["compressed_signal_bytes"] == size > 0
         assert np.array_equal(np.concatenate(list(read_channel(c, 1, 127))), x[:, 127])
     p.write_bytes(b"different")
     with pytest.raises(ValueError, match="changed"):
