@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=8.5in,paperheight=6.5in,margin=.53in]{geometry}
+\usepackage{fontspec,booktabs,xcolor}
+\setmainfont{Times New Roman}
+\definecolor{navy}{HTML}{152E44}
+\definecolor{teal}{HTML}{006861}
+\definecolor{tint}{HTML}{EEF6F5}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\heading}[2]{{\color{teal}\bfseries brain\_db \quad / \quad DATASET IMPORTS \hfill #1}\par
+  \vspace{7pt}{\color{navy}\fontsize{20}{23}\selectfont\bfseries #2\par}\vspace{8pt}}
+\newcommand{\topic}[1]{\par\vspace{10pt}{\color{teal}\bfseries #1}\par\vspace{2pt}}
+\newcommand{\stat}[2]{\begin{minipage}{.238\linewidth}\centering
+  {\fontsize{16}{19}\selectfont\bfseries #1\par}{\small #2\par}\end{minipage}}
+\begin{document}
+\color{navy}\raggedright
+\heading{20 DEC 2026}{Import time and storage by dataset}
+
+{\small\renewcommand{\arraystretch}{1.07}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Dataset & Recordings & Channels & Load time & DB size (MiB) \\
+\midrule
+BCI IV-1 & 14 & 59 & 00:32:54 & 3,089.02 \\
+BCI IV-2a & 18 & 25 & 00:11:35 & 797.27 \\
+BCI IV-2b & 45 & 6 & 00:23:31 & 426.88 \\
+BCI IV-3 & 467 & 10 & 00:04:42 & 72.00 \\
+BCI IV-4 & 6 & 48--69 & 00:02:46 & 288.02 \\
+EEGMMI & 1,526 & 64 & 00:40:09 & 2,905.09 \\
+CHB-MIT & 686 & 22--38 & 03:05:19 & 37,426.48 \\
+DEAP (subset) & 480 & 40 & 00:22:37 & 993.52 \\
+SEED & 0 & --- & --- & --- \\
+Sleep-EDF & 197 & 5--7 & 00:47:07\textsuperscript{\textdagger} & 9,388.08 \\
+TUEG & 0 & --- & --- & --- \\
+HGD & 28 & 133 & 01:13:28 & 11,209.03 \\
+DREAMER & 0 & --- & --- & --- \\
+TUSZ & 0 & --- & --- & --- \\
+OpenBMI & 1,944 & 62--66 & 11:25:30 & 165,120.67 \\
+\midrule
+\textbf{Total} & \textbf{5,411} & \textbf{---} & \textbf{18:49:38\textsuperscript{\textdagger}} & \textbf{231,716.05} \\
+\bottomrule
+\end{tabular*}
+
+\par}\vspace{6pt}
+\small Channels include auxiliary signals. Times use hours, minutes and seconds. DB size estimates growth in data and index allocation during each import. DEAP covers 12 participants. Dashes mark unavailable or inapplicable values. \textsuperscript{\textdagger} The first Sleep-EDF pass uses job-log timing.
+\clearpage\normalsize\heading{01 / 15}{BCI Competition IV, dataset 1}
+\textbf{Complete import}\hfill ASCII \quad / \quad 59 EEG\par\vspace{13pt}
+\begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
+\stat{14}{Recordings}\hfill\stat{59}{Channels}\hfill\stat{00:32:54}{Load time}\hfill\stat{3,089.02}{DB size (MiB)}
+\end{minipage}}\endgroup\par
+\topic{Import scope}
+14 primary files, 1,744,202,722 channel samples and 1,400 annotations.
+\topic{Recording structure}
+The 14 recordings include eight human and six synthetic signals. The reader retains the original counts and the calibration cues.
+\vfill{\small\color{teal}\hrule}\vspace{6pt}
+\small Channels are counted per recording. Load time (hh:mm:ss) includes decoding, hashing, compression and database writes. DB size estimates the increase in allocated data and index space across the shared tables. Downloads and source files are excluded.\par
+\clearpage\normalsize\heading{02 / 15}{BCI Competition IV, dataset 2a}
+\textbf{Complete import}\hfill GDF \quad / \quad 22 EEG + 3 EOG\par\vspace{13pt}
+\begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
+\stat{18}{Recordings}\hfill\stat{25}{Channels}\hfill\stat{00:11:35}{Load time}\hfill\stat{797.27}{DB size (MiB)}
+\end{minipage}}\endgroup\par
+\topic{Import scope}
+18 primary files, 301,166,500 channel samples and 11,068 annotations.
+\topic{Recording structure}
+The reader maps 22 EEG positions, retains three eye-movement channels and distinguishes four cued motor imagery classes.
+\vfill{\small\color{teal}\hrule}\vspace{6pt}
+\small Channels are counted per recording. Load time (hh:mm:ss) includes decoding, hashing, compression and database writes. DB size estimates the increase in allocated data and index space across the shared tables. Downloads and source files are excluded.\par
+\clearpage\normalsize\heading{03 / 15}{BCI Competition IV, dataset 2b}
+\textbf{Complete import}\hfill GDF \quad / \quad 3 EEG + 3 EOG\par\vspace{13pt}
+\begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
+\stat{45}{Recordings}\hfill\stat{6}{Channels}\hfill\stat{00:23:31}{Load time}\hfill\stat{426.88}{DB size (MiB)}
+\end{minipage}}\endgroup\par
+\topic{Import scope}
+45 primary files, 141,885,360 channel samples and 19,093 annotations.
+\topic{Recording structure}
+The three bipolar EEG channels measure the sensorimotor region. Three EOG channels remain available for artifact analysis.
+\vfill{\small\color{teal}\hrule}\vspace{6pt}
+\small Channels are counted per recording. Load time (hh:mm:ss) includes decoding, hashing, compression and database writes. DB size estimates the increase in allocated data and index space across the shared tables. Downloads and source files are excluded.\par
+\clearpage\normalsize\heading{04 / 15}{BCI Competition IV, dataset 3}
+\textbf{Complete import}\hfill MATLAB \quad / \quad 10 MEG\par\vspace{13pt}
+\begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
+\stat{467}{Recordings}\hfill\stat{10}{Channels}\hfill\stat{00:04:42}{Load time}\hfill\stat{72.00}{DB size (MiB)}
+\end{minipage}}\endgroup\par
+\topic{Import scope}
+2 primary files, 1,868,000 channel samples and 467 annotations.
+\topic{Recording structure}
+Each trial is a separate recording. Training trials carry movement directions. The original test trials lack class labels.
+\vfill{\small\color{teal}\hrule}\vspace{6pt}
+\small Channels are counted per recording. Load time (hh:mm:ss) includes decoding, hashing, compression and database writes. DB size estimates the increase in allocated data and index space across the shared tables. Downloads and source files are excluded.\par
+\clearpage\normalsize\heading{05 / 15}{BCI Competition IV, dataset 4}
+\textbf{Complete import}\hfill MATLAB \quad / \quad 48–64 ECoG\par\vspace{13pt}
+\begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
+\stat{6}{Recordings}\hfill\stat{48–69}{Channels}\hfill\stat{00:02:46}{Load time}\hfill\stat{288.02}{DB size (MiB)}
+\end{minipage}}\endgroup\par
+\topic{Import scope}
+3 primary files, 110,400,000 channel samples and 0 annotations.
+\topic{Recording structure}
+A training recording includes five additional glove signals. The electrode order was scrambled in the release. Training and test recordings have different channel counts.
+\vfill{\small\color{teal}\hrule}\vspace{6pt}
+\small Channels are counted per recording. Load time (hh:mm:ss) includes decoding, hashing, compression and database writes. DB size estimates the increase in allocated data and index space across the shared tables. Downloads and source files are excluded.\par
+\clearpage\normalsize\heading{06 / 15}{EEG Motor Movement/Imagery}
+\textbf{Complete import}\hfill EDF+ \quad / \quad 64 EEG\par\vspace{13pt}
+\begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
+\stat{1,526}{Recordings}\hfill\stat{64}{Channels}\hfill\stat{00:40:09}{Load time}\hfill\stat{2,905.09}{DB size (MiB)}
+\end{minipage}}\endgroup\par
+\topic{Import scope}
+1,526 primary files, 1,780,056,064 channel samples and 39,569 annotations.
+\topic{Recording structure}
+The first pass loaded one recording. The second loaded 1,525 more and skipped the existing recording. Both passes contribute to the totals. Run numbers distinguish executed and imagined movements.
+\vfill{\small\color{teal}\hrule}\vspace{6pt}
+\small Channels are counted per recording. Load time (hh:mm:ss) includes decoding, hashing, compression and database writes. DB size estimates the increase in allocated data and index space across the shared tables. Downloads and source files are excluded.\par
+\clearpage\normalsize\heading{07 / 15}{CHB-MIT Scalp EEG}
+\textbf{Complete import}\hfill EDF \quad / \quad Variable\par\vspace{13pt}
+\begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
+\stat{686}{Recordings}\hfill\stat{22–38}{Channels}\hfill\stat{03:05:19}{Load time}\hfill\stat{37,426.48}{DB size (MiB)}
+\end{minipage}}\endgroup\par
+\topic{Import scope}
+686 primary files, 22,876,123,136 channel samples and 198 annotations.
+\topic{Recording structure}
+The seizure summary provides interval boundaries. The channel ordinal distinguishes repeated bipolar labels. Cases 01 and 21 correspond to the same participant.
+\vfill{\small\color{teal}\hrule}\vspace{6pt}
+\small Channels are counted per recording. Load time (hh:mm:ss) includes decoding, hashing, compression and database writes. DB size estimates the increase in allocated data and index space across the shared tables. Downloads and source files are excluded.\par
+\clearpage\normalsize\heading{08 / 15}{DEAP}
+\textbf{Restricted subset}\hfill Preprocessed .dat \quad / \quad 32 EEG + 8 auxiliary\par\vspace{13pt}
+\begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
+\stat{480}{Recordings}\hfill\stat{40}{Channels}\hfill\stat{00:22:37}{Load time}\hfill\stat{993.52}{DB size (MiB)}
+\end{minipage}}\endgroup\par
+\topic{Import scope}
+12 primary files, 154,828,800 channel samples and 480 annotations.
+\topic{Recording structure}
+This restricted subset covers 12 of 32 participants and 40 trials per participant. The 32 EEG and eight auxiliary channels are retained. The figures apply only to the approved subset.
+\vfill{\small\color{teal}\hrule}\vspace{6pt}
+\small Channels are counted per recording. Load time (hh:mm:ss) includes decoding, hashing, compression and database writes. DB size estimates the increase in allocated data and index space across the shared tables. Downloads and source files are excluded.\par
+\clearpage\normalsize\heading{09 / 15}{SEED}
+\textbf{Awaiting authorized files}\hfill MATLAB \quad / \quad 62 EEG\par\vspace{13pt}
+\begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
+\stat{0}{Recordings}\hfill\stat{—}{Channels}\hfill\stat{—}{Load time}\hfill\stat{—}{DB size (MiB)}
+\end{minipage}}\endgroup\par
+\topic{Import scope}
+No recordings were loaded. Timing and storage measurements are unavailable.
+\topic{Recording structure}
+Use the original preprocessed trial matrices and the accompanying label file. Sessions are ordered within a participant. Supply all sessions together.
+\vfill{\small\color{teal}\hrule}\vspace{6pt}
+\small Channels are counted per recording. Load time (hh:mm:ss) includes decoding, hashing, compression and database writes. DB size estimates the increase in allocated data and index space across the shared tables. Downloads and source files are excluded.\par
+\clearpage\normalsize\heading{10 / 15}{Sleep-EDF Expanded}
+\textbf{Complete import}\hfill EDF \quad / \quad 2 EEG + auxiliary\par\vspace{13pt}
+\begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
+\stat{197}{Recordings}\hfill\stat{5–7}{Channels}\hfill\stat{00:47:07\textsuperscript{\textdagger}}{Load time}\hfill\stat{9,388.08}{DB size (MiB)}
+\end{minipage}}\endgroup\par
+\topic{Import scope}
+197 primary files, 4,356,948,980 channel samples and 28,452 annotations.
+\topic{Recording structure}
+The first pass loaded 71 recordings in approximately 19 min 53 s. Its allocation change comes from adjacent snapshots. The retry loaded the remaining 126 in 27 min 14 s. The total excludes the intervening pause.
+\vfill{\small\color{teal}\hrule}\vspace{6pt}
+\small Channels are counted per recording. Load time (hh:mm:ss) includes decoding, hashing, compression and database writes. DB size estimates the increase in allocated data and index space across the shared tables. Downloads and source files are excluded.\par
+\clearpage\normalsize\heading{11 / 15}{Temple University Hospital EEG}
+\textbf{Awaiting authorized files}\hfill EDF \quad / \quad Variable\par\vspace{13pt}
+\begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
+\stat{0}{Recordings}\hfill\stat{—}{Channels}\hfill\stat{—}{Load time}\hfill\stat{—}{DB size (MiB)}
+\end{minipage}}\endgroup\par
+\topic{Import scope}
+No recordings were loaded. Timing and storage measurements are unavailable.
+\topic{Recording structure}
+The reader handles the waveform tree. Clinical narratives are excluded. Check references, montage codes and channel naming against the acquired release.
+\vfill{\small\color{teal}\hrule}\vspace{6pt}
+\small Channels are counted per recording. Load time (hh:mm:ss) includes decoding, hashing, compression and database writes. DB size estimates the increase in allocated data and index space across the shared tables. Downloads and source files are excluded.\par
+\clearpage\normalsize\heading{12 / 15}{High Gamma Dataset}
+\textbf{Complete import}\hfill EDF \quad / \quad 128 EEG + auxiliary\par\vspace{13pt}
+\begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
+\stat{28}{Recordings}\hfill\stat{133}{Channels}\hfill\stat{01:13:28}{Load time}\hfill\stat{11,209.03}{DB size (MiB)}
+\end{minipage}}\endgroup\par
+\topic{Import scope}
+28 primary files, 6,869,782,500 channel samples and 13,484 annotations.
+\topic{Recording structure}
+Training and test partitions are preserved. The import includes the auxiliary eye and muscle channels supplied alongside the high-density EEG.
+\vfill{\small\color{teal}\hrule}\vspace{6pt}
+\small Channels are counted per recording. Load time (hh:mm:ss) includes decoding, hashing, compression and database writes. DB size estimates the increase in allocated data and index space across the shared tables. Downloads and source files are excluded.\par
+\clearpage\normalsize\heading{13 / 15}{DREAMER}
+\textbf{Awaiting authorized files}\hfill MATLAB \quad / \quad 14 EEG + 2 ECG\par\vspace{13pt}
+\begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
+\stat{0}{Recordings}\hfill\stat{—}{Channels}\hfill\stat{—}{Load time}\hfill\stat{—}{DB size (MiB)}
+\end{minipage}}\endgroup\par
+\topic{Import scope}
+No recordings were loaded. Timing and storage measurements are unavailable.
+\topic{Recording structure}
+EEG and ECG have independent sampling rates. The reader stores baseline and stimulus segments separately, with ratings attached to the stimulus.
+\vfill{\small\color{teal}\hrule}\vspace{6pt}
+\small Channels are counted per recording. Load time (hh:mm:ss) includes decoding, hashing, compression and database writes. DB size estimates the increase in allocated data and index space across the shared tables. Downloads and source files are excluded.\par
+\clearpage\normalsize\heading{14 / 15}{Temple University Hospital Seizure Detection}
+\textbf{Awaiting authorized files}\hfill EDF + CSV \quad / \quad Variable\par\vspace{13pt}
+\begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
+\stat{0}{Recordings}\hfill\stat{—}{Channels}\hfill\stat{—}{Load time}\hfill\stat{—}{DB size (MiB)}
+\end{minipage}}\endgroup\par
+\topic{Import scope}
+No recordings were loaded. Timing and storage measurements are unavailable.
+\topic{Recording structure}
+The event table keeps binary and multiclass seizure layers separate. Check for overlapping participants before combining TUSZ with TUEG.
+\vfill{\small\color{teal}\hrule}\vspace{6pt}
+\small Channels are counted per recording. Load time (hh:mm:ss) includes decoding, hashing, compression and database writes. DB size estimates the increase in allocated data and index space across the shared tables. Downloads and source files are excluded.\par
+\clearpage\normalsize\heading{15 / 15}{OpenBMI}
+\textbf{Complete import}\hfill MATLAB \quad / \quad 62 EEG + auxiliary\par\vspace{13pt}
+\begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}
+\stat{1,944}{Recordings}\hfill\stat{62–66}{Channels}\hfill\stat{11:25:30}{Load time}\hfill\stat{165,120.67}{DB size (MiB)}
+\end{minipage}}\endgroup\par
+\topic{Import scope}
+324 primary files, 59,685,914,160 channel samples and 491,616 annotations.
+\topic{Recording structure}
+All 54 participants contributed two sessions and three tasks. Each of the 324 files produced training and test recordings with separate rest periods before and after each. Some recordings include EMG.
+\vfill{\small\color{teal}\hrule}\vspace{6pt}
+\small Channels are counted per recording. Load time (hh:mm:ss) includes decoding, hashing, compression and database writes. DB size estimates the increase in allocated data and index space across the shared tables. Downloads and source files are excluded.\par
+\end{document}

@@ -58,6 +58,7 @@ intro = intro.replace("select/README.md", "select/index.md").replace(
     "select/preview/README.md", "select/preview/index.md"
 )
 intro = report_table(intro, "datasets")
+intro = intro.replace("select/profiles/benchmarks.pdf", "benchmarks/benchmarks.pdf")
 dataset_section = intro[intro.index("## Dataset imports"):intro.index("## SELECT performance")]
 select_files = ("summary.csv", "timings.csv", "expected.csv", "environment.json", "latency.svg")
 preview = (report_dir / "select/preview/README.md").read_text()
@@ -71,7 +72,6 @@ results = results.replace("## How the benchmark ran",
                           dataset_section.replace("](select/", "](") + "## How the benchmark ran")
 select_page("select", select_files + ("imports.csv", "passes.csv", "report.pdf",
             "report.tex", "datasets.tex", "queries.tex"), results)
-select_link = "[Dataset imports and storage](performance.md#dataset-imports) · [SELECT performance](select/index.md)"
 page("performance",intro + "## Reproduce the measurements\n\n" + body(8).replace("docs/performance/pilot/","pilot/").replace("(brain_import/metrics.py)", "(https://github.com/smakonin/brain_db/blob/main/brain_import/metrics.py)")+"\n\n[Open the two-file example](performance-note.pdf)")
 page("licence","# Software and data rights\n\nThe following MIT licence applies to the software and original documentation. Obtain recordings under each provider’s separate terms.\n\n"+(root/"LICENSE").read_text())
 loaders=["# Dataset loaders",body(5),"## Controlled collections",body(6),"## Commands by dataset"]
@@ -111,33 +111,33 @@ for name in ["brain_db_erd.pdf","brain_db_erd.png","brain_db_erd.tex","performan
     (guide/name).parent.mkdir(exist_ok=True)
     shutil.copyfile(root/"docs"/name if name.startswith("brain_db_erd.") else root/"docs/performance"/name,guide/name)
 
-gallery=["# Dataset benchmarks","[Methods, input files and run data](https://github.com/smakonin/brain_db/tree/main/docs/performance)","[Download the complete PDF](benchmarks/benchmarks.pdf)",
-         select_link,
-         "The overview compares one primary file per measured dataset. Dashes indicate that there is no measurement yet. Click a profile to open its full-resolution image.",
-         "[Open the overview image](benchmarks/overview.png)"]
-with (root/"docs/performance/runs/performance.csv").open(newline="") as stream:
-    results = {r["dataset"]: r for r in csv.DictReader(stream)}
-table = ["| Dataset | Runs | Channels | Load (s) | DB (MiB) | Query (ms) |",
-         "|---|---:|---:|---:|---:|---:|"]
-for name in names:
-    if name not in results:
-        table.append(f"| {name} | — | — | — | — | — |")
-        continue
-    row = results[name]
-    width = row["min_channels"]
-    if row["max_channels"] != width:
-        width += "–" + row["max_channels"]
-    table.append(
-        f'| {name} | {row["runs"]} | {width} | {float(row["seconds"]):.3f} | '
-        f'{float(row["allocated_bytes"])/2**20:.2f} | {float(row["query_ms"]):.3f} |'
-    )
-gallery.extend(["\n".join(table),
-    "Channels include auxiliary signals. Times and database allocation are medians across fresh imports. "
-    "The query counts events by action. File sizes and durations differ. "
-    "These measurements cover the selected examples only."])
-(guide/"benchmarks").mkdir(exist_ok=True)
-for name in ["overview.png","benchmarks.pdf",*(n+".png" for n in names)]:
-    shutil.copyfile(root/"docs/performance/benchmarks"/name,guide/"benchmarks"/name)
-for n in names:
-    gallery.append(f"## {n}\n\n[![{n} import benchmark](benchmarks/{n}.png)](benchmarks/{n}.png)")
-page("benchmarks","\n\n".join(gallery))
+# Use the same published tables as Performance and SELECT performance.
+profiles = report_dir / "select" / "profiles"
+with (report_dir / "select" / "imports.csv").open(newline="") as stream:
+    imports = list(csv.DictReader(stream))
+if sorted(r["dataset"] for r in imports) != sorted(names):
+    raise ValueError("The profile inventory differs from the dataset list")
+gallery = [
+    "# Dataset benchmarks",
+    intro.split("\n\n")[1],
+    "[All 15 profiles (PDF)](benchmarks/benchmarks.pdf) · [Overview image](benchmarks/overview.png) · "
+    "[Dataset CSV](select/imports.csv) · [Two-page report](select/report.pdf)",
+    dataset_section.strip(),
+    "## SELECT performance",
+    "These timings cover four database queries after the imports finished. Each query ran "
+    "30 times. The results apply to the shared database as a whole.",
+    results.split("## Query timings", 1)[1].split("## What the queries return", 1)[0].strip(),
+    "[Query definitions and timings](select/index.md) · "
+    "[Earlier single-file pilot](benchmarks/pilot.pdf)",
+]
+dest = guide / "benchmarks"
+dest.mkdir(exist_ok=True)
+shutil.copyfile(report_dir / "benchmarks" / "benchmarks.pdf", dest / "pilot.pdf")
+for filename in ["overview.png", "benchmarks.pdf", *(r["dataset"] + ".png" for r in imports)]:
+    shutil.copyfile(profiles / filename, dest / filename)
+for row in imports:
+    name = row["dataset"]
+    scope = row["scope"]
+    alt = f"{name}, {scope}, {int(row['recordings']):,} recordings"
+    gallery.append(f"## {name}\n\n[![{alt}](benchmarks/{name}.png)](benchmarks/{name}.png)")
+page("benchmarks", "\n\n".join(gallery))

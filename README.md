@@ -380,7 +380,16 @@ Use a new report directory and fresh databases for each benchmark. Hold the inpu
 
 Database size is an estimate of allocated data plus index bytes over all 14 tables from information_schema.TABLES. It includes empty-table overhead and excludes server logs, backups and raw files. The growth field subtracts the pre-import allocation. On a shared schema these metrics reflect the entire schema. --analyze refreshes statistics outside the measured load interval. Load time includes reader startup, source hashing, decoding, compression, inserts and commits. It excludes network download, schema setup, the post-load query and report generation. Concurrent downloads, cache state and storage contention can affect the results.
 
-Run `python benchmark_pages.py reports/your-pilot docs/performance/benchmarks` to generate an overview and 15 dataset pages from a folder of benchmark reports. Compile the resulting `benchmarks.tex` with XeLaTeX. Unmeasured entries remain blank. The [illustrated performance guide](https://makonin.com/brain_db/benchmarks/) links each dataset to its individual results.
+The [benchmark gallery](https://makonin.com/brain_db/benchmarks/) uses the shared database measurements. To rebuild its profiles from the published CSVs, run these commands from the repository root with Times New Roman, XeLaTeX and Poppler installed.
+
+```bash
+python docs/performance/select/tables.py
+python docs/performance/select/profiles.py
+(cd docs/performance/select/profiles && xelatex -halt-on-error benchmarks.tex)
+python docs/performance/select/profiles.py --render
+```
+
+For a separate single-file pilot, run `python benchmark_pages.py reports/your-pilot reports/pilot-profiles` and compile the resulting `benchmarks.tex` with XeLaTeX. Unmeasured entries remain blank.
 
 ## 9. Maintain the schema and test the readers
 

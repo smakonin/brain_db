@@ -2,7 +2,7 @@
 
 The SFU import produced **5,411 recordings** from **2,855 primary files**. Ten public collections and the authorized DEAP subset increased MariaDB's estimated allocation by **226.29 GiB**. OpenBMI accounted for **71.3%** of this increase.
 
-[Two-page report (PDF)](select/report.pdf) · [SELECT results](select/README.md) · [Dataset CSV](select/imports.csv) · [LaTeX table](select/datasets.tex)
+[Two-page report (PDF)](select/report.pdf) · [All 15 profiles (PDF)](select/profiles/benchmarks.pdf) · [SELECT results](select/README.md) · [Dataset CSV](select/imports.csv) · [LaTeX table](select/datasets.tex)
 
 ## Dataset imports
 
@@ -49,7 +49,7 @@ The [final SELECT report](select/README.md) covers 30 executions of each of four
 
 This pilot measures the cost of importing one primary recording file and its required sidecars into a fresh MariaDB database. A MATLAB file can yield several recordings. Each measurement covers all channels in the selected input, including auxiliary signals.
 
-[All 15 dataset profiles (PDF)](benchmarks/benchmarks.pdf) · [Summary CSV](runs/performance.csv) · [LaTeX table](runs/performance.tex) · [Individual runs](runs/) · [Benchmark gallery](https://makonin.com/brain_db/benchmarks/)
+[Single-file pilot profiles (PDF)](benchmarks/benchmarks.pdf) · [Pilot CSV](runs/performance.csv) · [LaTeX table](runs/performance.tex) · [Individual runs](runs/)
 
 ![Completed measurements by dataset](benchmarks/overview.png)
 
