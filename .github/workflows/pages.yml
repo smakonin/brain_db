@@ -30,6 +30,9 @@ jobs:
         with:
           name: github-pages-${{ github.run_attempt }}
           path: site
+      # Pages can briefly list only the previous attempt after a successful upload.
+      - name: Allow time for the new Pages artifact to appear
+        run: sleep 10
       - id: deployment
         uses: actions/deploy-pages@v4
         with:
