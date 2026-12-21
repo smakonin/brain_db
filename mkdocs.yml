@@ -39,6 +39,7 @@ markdown_extensions:
   - admonition
   - tables
   - attr_list
+  - md_in_html
   - pymdownx.highlight
   - pymdownx.superfences
   - pymdownx.details
@@ -62,7 +63,7 @@ nav:
     - Check upload status: status/index.md
     - Database structure: schema.md
     - Performance: performance.md
-    - SELECT performance: select/preview/index.md
+    - SELECT performance: select/index.md
     - Dataset benchmarks: benchmarks.md
   - Help:
     - Troubleshooting: help.md

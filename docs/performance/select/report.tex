@@ -1,0 +1,102 @@
+% !TEX program = xelatex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=.72in,right=.72in,top=.62in,bottom=.60in]{geometry}
+\usepackage{fontspec,booktabs,tikz}
+\usepackage{colortbl}
+\usepackage[colorlinks=true,urlcolor=teal,pdfauthor={brain\_db},
+  pdftitle={brain\_db | Dataset imports and SELECT performance}]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setmonofont{Times New Roman}
+\definecolor{ink}{HTML}{152F46}
+\definecolor{body}{HTML}{233B4E}
+\definecolor{teal}{HTML}{006962}
+\definecolor{muted}{HTML}{426172}
+\definecolor{tint}{HTML}{EEF6F5}
+\definecolor{rulecolor}{HTML}{BED2D4}
+\definecolor{rust}{HTML}{A14317}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newcommand{\heading}[2]{%
+  {\color{teal}\bfseries\large brain\_db}\hspace{12pt}%
+  {\color{muted}\small DATABASE PERFORMANCE}\hfill{\color{muted}\small #1}\par
+  \vspace{7pt}{\color{teal}\hrule height 1.1pt}\vspace{14pt}
+  {\fontsize{24}{27}\selectfont\bfseries\color{ink}#2\par}\vspace{7pt}}
+\newcommand{\topic}[1]{\par\vspace{13pt}%
+  {\color{ink}\bfseries\fontsize{15}{17}\selectfont #1\par}\vspace{5pt}}
+\newcommand{\note}[2]{\par\vspace{5pt}{\color{teal}\bfseries #1}\enspace #2\par}
+\newcommand{\footline}[2]{\par\vfill{\color{rulecolor}\hrule}\vspace{6pt}
+  {\small\color{muted}\href{https://makonin.com/brain_db/#1}{#2}%
+  \hfill SFU \enspace / \enspace December 2026 \enspace / \enspace \thepage\ of 2}\par}
+\newcommand{\datatable}[1]{\par\begingroup\centering
+  \renewcommand{\arraystretch}{1.17}\setlength{\tabcolsep}{6pt}%
+  \arrayrulecolor{teal}\color{ink}\input{#1}\par\endgroup}
+\newcommand{\stat}[2]{\begin{minipage}[t]{.308\linewidth}\centering
+  {\fontsize{19}{21}\selectfont\bfseries\color{teal}#1\par}\vspace{1pt}
+  {\color{muted}\small #2\par}\end{minipage}}
+\newcommand{\pos}[1]{\fpeval{round(145+83*ln(#1)/ln(10),3)}}
+\newcommand{\latency}[5]{%
+  \node[anchor=west,text=ink] at (0,#1) {#2};
+  \draw[teal,line width=3pt,line cap=round] (\pos{#3},#1) -- (\pos{#5},#1);
+  \fill[rust] (\pos{#4},#1) circle (3.4pt);
+  \node[anchor=east,font=\bfseries,text=ink] at (493,#1) {#4};}
+\begin{document}
+\color{body}\raggedright
+\heading{IMPORTS \quad / \quad 20 DEC 2026 UTC}{Import time and storage by dataset}
+Ten public collections and an authorized DEAP subset produced 5,411 recordings from
+2,855 primary files. OpenBMI accounted for 71.3\% of the increase in database allocation.\par
+\vspace{13pt}
+\noindent\stat{5,411}{Recordings}\hfill\stat{18 h 50 min}{Approximate load time}\hfill
+\stat{226.29 GiB}{Estimated database growth}\par
+\vspace{12pt}
+\datatable{datasets.tex}
+\vspace{5pt}
+{\small\color{muted}Channels per recording include auxiliary signals. Time is in hours, minutes and seconds.
+A dash indicates an unavailable measurement or an inapplicable total.\par}
+\topic{How to interpret the figures}
+\note{Recording units.}{BCI IV-1 includes six synthetic recordings. BCI IV-3 contains MEG trials and BCI IV-4 includes ECoG. DEAP covers 480 restricted trials from 12 participants. Each of the 324 OpenBMI files produced six recordings, including the rest segments.}
+\note{Load time.}{The timer covers decoding, source hashing, compression, inserts and commits. It excludes downloads. EEGMMI includes an initial recording and a second pass that skipped it.}
+\note{\textsuperscript{\textdagger} Approximate time.}{Sleep-EDF stopped after 71 recordings. The job log gives 19 min 53 s for this pass. Importing the remaining 126 took 27 min 14 s. The total excludes the gap between passes.}
+\note{Database size.}{Each row estimates the increase in MariaDB data and index allocation across 14 shared tables. The first Sleep-EDF pass uses adjacent allocation snapshots. The total uses unrounded bytes. Source files, backups and logs are excluded.}
+\footline{performance/}{Dataset measurements and import passes}
+\newpage
+\heading{QUERIES \quad / \quad 21 DEC 2026 UTC}{SELECT performance after import}
+A read-only client queried all 11 releases on the SFU server. The database contained 605,827
+annotations and 98.02 billion individual channel samples. Each query ran once to warm up,
+then 30 times in succession.\par
+\topic{Elapsed time by query}
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,inner sep=0pt]
+  \fill[tint,rounded corners=5pt] (-7,-8) rectangle (501,140);
+  \node[anchor=west,font=\small\bfseries,text=teal] at (0,125) {Query};
+  \node[font=\small\bfseries,text=teal] at (270,125) {Milliseconds on a logarithmic scale};
+  \node[anchor=east,font=\small\bfseries,text=teal] at (493,125) {Median (ms)};
+  \foreach \x/\labeltext in {1/1,10/10,100/100,1000/{1,000}} {
+    \draw[rulecolor] (\pos{\x},13) -- (\pos{\x},112);
+    \node[font=\small,text=muted] at (\pos{\x},4) {\labeltext};
+  }
+  \latency{100}{Release counts}{3.520}{4.470}{5.682}
+  \latency{75}{High-density EEG}{72.963}{74.941}{77.318}
+  \latency{50}{Annotation counts}{776.471}{777.461}{1113.208}
+  \latency{25}{Signal blocks}{0.651}{1.296}{1.603}
+\end{tikzpicture}
+\end{center}
+{\small\color{muted}Teal lines span the fastest to slowest trial. The orange dot marks the median.
+Each step to the right represents a tenfold increase in time.\par}
+\vspace{9pt}
+\datatable{queries.tex}
+\vspace{5pt}
+{\small\color{muted}P95 is the 29th time in ascending order. Each duration includes execution, transfer and fetching every row. Connection setup and signal decompression are excluded.\par}
+\topic{What the queries returned}
+\note{Release counts.}{One row for each dataset and release, checked against the import inventory.}
+\note{High-density EEG.}{1,554 recordings met the threshold of 64 or more EEG channels sampled at 128 Hz or higher. Auxiliary signals did not count toward that threshold.}
+\note{Annotation counts.}{Grouping observations by release and action returned 55 groups, including unlabelled events.}
+\note{Signal blocks.}{The first 32,768 samples on each of three EEG channels in the first eligible recording yielded 361,117 compressed bytes.}
+\topic{Test conditions}
+One local client connected over TCP to MariaDB 10.11.14 on an Intel Core i7-4790 with
+31.3 GiB of RAM. Python 3.12.3, SQLAlchemy 2.1.10 and PyMySQL 1.2.4 fetched the results.
+The InnoDB buffer pool was 128 MiB. The query cache was off. Other caches stayed intact.
+Timings describe repeated reads by one client. Network and concurrent workloads can differ.
+\footline{select/}{Query definitions and all 120 timed executions}
+\end{document}

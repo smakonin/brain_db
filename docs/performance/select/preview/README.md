@@ -17,7 +17,7 @@ Fetching three compressed signal blocks took a median of **0.486 ms**. Counting 
 | Annotation counts | 55 | 596.518 | **600.777** | 18,390.380 |
 | Signal blocks | 3 | 0.414 | **0.486** | 0.688 |
 
-The table gives elapsed time for the entire result. With five trials the nearest-rank 95th percentile equals the maximum. The post-import benchmark will use 30 measured executions per query.
+The table gives elapsed time for the entire result. With five trials the nearest-rank 95th percentile equals the maximum. The [completed benchmark](https://makonin.com/brain_db/select/) uses 30 measured executions per query. See the [dataset table](https://makonin.com/brain_db/performance/#dataset-imports) for recording counts, channel ranges, load times and storage.
 
 ## What each query returns
 

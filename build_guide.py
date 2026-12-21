@@ -34,19 +34,45 @@ Arrows point to the referenced table. PK marks a primary key, FK a foreign key a
 ## Verify an import
 
 """ + body(7))
-def select_page(name, files):
+
+
+def report_table(text, key):
+    """Style the shared Markdown table without changing its GitHub rendering."""
+    css = "results-table dataset-table" if key == "datasets" else "results-table"
+    text = text.replace(f"<!-- {key} -->", f'<div class="{css}" markdown="1">')
+    return text.replace(f"<!-- /{key} -->", "</div>")
+
+
+def select_page(name, files, text):
     source = root / "docs" / "performance" / name
     dest = guide / name
     dest.mkdir(parents=True, exist_ok=True)
-    page(f"{name}/index", (source / "README.md").read_text())
+    page(f"{name}/index", text)
     for filename in files:
         shutil.copyfile(source / filename, dest / filename)
 
 
+report_dir = root / "docs" / "performance"
+intro = (report_dir / "README.md").read_text().split("## Single-file import pilot", 1)[0]
+intro = intro.replace("select/README.md", "select/index.md").replace(
+    "select/preview/README.md", "select/preview/index.md"
+)
+intro = report_table(intro, "datasets")
+dataset_section = intro[intro.index("## Dataset imports"):intro.index("## SELECT performance")]
 select_files = ("summary.csv", "timings.csv", "expected.csv", "environment.json", "latency.svg")
-select_page("select/preview", select_files)
-select_link = "[View the SELECT performance preview](select/preview/index.md)"
-page("performance","# Database performance\n\n"+select_link+"\n\n"+body(8).replace("docs/performance/pilot/","pilot/").replace("(brain_import/metrics.py)", "(https://github.com/smakonin/brain_db/blob/main/brain_import/metrics.py)")+"\n\n[Open the two-file example](performance-note.pdf)")
+preview = (report_dir / "select/preview/README.md").read_text()
+select_page("select/preview", select_files, preview)
+results = (report_dir / "select/README.md").read_text()
+results = report_table(results, "queries")
+results = results.replace("../README.md#dataset-imports", "#dataset-imports").replace(
+    "preview/README.md", "preview/index.md"
+)
+results = results.replace("## How the benchmark ran",
+                          dataset_section.replace("](select/", "](") + "## How the benchmark ran")
+select_page("select", select_files + ("imports.csv", "passes.csv", "report.pdf",
+            "report.tex", "datasets.tex", "queries.tex"), results)
+select_link = "[Dataset imports and storage](performance.md#dataset-imports) · [SELECT performance](select/index.md)"
+page("performance",intro + "## Reproduce the measurements\n\n" + body(8).replace("docs/performance/pilot/","pilot/").replace("(brain_import/metrics.py)", "(https://github.com/smakonin/brain_db/blob/main/brain_import/metrics.py)")+"\n\n[Open the two-file example](performance-note.pdf)")
 page("licence","# Software and data rights\n\nThe following MIT licence applies to the software and original documentation. Obtain recordings under each provider’s separate terms.\n\n"+(root/"LICENSE").read_text())
 loaders=["# Dataset loaders",body(5),"## Controlled collections",body(6),"## Commands by dataset"]
 names=["BCICIV_1","BCICIV_2a","BCICIV_2b","BCICIV_3","BCICIV_4","EEGMMI","CHB-MIT","Sleep-EDF","HGD","OpenBMI","DEAP","SEED","DREAMER","TUEG","TUSZ"]

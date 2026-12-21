@@ -329,7 +329,7 @@ Every successful import writes a JSON report and a channel-mapping CSV under rep
 
 ### Benchmark SELECTs after the complete import
 
-The [five-trial SELECT preview](https://makonin.com/brain_db/select/preview/) shows the workload, inventory and individual timings from an interim snapshot taken during the OpenBMI import.
+The [performance report](https://makonin.com/brain_db/performance/#dataset-imports) gives recording counts, channel ranges, load times and estimated database size by dataset. The [SELECT measurements](https://makonin.com/brain_db/select/) cover 30 trials of each query on all 5,411 recordings. The [five-trial preview](https://makonin.com/brain_db/select/preview/) preserves the interim snapshot taken during the OpenBMI import.
 
 Wait for all planned datasets to finish loading. Reconcile counts against the source inventory and import reports using step 7. Create `reports/expected.csv` with the header `dataset,release,recordings` and one row per planned release. For example, the complete EEGMMI release contributes `EEGMMI,1.0.0,1526`. Include every planned collection. Count recordings, since a single MATLAB file can produce multiple recordings.
 

@@ -1,8 +1,49 @@
 # Database performance
 
-## SELECT preview during the OpenBMI import
+The SFU import produced **5,411 recordings** from **2,855 primary files**. Ten public collections and the authorized DEAP subset increased MariaDB's estimated allocation by **226.29 GiB**. OpenBMI accounted for **71.3%** of this increase.
 
-The [interim report](select/preview/README.md) covers 4,781 recordings across 11 releases. The median for three compressed signal blocks was 0.486 ms. Two of the five annotation counts took more than 15 seconds. [View the chart and measurements on the website](https://makonin.com/brain_db/select/preview/).
+[Two-page report (PDF)](select/report.pdf) · [SELECT results](select/README.md) · [Dataset CSV](select/imports.csv) · [LaTeX table](select/datasets.tex)
+
+## Dataset imports
+
+Channels are counted per recording, including auxiliary signals. A range shows the lowest and highest counts in that dataset. Times use hours, minutes and seconds. A dash means no measurement is available.
+
+<!-- datasets -->
+
+| Dataset | Recordings | Channels | Load time | DB size (MiB) |
+|---|---:|---:|---:|---:|
+| BCI IV-1 | 14 | 59 | 00:32:54 | 3,089.02 |
+| BCI IV-2a | 18 | 25 | 00:11:35 | 797.27 |
+| BCI IV-2b | 45 | 6 | 00:23:31 | 426.88 |
+| BCI IV-3 | 467 | 10 | 00:04:42 | 72.00 |
+| BCI IV-4 | 6 | 48–69 | 00:02:46 | 288.02 |
+| EEGMMI | 1,526 | 64 | 00:40:09 | 2,905.09 |
+| CHB-MIT | 686 | 22–38 | 03:05:19 | 37,426.48 |
+| DEAP (subset) | 480 | 40 | 00:22:37 | 993.52 |
+| SEED | 0 | — | — | — |
+| Sleep-EDF | 197 | 5–7 | 00:47:07† | 9,388.08 |
+| TUEG | 0 | — | — | — |
+| HGD | 28 | 133 | 01:13:28 | 11,209.03 |
+| DREAMER | 0 | — | — | — |
+| TUSZ | 0 | — | — | — |
+| OpenBMI | 1,944 | 62–66 | 11:25:30 | 165,120.67 |
+| **Total** | **5,411** | **—** | **18:49:38†** | **231,716.05** |
+
+<!-- /datasets -->
+
+**DB size** estimates the increase in data and index allocation across the 14 shared tables during each import. It excludes source files, server logs and backups. One MiB is 1,048,576 bytes. MariaDB allocates space in pages, so the estimate can include unused space. The total uses unrounded bytes.
+
+**Load time** includes decoding, source hashing, compression, inserts and commits. It excludes download time. EEGMMI includes the initial recording and a later pass that skipped that recording. Sleep-EDF resumed after 71 recordings and imported the remaining 126. The totals count each recording once.
+
+**† Approximate time.** The first Sleep-EDF pass ended before its report was saved. The job log records 19 minutes 53 seconds for that pass. The retry took 27 minutes 14 seconds. Its first pass added an estimated 2,863 MiB, measured between the preceding and following allocation snapshots. The import audit confirmed that only Sleep-EDF added recordings in that interval. Time spent importing HGD between the two passes is excluded.
+
+DEAP covers 12 participants and 480 restricted trials. BCI IV-1 includes six synthetic recordings. BCI IV-3 contains MEG trials and BCI IV-4 contains ECoG data. Each OpenBMI file contributes six recordings, including the rest segments before and after each training and test block.
+
+[Per-dataset measurements](select/imports.csv) · [Import passes and allocation boundaries](select/passes.csv) · [LaTeX table](select/datasets.tex)
+
+## SELECT performance after loading
+
+The [final SELECT report](select/README.md) covers 30 executions of each of four queries on all 5,411 recordings. The median for three signal blocks was **1.296 ms**. Grouping annotations across releases took **777.461 ms** at the median. The [earlier five-trial preview](select/preview/README.md) preserves the measurements from the ongoing import.
 
 ## Single-file import pilot
 
@@ -26,7 +67,7 @@ The data are useful for checking that the loaders preserve different channel cou
 
 Follow [Check upload status](https://makonin.com/brain_db/status/) or open [status.sql](status.sql) in a MariaDB viewer. The query lists all 15 collections, including those without a committed recording. The percentage uses committed recordings and stays blank when the target is unknown. For OpenBMI release `100542`, 54 participants, two sessions and three tasks give 324 files. Training and test each contribute a task segment and two rest periods, giving a target of 1,944 recordings. Check the source manifest before treating a matching count as complete.
 
-The [post-import SELECT benchmark](../../query_performance.py) will follow the OpenBMI import and inventory check. See the [full database protocol](../../README.md#benchmark-selects-after-the-complete-import) for the queries and timing definitions. The pilot query timings below describe a different workload.
+The [post-import SELECT benchmark](../../query_performance.py) ran after the OpenBMI import and inventory check. See the [full database protocol](../../README.md#benchmark-selects-after-the-complete-import) for the queries and timing definitions. The pilot query timings below describe a different workload.
 
 | Collection | Primary example or required input | Benchmark image |
 |---|---|---|

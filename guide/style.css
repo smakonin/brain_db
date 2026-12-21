@@ -6,3 +6,54 @@
 .md-typeset .md-button {border-width:1px;padding:.4em 1em;margin:.3em .3em .3em 0}
 .md-nav {font-size:.77rem}
 .md-typeset table:not([class]) {font-size:.79em}
+
+/* Keep every measurement visible in the two performance tables. */
+.md-typeset .results-table .md-typeset__table {
+  display: block;
+  width: 100%;
+}
+.md-typeset .results-table table {
+  border: 1px solid #c9dddd;
+  border-radius: .3rem;
+  display: table;
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  width: 100%;
+}
+.md-typeset .results-table table :is(th, td) {
+  min-width: 0;
+  padding: .45em .8em;
+}
+.md-typeset .results-table table th {
+  background: #075a59;
+  color: white;
+  vertical-align: middle;
+}
+.md-typeset .results-table table td:not(:first-child) {
+  white-space: nowrap;
+}
+.md-typeset .results-table tbody tr:nth-child(even) {
+  background: #f4f8f8;
+}
+.md-typeset .results-table tbody tr:hover {
+  background: #e2f4f2;
+}
+.md-typeset .dataset-table tbody tr:last-child td {
+  background: #e2f4f2;
+  border-top: 2px solid #075a59;
+  color: #144443;
+}
+@media (max-width: 600px) {
+  .md-typeset .results-table table {
+    font-size: clamp(12px, 3.55vw, 16px);
+  }
+  .md-typeset .results-table table :is(th, td) {
+    padding: .55em .27em;
+  }
+}
+@media (max-width: 359px) {
+  .md-typeset .results-table table :is(th, td) {
+    padding-inline: .16em;
+  }
+}
