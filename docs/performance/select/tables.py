@@ -16,14 +16,21 @@ def rows(name):
         return list(csv.DictReader(f))
 
 
-def duration(seconds):
-    hours, remainder = divmod(round(seconds), 3600)
-    minutes, seconds = divmod(remainder, 60)
-    return f"{hours:02}:{minutes:02}:{seconds:02}"
+def duration(seconds, *, with_seconds=False):
+    if with_seconds:
+        hours, remainder = divmod(round(seconds), 3600)
+        minutes, seconds = divmod(remainder, 60)
+        return f"{hours:02}:{minutes:02}:{seconds:02}"
+    hours, minutes = divmod(math.ceil(seconds / 60), 60)
+    return f"{hours:02}h{minutes:02}"
 
 
 def savings_pct(raw, compressed):
     return 100 * (raw - compressed) / raw
+
+
+def compression(raw, compressed):
+    return f"{raw / compressed:.2f}×", f"{savings_pct(raw, compressed):.1f}%"
 
 
 def dataset_rows():
@@ -45,6 +52,7 @@ def dataset_rows():
         if int(p["db_after_bytes"]) - int(p["db_before_bytes"]) != int(p["db_growth_bytes"]):
             raise ValueError("Inconsistent allocation measurement")
     total_bytes, total_raw, total_signal, total_time = 0, 0, 0, Decimal(0)
+    total_subjects, total_seconds = 0, Decimal(0)
     for r in imports:
         dataset = r["dataset"]
         label = dataset.replace("BCICIV_", "BCI IV-")
@@ -52,9 +60,10 @@ def dataset_rows():
             if (int(r["recordings"]) or r["load_seconds"] or r["db_growth_bytes"]
                     or r["compressed_signal_bytes"] or r["signal_blocks"]
                     or r["uncompressed_signal_bytes"] or r["compression_ratio"]
-                    or r["storage_savings_pct"]):
+                    or r["storage_savings_pct"] or int(r["subjects"]) or int(r["synthetic_recordings"])
+                    or r["recording_seconds"] or r["recording_hours"]):
                 raise ValueError(f"Unexpected measurements for {dataset}")
-            yield [label, "0", *["—"] * 7]
+            yield [label, "0", "0", *["—"] * 6]
             continue
         signal = int(r["compressed_signal_bytes"])
         raw = int(r["uncompressed_signal_bytes"])
@@ -76,22 +85,29 @@ def dataset_rows():
             raise ValueError(f"Inconsistent import totals for {dataset}")
         if dataset == "DEAP":
             label += " (subset)"
+        subjects = int(r["subjects"])
+        synthetic = int(r["synthetic_recordings"])
+        seconds = Decimal(r["recording_seconds"])
+        if (not 0 <= subjects <= count - synthetic <= count or seconds <= 0
+                or r["recording_hours"] != f"{seconds / 3600:.6f}"):
+            raise ValueError(f"Inconsistent subject count or recording hours for {dataset}")
         lo, hi = r["channels_min"], r["channels_max"]
         time = duration(elapsed)
         if r["approximate_time"] == "1":
             time += "†"
-        yield [label, f"{count:,}", lo if lo == hi else f"{lo}–{hi}", time,
-               f"{growth / 2**20:,.2f}", f"{raw / 2**20:,.2f}", f"{signal / 2**20:,.2f}",
-               f"{raw / signal:.2f}×", f"{savings:.2f}%"]
+        yield [label, f"{subjects:,}", f"{count:,}", lo if lo == hi else f"{lo}–{hi}",
+               f"{seconds / 3600:,.2f}", time, f"{signal / 2**20:,.2f}", *compression(raw, signal)]
+        total_subjects += subjects
+        total_seconds += seconds
         total_bytes += growth
         total_raw += raw
         total_signal += signal
         total_time += elapsed
     if total_bytes + between != int(passes[-1]["db_after_bytes"]) - int(passes[0]["db_before_bytes"]):
         raise ValueError("Database growth does not reconcile")
-    yield ["Total", f"{sum(expected.values()):,}", "—", duration(total_time) + "†",
-           f"{total_bytes / 2**20:,.2f}", f"{total_raw / 2**20:,.2f}", f"{total_signal / 2**20:,.2f}",
-           f"{total_raw / total_signal:.2f}×", f"{savings_pct(total_raw, total_signal):.2f}%"]
+    yield ["Total", f"{total_subjects:,}", f"{sum(expected.values()):,}", "—",
+           f"{total_seconds / 3600:,.2f}", duration(total_time) + "†",
+           f"{total_signal / 2**20:,.2f}", *compression(total_raw, total_signal)]
 
 
 def query_rows():
@@ -116,10 +132,8 @@ def render(name, heading, table, document):
 
     n = len(heading) - 1
     markdown = [md(heading), "|---|" + "---:|" * n]
-    tex_heading = [r"\shortstack[r]{" + h.replace(" (MiB)", r"\\(MiB)").replace(
-        "Compression ratio", r"Compression\\ratio").replace("Storage savings", r"Storage\\savings")
-        + "}" if name == "datasets" and i >= 4 else h
-        for i, h in enumerate(heading)]
+    tex_heading = [r"\shortstack[r]{" + h.replace(" ", r"\\", 1) + "}"
+                   if name == "datasets" and i >= 4 else h for i, h in enumerate(heading)]
     latex = [r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l" + "r" * n + "@{}}",
              r"\toprule", tex(tex_heading), r"\midrule"]
     for row in table:
@@ -141,9 +155,8 @@ def render(name, heading, table, document):
 
 
 if __name__ == "__main__":
-    render("datasets", ["Dataset", "Recordings", "Channels", "Load time",
-                        "DB growth (MiB)", "Uncompressed (MiB)", "Compressed (MiB)", "Compression ratio",
-                        "Storage savings"],
+    render("datasets", ["Dataset", "Subjects", "Recordings", "Channels", "Recording hours",
+                        "Load time", "Compressed (MiB)", "Compression ratio", "Storage savings"],
            dataset_rows(), HERE.parent / "README.md")
     render("queries", ["Query", "Rows", "Min (ms)", "Median (ms)", "P95 (ms)", "Max (ms)"],
            query_rows(), HERE / "README.md")

@@ -45,16 +45,17 @@
 \color{body}\raggedright
 \heading{IMPORTS \quad / \quad 20–21 DEC 2026 UTC}{Import time and storage by dataset}
 Ten public collections, DREAMER and an authorized DEAP subset produced 6,239 recordings from
-2,856 primary files. Compression reduced 588.04 GiB of signals to 205.93 GiB, saving 64.98\%.\par
+2,856 primary files. Compression reduced 588.04 GiB of signals to 205.93 GiB, saving 65.0\%.\par
 \vspace{13pt}
 \noindent\stat{6,239}{Recordings}\hfill\stat{18 h 55 min}{Approximate load time}\hfill
 \stat{226.29 GiB}{Estimated database growth}\par
 \vspace{12pt}
 {\small\setlength{\tabcolsep}{2pt}\datatable{datasets.tex}}
 \vspace{5pt}
-{\small\color{muted}Channels per recording include auxiliary signals. Time is in hours, minutes and seconds.
+{\small\color{muted}Channels include auxiliary signals. Load times round up to whole minutes (01h12 means 1 hour 12 minutes).
 A dash indicates an unavailable measurement or an inapplicable total.\par}
 \topic{How to interpret the figures}
+\note{Subjects and hours.}{Count distinct human codes per dataset and sum the counts across datasets. Recording hours sum the longest channel duration of each recording. Totals use unrounded times.}
 \note{Recording units.}{BCI IV-1 includes six synthetic recordings. BCI IV-3 contains MEG trials and BCI IV-4 includes ECoG. DEAP covers 480 restricted trials. DREAMER stores a baseline and a stimulus recording for each of its 414 restricted trials. Each of the 324 OpenBMI files produced six recordings, including the rest segments.}
 \note{Load time.}{The timer covers decoding, source hashing, compression, inserts and commits. It excludes downloads. EEGMMI includes an initial recording and a second pass that skipped it.}
 \note{\textsuperscript{\textdagger} Approximate time.}{Sleep-EDF stopped after 71 recordings. The job log gives 19 min 53 s for this pass. Importing the remaining 126 took 27 min 14 s. The total excludes the gap between passes.}

@@ -1,47 +1,47 @@
 # Database performance
 
-The SFU import produced **6,239 recordings** from **2,856 primary files** across ten public collections, DREAMER and the authorized DEAP subset. The 3,175,830 signal blocks total **588.04 GiB** before compression and **205.93 GiB** after compression, a **2.86×** ratio and **64.98%** storage savings. MariaDB’s estimated allocation grew by **226.29 GiB** during the imports.
+The SFU import produced **6,239 recordings** totalling **5,249.45 hours** from **2,856 primary files** across ten public collections, DREAMER and the authorized DEAP subset. The 3,175,830 signal blocks total **588.04 GiB** before compression and **205.93 GiB** after compression, a **2.86×** ratio and **64.98%** storage savings. MariaDB’s estimated allocation grew by **226.29 GiB** during the imports.
 
 [Two-page report (PDF)](select/report.pdf) · [All 15 profiles (PDF)](select/profiles/benchmarks.pdf) · [Query performance](select/README.md) · [Dataset CSV](select/imports.csv) · [LaTeX table](select/datasets.tex)
 
 ## Dataset imports
 
-Channels are counted per recording, including auxiliary signals. A range shows the lowest and highest counts in that dataset. Times use hours, minutes and seconds. A dash means no measurement is available.
+Recording hours measure signal duration. Load time measures import time rounded up to whole minutes. For example, **01h12** means 1 hour and 12 minutes. A dash marks an unavailable or inapplicable value.
 
 <!-- datasets -->
 
-| Dataset | Recordings | Channels | Load time | DB growth (MiB) | Uncompressed (MiB) | Compressed (MiB) | Compression ratio | Storage savings |
+| Dataset | Subjects | Recordings | Channels | Recording hours | Load time | Compressed (MiB) | Compression ratio | Storage savings |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| BCI IV-1 | 14 | 59 | 00:32:54 | 3,089.02 | 3,326.80 | 2,331.13 | 1.43× | 29.93% |
-| BCI IV-2a | 18 | 25 | 00:11:35 | 797.27 | 2,297.72 | 720.45 | 3.19× | 68.64% |
-| BCI IV-2b | 45 | 6 | 00:23:31 | 426.88 | 1,082.50 | 406.43 | 2.66× | 62.45% |
-| BCI IV-3 | 467 | 10 | 00:04:42 | 72.00 | 14.25 | 13.84 | 1.03× | 2.92% |
-| BCI IV-4 | 6 | 48–69 | 00:02:46 | 288.02 | 371.55 | 202.63 | 1.83× | 45.46% |
-| EEGMMI | 1,526 | 64 | 00:40:09 | 2,905.09 | 6,790.38 | 2,467.91 | 2.75× | 63.66% |
-| CHB-MIT | 686 | 22–38 | 03:05:19 | 37,426.48 | 87,265.48 | 31,841.66 | 2.74× | 63.51% |
-| DEAP (subset) | 480 | 40 | 00:22:37 | 993.52 | 1,181.25 | 1,048.89 | 1.13× | 11.21% |
-| SEED | 0 | — | — | — | — | — | — | — |
-| Sleep-EDF | 197 | 5–7 | 00:47:07† | 9,388.08 | 16,620.44 | 6,742.00 | 2.47× | 59.44% |
-| TUEG | 0 | — | — | — | — | — | — | — |
-| HGD | 28 | 133 | 01:13:28 | 11,209.03 | 26,206.14 | 11,623.70 | 2.25× | 55.65% |
-| DREAMER | 828 | 16 | 00:05:14 | 3.05 | 1,625.95 | 428.59 | 3.79× | 73.64% |
-| TUSZ | 0 | — | — | — | — | — | — | — |
-| OpenBMI | 1,944 | 62–66 | 11:25:30 | 165,120.67 | 455,367.39 | 153,045.62 | 2.98× | 66.39% |
-| **Total** | **6,239** | **—** | **18:54:52†** | **231,719.09** | **602,149.85** | **210,872.86** | **2.86×** | **64.98%** |
+| BCI IV-1 | 4 | 14 | 59 | 8.21 | 00h33 | 2,331.13 | 1.43× | 29.9% |
+| BCI IV-2a | 9 | 18 | 25 | 13.39 | 00h12 | 720.45 | 3.19× | 68.6% |
+| BCI IV-2b | 9 | 45 | 6 | 26.28 | 00h24 | 406.43 | 2.66× | 62.5% |
+| BCI IV-3 | 2 | 467 | 10 | 0.13 | 00h05 | 13.84 | 1.03× | 2.9% |
+| BCI IV-4 | 3 | 6 | 48–69 | 0.50 | 00h03 | 202.63 | 1.83× | 45.5% |
+| EEGMMI | 109 | 1,526 | 64 | 48.53 | 00h41 | 2,467.91 | 2.75× | 63.7% |
+| CHB-MIT | 23 | 686 | 22–38 | 982.94 | 03h06 | 31,841.66 | 2.74× | 63.5% |
+| DEAP (subset) | 12 | 480 | 40 | 8.40 | 00h23 | 1,048.89 | 1.13× | 11.2% |
+| SEED | 0 | 0 | — | — | — | — | — | — |
+| Sleep-EDF | 100 | 197 | 5–7 | 3,849.04 | 00h48† | 6,742.00 | 2.47× | 59.4% |
+| TUEG | 0 | 0 | — | — | — | — | — | — |
+| HGD | 14 | 28 | 133 | 28.70 | 01h14 | 11,623.70 | 2.25× | 55.6% |
+| DREAMER | 23 | 828 | 16 | 30.83 | 00h06 | 428.59 | 3.79× | 73.6% |
+| TUSZ | 0 | 0 | — | — | — | — | — | — |
+| OpenBMI | 54 | 1,944 | 62–66 | 252.51 | 11h26 | 153,045.62 | 2.98× | 66.4% |
+| **Total** | **362** | **6,239** | **—** | **5,249.45** | **18h55†** | **210,872.86** | **2.86×** | **65.0%** |
 
 <!-- /datasets -->
 
-**Uncompressed** is the size of the numeric samples passed to zlib, including auxiliary channels. Each block contributes its sample count multiplied by the byte width of its stored data type. This accounts for mixed sample widths within a recording. File headers, source archives and annotations are excluded.
+The **Subjects** column counts distinct human subject codes within each dataset. The total sums these counts. A person in more than one dataset may count more than once. BCI IV-1 has four human subjects and six synthetic recordings. The synthetic recordings count toward duration and storage.
 
-**Compressed** is the sum of the stored zlib block lengths. **Compression ratio** divides uncompressed bytes by compressed bytes. One MiB is 1,048,576 bytes.
+To calculate **recording hours**, divide each channel’s sample count by its sampling rate. Take the longest channel duration in each recording, add those durations and convert seconds to hours. Channel counts include auxiliary signals. The [recordings query](select/recordings.sql) returns subject counts and durations.
 
-**Storage savings** shows the percentage of signal space saved by compression. It equals 100 × (uncompressed bytes − compressed bytes) / uncompressed bytes. A 2.00× ratio saves 50% of the original space. The total uses combined byte counts before rounding.
+The **Compressed** column reports the size of the stored signal blocks in MiB. **Compression ratio** divides the uncompressed signal bytes by the compressed bytes. **Storage savings** gives the percentage of the original signal space saved. A ratio of 2.00× corresponds to 50.0% savings. Totals use the combined byte and time measurements before rounding.
 
-The [storage query](select/storage.sql) calculates both sizes, the ratio and the percentage saved for each release. The [dataset CSV](select/imports.csv) includes exact byte counts, with ratios and savings percentages to six decimal places.
-
-**DB growth** estimates the change in data and index allocation across 14 shared tables during each import. MariaDB statistics can lag inserts, and imports can reuse reserved space. For example, DREAMER contains **428.59 MiB** of compressed signals while reported allocation grew by **3.05 MiB**. The total excludes a 32,768-byte change between the OpenBMI and DREAMER imports. DB growth is separate from the signal compression calculation.
+Individual profiles and the [dataset CSV](select/imports.csv) retain uncompressed signal size, estimated DB growth and more precise load times. The [storage query](select/storage.sql) reproduces the compression measurements.
 
 **Load time** includes decoding, source hashing, compression, inserts and commits. It excludes download time. EEGMMI includes the initial recording and a later pass that skipped that recording. Sleep-EDF resumed after 71 recordings and imported the remaining 126. The totals count each recording once.
+
+**DB growth** estimates the change in data and index allocation across 14 shared tables. Imports can reuse reserved space, and allocation statistics can lag inserts. DREAMER stores **428.59 MiB** of compressed signals while reported allocation grew by **3.05 MiB**. The total excludes the 32,768-byte change between OpenBMI and DREAMER imports.
 
 **† Approximate time.** The first Sleep-EDF pass ended before its report was saved. The job log records 19 minutes 53 seconds for that pass. The retry took 27 minutes 14 seconds. Its first pass added an estimated 2,863 MiB, measured between the preceding and following allocation snapshots. The import audit confirmed that only Sleep-EDF added recordings in that interval. Time spent importing HGD between the two passes is excluded.
 

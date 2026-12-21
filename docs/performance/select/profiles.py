@@ -3,9 +3,10 @@
 import argparse
 import subprocess
 import sys
+from decimal import Decimal
 from pathlib import Path
 
-from tables import HERE, dataset_rows, rows
+from tables import HERE, dataset_rows, duration, rows, savings_pct
 
 sys.path.insert(0, str(HERE.parents[2]))
 from benchmark_pages import SOURCES, escape
@@ -13,7 +14,7 @@ from benchmark_pages import SOURCES, escape
 OUT = HERE / "profiles"
 NOTES = {
     "DREAMER": "The restricted release includes 23 participants and 18 trials each. Each trial has a baseline and a stimulus recording. The reader retains 14 EEG channels at 128 Hz and two ECG channels at 256 Hz. Stimulus annotations carry ratings of valence, arousal and dominance.",
-    "BCICIV_1": "The 14 recordings include eight human and six synthetic signals. The reader retains the original counts and the calibration cues.",
+    "BCICIV_1": "Four human participants contributed eight recordings. Recording hours and storage include the six synthetic recordings. The reader retains the original counts and the calibration cues.",
     "EEGMMI": "The first pass loaded one recording. The second loaded 1,525 more and skipped the existing recording. Both passes contribute to the totals. Run numbers distinguish executed and imagined movements.",
     "DEAP": "This restricted subset covers 12 of 32 participants and 40 trials per participant. The 32 EEG and eight auxiliary channels are retained. The figures apply only to the approved subset.",
     "Sleep-EDF": "The first pass loaded 71 recordings in approximately 19 min 53 s. Its allocation change comes from adjacent snapshots. The retry loaded the remaining 126 in 27 min 14 s. The total excludes the intervening pause.",
@@ -32,7 +33,7 @@ PREAMBLE = r"""\documentclass[11pt]{article}
 \newcommand{\heading}[2]{{\color{teal}\bfseries brain\_db \quad / \quad DATASET IMPORTS \hfill #1}\par
   \vspace{7pt}{\color{navy}\fontsize{20}{23}\selectfont\bfseries #2\par}\vspace{8pt}}
 \newcommand{\topic}[1]{\par\vspace{10pt}{\color{teal}\bfseries #1}\par\vspace{2pt}}
-\newcommand{\stat}[3][.24]{\begin{minipage}[t]{#1\linewidth}\centering
+\newcommand{\stat}[3][.195]{\begin{minipage}[t]{#1\linewidth}\centering
   {\fontsize{15}{18}\selectfont\bfseries #2\par}{\small #3\par}\end{minipage}}
 \begin{document}
 \color{navy}\raggedright
@@ -47,10 +48,9 @@ def generate(records):
         raise ValueError("Inventory and gallery dataset lists differ")
     text = [PREAMBLE, r"{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.07}",
             (HERE / "datasets.tex").read_text(), r"\par}\vspace{6pt}",
-            r"\small Channels include auxiliary signals. Times use hours, minutes and seconds. "
-            r"DB growth estimates the change in MariaDB allocation during import. "
-            r"Signal sizes cover all channels before and after zlib compression. "
-            r"Storage savings show the percentage of uncompressed bytes saved. Totals use combined byte counts. "
+            r"\small Subjects count distinct human codes within each dataset. Recording hours sum each recording's "
+            r"longest channel, including synthetic recordings. Load times round up to whole minutes (01h12 means 1 hour 12 minutes). "
+            r"Compressed size counts stored signals. Savings are relative to uncompressed signals. Totals use unrounded data. "
             r"Dashes mark unavailable values. "
             r"\textsuperscript{\textdagger} The first Sleep-EDF pass uses job-log timing."]
     for i, row in enumerate(records, 1):
@@ -58,9 +58,19 @@ def generate(records):
         title, expected, fmt, note = sources[key]
         if key == "DEAP":
             fmt = "Preprocessed .dat"
-        _, count, channels, time, size, raw, signals, ratio, savings = metrics[i-1]
+        _, subjects, count, channels, hours, _, signals, _, _ = metrics[i-1]
+        time = size = raw = ratio = savings = "—"
         loaded = int(row["recordings"]) > 0
         if loaded:
+            time = duration(Decimal(row["load_seconds"]), with_seconds=True)
+            if row["approximate_time"] == "1":
+                time += "†"
+            source = int(row["uncompressed_signal_bytes"])
+            stored = int(row["compressed_signal_bytes"])
+            size = f"{int(row['db_growth_bytes']) / 2**20:,.2f}"
+            raw = f"{source / 2**20:,.2f}"
+            ratio = f"{source / stored:.2f}×"
+            savings = f"{savings_pct(source, stored):.2f}%"
             scope = {"DEAP": "Restricted subset", "DREAMER": "Complete import (restricted)"}.get(key, "Complete import")
             files = int(row["primary_files"])
             detail = (f"{files:,} primary file{'s' if files != 1 else ''}, "
@@ -78,12 +88,12 @@ def generate(records):
             r"\textbf{" + scope + r"}\hfill " + fmt + r" \quad / \quad " + expected + r"\par\vspace{13pt}",
             r"\begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}",
             r"\hfill".join(r"\stat{" + v + "}{" + label + "}" for v, label in
-                           zip((count, channels, time, size),
-                               ("Recordings", "Channels", "Load time", "DB growth (MiB)"))),
+                           zip((subjects, count, channels, hours, time),
+                               ("Subjects", "Recordings", "Channels", "Recording hours", "Load time"))),
             r"\par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}",
             r"\hfill".join(r"\stat{" + v + "}{" + label + "}" for v, label in
-                           zip((raw, signals, ratio, savings.replace("%", r"\%")),
-                               ("Uncompressed (MiB)", "Compressed (MiB)", "Compression ratio", "Storage savings"))),
+                           zip((size, raw, signals, ratio, savings.replace("%", r"\%")),
+                               ("DB growth (MiB)", "Uncompressed (MiB)", "Compressed (MiB)", "Compression ratio", "Storage savings"))),
             r"\end{minipage}}\endgroup\par",
             r"\topic{Import scope}", detail,
             r"\topic{Recording structure}", NOTES.get(key, note),

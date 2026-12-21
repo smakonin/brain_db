@@ -82,7 +82,7 @@ for folder in ("select", "select/preview"):
     for filename in select_files:
         shutil.copyfile(report_dir / folder / filename, guide / folder / filename)
 for filename in ("imports.csv", "passes.csv", "report.pdf", "report.tex",
-                 "datasets.tex", "queries.tex", "storage.sql"):
+                 "datasets.tex", "queries.tex", "storage.sql", "recordings.sql"):
     shutil.copyfile(select / filename, guide / "select" / filename)
 page("select/preview/index", (select / "preview/README.md").read_text())
 page("licence","# Software and data rights\n\nThe following MIT licence applies to the software and original documentation. Obtain recordings under each provider’s separate terms.\n\n"+(root/"LICENSE").read_text())
@@ -111,7 +111,7 @@ Run this read-only query in your MariaDB client to see the latest committed reco
 
 ## Read the results
 
-Each row shows the dataset, release, subject count, committed recordings, target and progress. A blank percentage means the target is unknown. A matching count still needs a source manifest check.
+Each row shows the dataset, release, subject codes, committed recordings, target and progress. The inventory includes synthetic codes. The benchmark table counts only human subjects. A blank percentage means the target is unknown. A matching count still needs a source manifest check.
 
 For OpenBMI release `100542`, the expected 324 files each contain training and test data with a rest segment before and after each. That gives 1,944 recordings. For the 12-participant DEAP subset, 100% means all 480 trials in that subset.
 
@@ -192,7 +192,7 @@ redirect_select()
 page("benchmarks", "\n\n".join([
     "# Dataset benchmarks",
     moved_section("select-performance", "performance/#query-performance"),
-    "Compare recording counts, channels, import times, signal sizes, compression ratios and storage savings across the 15 datasets. "
+    "Compare subjects, recording hours, load times and compression across the 15 datasets. "
     "Select a dataset name to jump to its profile. For query timings across the entire database, "
     "see [Database performance](performance.md#query-performance).",
     "[Dataset CSV](select/imports.csv){ .md-button .md-button--primary } "
