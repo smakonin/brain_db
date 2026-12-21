@@ -43,7 +43,56 @@
   font-size: .7rem;
   padding: .55em .3em;
 }
-.md-typeset .dataset-table tbody tr:last-child td {
+.md-typeset .dataset-table th {
+  position: relative;
+}
+.md-typeset .dataset-table .benchmark-sort {
+  display: block;
+  width: 100%;
+  padding: 0 0 .72em;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+/* Stretch the clickable area and keyboard focus ring across the whole heading. */
+.benchmark-sort::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.benchmark-sort:focus-visible::after {
+  outline: 2px solid white;
+  outline-offset: -3px;
+}
+.benchmark-sort::before {
+  content: "";
+  position: absolute;
+  bottom: .38em;
+  right: .4em;
+  width: .6em;
+  height: .38em;
+  background: #9bd4cc;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+th:first-child .benchmark-sort::before {
+  left: .4em;
+}
+th:not([aria-sort]) .benchmark-sort::before {
+  bottom: .21em;
+  height: .76em;
+  clip-path: polygon(50% 0, 100% 40%, 0 40%, 0 60%, 100% 60%, 50% 100%, 0 60%, 0 40%);
+}
+.md-typeset .dataset-table table th:is(:hover, :focus-within, [aria-sort]) {
+  background: #103f51;
+}
+th[aria-sort] .benchmark-sort::before {
+  background: white;
+}
+th[aria-sort="descending"] .benchmark-sort::before {
+  transform: rotate(180deg);
+}
+.md-typeset .dataset-table :is(tfoot, tbody:last-child) tr:last-child td {
   background: #e2f4f2;
   border-top: 2px solid #075a59;
   color: #144443;

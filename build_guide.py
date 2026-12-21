@@ -193,12 +193,14 @@ page("benchmarks", "\n\n".join([
     "# Dataset benchmarks",
     moved_section("select-performance", "performance/#query-performance"),
     "Compare subjects, recording hours, load times and compression across the 15 datasets. "
-    "Select a dataset name to jump to its profile. For query timings across the entire database, "
+    "Select a heading to sort, then select it again to reverse the order. Select a dataset name "
+    "to jump to its profile. For query timings across the entire database, "
     "see [Database performance](performance.md#query-performance).",
     "[Dataset CSV](select/imports.csv){ .md-button .md-button--primary } "
     "[All 15 profiles (PDF)](benchmarks/benchmarks.pdf){ .md-button } "
     "[Overview image](benchmarks/overview.png){ .md-button }",
-    "## Dataset imports", dataset_table.strip(), storage.strip(),
+    "## Dataset imports", dataset_table.strip(), '<script src="../benchmark-sort.js" defer></script>',
+    storage.strip(),
     details("Load time, recording counts and dataset notes", "**Load time**" + notes),
     "[Import passes](select/passes.csv) · [LaTeX table](select/datasets.tex) · "
     "[Two-page report (PDF)](select/report.pdf)",
