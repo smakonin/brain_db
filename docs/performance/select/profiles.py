@@ -6,6 +6,7 @@ import sys
 from decimal import Decimal
 from pathlib import Path
 
+from channel_units import unit_label
 from tables import HERE, dataset_rows, duration, rows, savings_pct
 
 sys.path.insert(0, str(HERE.parents[2]))
@@ -33,7 +34,8 @@ PREAMBLE = r"""\documentclass[11pt]{article}
 \newcommand{\heading}[2]{{\color{teal}\bfseries brain\_db \quad / \quad DATASET IMPORTS \hfill #1}\par
   \vspace{7pt}{\color{navy}\fontsize{20}{23}\selectfont\bfseries #2\par}\vspace{8pt}}
 \newcommand{\topic}[1]{\par\vspace{7pt}{\color{teal}\bfseries #1}\par\vspace{2pt}}
-\newcommand{\rate}[2]{\par\noindent\hangindent=58pt\makebox[58pt][l]{\bfseries #1}#2\par}
+\newcommand{\rate}[3]{\par\noindent\hangindent=132pt\makebox[56pt][l]{\bfseries #1}%
+  \makebox[76pt][l]{\color{teal}\bfseries #2}#3\par}
 \newcommand{\stat}[3][.195]{\begin{minipage}[t]{#1\linewidth}\centering
   {\fontsize{15}{18}\selectfont\bfseries #2\par}{\small #3\par}\end{minipage}}
 \begin{document}
@@ -43,57 +45,66 @@ PREAMBLE = r"""\documentclass[11pt]{article}
 
 
 def sampling(row, channels):
-    """Summarize the channel inventory without conflating rates across recordings."""
+    """Keep rate and calibration differences visible across recordings."""
     name = row["dataset"]
     if not channels:
         if row["scope"] != "not loaded":
             raise ValueError(f"Missing channel rates for {name}")
-        return ("The loader expects 200 Hz for all 62 EEG channels. No recordings have been measured."
+        return ("The loader expects 200 Hz for all 62 EEG channels. No recordings are available to verify units."
                 if name == "SEED" else
-                "No recordings have been measured. The loader reads each channel’s rate from the EDF header.")
-    by_rate = {}
+                "No recordings have been loaded. Channel rates and units must be verified against the EDF headers.")
+    groups = {}
     for c in channels:
-        by_rate.setdefault(c["fs_hz"], []).append(c)
-    if (set(by_rate) != set(row["sampling_rates_hz"].split(";"))
+        groups.setdefault((c["fs_hz"], unit_label(c)), []).append(c)
+    if ({hz for hz, _ in groups} != set(row["sampling_rates_hz"].split(";"))
             or sum(int(c["channel_instances"]) for c in channels) != int(row["channel_instances"])
             or any(c["release"] != row["release"] or not 0 < int(c["recordings"]) <= int(row["recordings"])
                    for c in channels)):
         raise ValueError(f"Channel inventory differs from the import for {name}")
 
-    def line(hz, description):
-        return r"\rate{" + f"{Decimal(hz):,f} Hz" + "}{" + escape(description) + "}"
+    def line(hz, unit, description):
+        return (r"\rate{" + f"{Decimal(hz):,f} Hz" + "}{" + escape(unit)
+                + "}{" + escape(description) + "}")
 
-    if len(by_rate) == 1:
+    if len(groups) == 1:
         description = {
             "BCICIV_1": "All 59 EEG channels in both human and synthetic recordings.",
             "BCICIV_2a": "All 22 EEG channels and the left, central and right EOG channels.",
             "BCICIV_2b": "Bipolar EEG channels C3, Cz and C4 and all three EOG channels.",
             "BCICIV_3": "All 10 MEG channels in every trial.",
             "BCICIV_4": "All ECoG channels in training and test recordings, plus five finger flexion channels during training.",
-            "CHB-MIT": "All recorded channels, including EEG, ECG, VNS and any separator channels.",
             "DEAP": "All 32 EEG, two EOG and two EMG channels, plus skin conductance, respiration, plethysmography and temperature.",
             "HGD": "All 128 EEG, two EOG and three EMG channels.",
             "OpenBMI": "All 62 EEG channels in every recording, plus EMG1–EMG4 in 648 recordings.",
         }
-        return line(next(iter(by_rate)), description.get(name, "All recorded channels."))
+        return line(*next(iter(groups)), description.get(name, "All recorded channels."))
 
     lines = []
-    for hz, group in sorted(by_rate.items(), key=lambda item: Decimal(item[0])):
+    for (hz, unit), group in sorted(groups.items(), key=lambda item: Decimal(item[0][0])):
         if name == "EEGMMI":
             counts = {int(c["recordings"]) for c in group}
             if len(counts) != 1 or len(group) != 64:
                 raise ValueError("Check the EEGMMI channel layout")
-            lines.append(line(hz, f"All 64 EEG channels in {counts.pop():,} recordings."))
+            lines.append(line(hz, unit, f"All 64 EEG channels in {counts.pop():,} recordings."))
+        elif name == "CHB-MIT":
+            if any(c["source_label"] != "-" for c in group):
+                lines.append(line(hz, unit, "All EEG, ECG and VNS channels."))
+            for c in group:
+                if c["source_label"] == "-":
+                    lines.append(line(hz, unit, f"Separator channels labelled “-” ({c['recordings']} recordings)."))
         elif name == "DREAMER":
             labels = ", ".join(c["source_label"] for c in group)
-            lines.append(line(hz, f"{len(group)} {group[0]['channel_type']} channels ({labels})."))
+            lines.append(line(hz, unit, f"{len(group)} {group[0]['channel_type']} channels ({labels})."))
         else:
             # Sleep-EDF has two layouts. Submental EMG occurs at both 1 and 100 Hz.
             by_count = {}
             for c in group:
-                by_count.setdefault(int(c["recordings"]), []).append(c["source_label"])
+                label = c["source_label"]
+                if unit == "Marker code":
+                    label += f" [{c['unit']}]"
+                by_count.setdefault(int(c["recordings"]), []).append(label)
             for count, labels in by_count.items():
-                lines.append(line(hz, f"{', '.join(labels)} ({count:,} recordings)."))
+                lines.append(line(hz, unit, f"{', '.join(labels)} ({count:,} recordings)."))
     return "\n".join(lines)
 
 
@@ -146,6 +157,9 @@ def generate(records):
             scope = "Awaiting authorized files"
             detail = "No recordings were loaded. Timing and storage measurements are unavailable."
         time = time.replace("†", r"\textsuperscript{\textdagger}")
+        rates = sampling(row, [c for c in channel_rates if c["dataset"] == key])
+        if rates.count(r"\rate{") > 4:
+            rates = r"{\small " + rates + r"\par}"
         text.extend([
             r"\clearpage\normalsize\heading{" + f"{i:02d} / {len(records)}" + "}{" + escape(title) + "}",
             r"\textbf{" + scope + r"}\hfill " + fmt + r" \quad / \quad " + expected + r"\par\vspace{13pt}",
@@ -158,8 +172,8 @@ def generate(records):
                            zip((size, raw, signals, ratio, savings.replace("%", r"\%")),
                                ("DB growth (MiB)", "Uncompressed (MiB)", "Compressed (MiB)", "Compression ratio", "Storage savings"))),
             r"\end{minipage}}\endgroup\par",
-            r"\topic{Sampling frequency by channel}",
-            sampling(row, [c for c in channel_rates if c["dataset"] == key]),
+            r"\topic{Sampling frequency and measurement unit by channel}",
+            rates,
             r"\topic{Import scope}", detail,
             r"\topic{Recording structure}", NOTES.get(key, note),
             r"\vfill{\small\color{teal}\hrule}\vspace{6pt}",

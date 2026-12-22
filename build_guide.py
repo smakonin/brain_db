@@ -6,6 +6,8 @@ import re
 import shutil
 from textwrap import indent
 
+from docs.performance.select.channel_units import unit_label
+
 root=Path(__file__).resolve().parent
 guide=root/"guide"
 readme=(root/"README.md").read_text()
@@ -156,21 +158,21 @@ def channel_details(row):
     groups = {}
     for channel in channel_rates:
         if channel["dataset"] == row["dataset"] and channel["release"] == row["release"]:
-            key = channel["fs_hz"], channel["channel_type"]
+            key = channel["fs_hz"], channel["channel_type"], unit_label(channel)
             groups.setdefault(key, []).append(channel)
     if not groups:
         if row["scope"] != "not loaded":
             raise ValueError(f"Missing channel rates for {row['dataset']}")
-        return ("The loader expects 200 Hz for all 62 EEG channels. No rates measured."
-                if row["dataset"] == "SEED" else "No rates measured. The loader reads each EDF channel’s frequency.")
+        return ("The loader expects 200 Hz for all 62 EEG channels. Units are unverified."
+                if row["dataset"] == "SEED" else "No recordings loaded. Channel rates and units are unverified.")
     lines = []
-    for (hz, kind), group in groups.items():
+    for (hz, kind, unit), group in groups.items():
         counts = {int(c["recordings"]) for c in group}
         scope = f" · {next(iter(counts)):,} recordings" if len(counts) == 1 else ""
         labels = ", ".join(escape(c["source_label"]) for c in group)
         # Keep literal source labels such as CHB-MIT's "-" out of Markdown syntax.
-        lines.append(f"<strong>{escape(hz)} Hz · {escape(kind)}{scope}</strong><br>{labels}")
-    return details("Channel labels by sampling rate", "\n\n".join(lines))
+        lines.append(f"<strong>{escape(hz)} Hz · {escape(kind)} · {escape(unit)}{scope}</strong><br>{labels}")
+    return details("Channel labels, rates and units", "\n\n".join(lines))
 
 
 gallery = []
@@ -182,7 +184,7 @@ for row in imports:
         title += " (subset)"
     dataset_table = dataset_table.replace(f"| {title} |", f"| [{title}](#{anchor}) |")
     alt = f"{name}, {row['scope']}, {int(row['recordings']):,} recordings"
-    image = f"benchmarks/{name}.png?v=2"
+    image = f"benchmarks/{name}.png?v=3"
     gallery.append(f'-   **{title}**{{ #{anchor} }}\n\n'
                    f'    [![{alt}]({image}){{ loading=lazy width=1530 height=1170 }}]({image})\n\n'
                    + indent(channel_details(row), "    "))
@@ -229,7 +231,7 @@ page("benchmarks", "\n\n".join([
     "to jump to its profile. For query timings across the entire database, "
     "see [Database performance](performance.md#query-performance).",
     "[Dataset CSV](select/imports.csv){ .md-button .md-button--primary } "
-    "[All 15 profiles (PDF)](benchmarks/benchmarks.pdf?v=2){ .md-button } "
+    "[All 15 profiles (PDF)](benchmarks/benchmarks.pdf?v=3){ .md-button } "
     "[Overview image](benchmarks/overview.png){ .md-button }",
     "## Dataset imports", dataset_table.strip(),
     storage.strip(),
@@ -237,8 +239,9 @@ page("benchmarks", "\n\n".join([
     "[Import passes](select/passes.csv) · [LaTeX table](select/datasets.tex) · "
     "[Two-page report (PDF)](select/report.pdf)",
     "## Dataset profiles",
-    "Select a dataset in the table to enlarge its profile. Open **Channel labels by sampling rate** "
-    "to see source labels grouped by frequency and channel type. Counts refer to recordings containing each label.",
+    "Select a dataset in the table to enlarge its profile. Open **Channel labels, rates and units** "
+    "to see source labels grouped by frequency, channel type and measurement unit. "
+    "Counts refer to recordings containing each label with that rate and unit.",
     '<div class="grid cards profile-gallery" markdown>', "\n\n".join(gallery), "</div>",
     "## Reproduce the import benchmarks", setup.strip(),
     "[Rebuild the report and profiles](performance.md#reproduce-the-measurements)",

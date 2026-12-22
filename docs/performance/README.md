@@ -33,7 +33,9 @@ Recording hours measure signal duration. Load time measures import time rounded 
 
 **Ch.** counts channels per recording, including auxiliary channels. **Hz** lists the distinct sampling frequencies stored for those channels. A slash separates individual rates. The [sampling frequency query](select/rates.sql) reads channel metadata for each release.
 
-Each [dataset profile](select/profiles/benchmarks.pdf) shows which channels use each rate. The [channel CSV](select/channel_rates.csv) lists source and mapped labels, sampling rates and recording counts from the [channel frequency query](select/channel_rates.sql). A label may appear more than once in a recording or at different rates across recordings.
+Each [dataset profile](select/profiles/benchmarks.pdf) shows sampling rates and measurement units by channel. The [channel CSV](select/channel_rates.csv) preserves the raw unit strings, source and mapped labels, calibration notes and counts from the [channel metadata query](select/channel_rates.sql). The same label can occur at different rates or with different unit metadata across recordings.
+
+**Units** describe calibrated values. The profiles display `uV` as µV and `DegC` as °C. V means volts and fT means femtotesla. **Unspecified** means the database has no unit for that channel. **Uncalibrated** marks CHB-MIT separators with no valid calibration. Sleep-EDF’s `ID+M-E` identifies a marker code. A blank unit in the CSV does not establish that a signal is dimensionless.
 
 - **EEGMMI** has 36 recordings at 128 Hz and 1,490 at 160 Hz.
 - **DREAMER** has EEG at 128 Hz and ECG at 256 Hz.
