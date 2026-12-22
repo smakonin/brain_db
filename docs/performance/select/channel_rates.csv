@@ -1,651 +1,651 @@
-dataset,release,fs_hz,channel_type,source_label,mapped_label,unit,calibration,recordings,channel_instances
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,AF3,AF3,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,AF4,AF4,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,F5,F5,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,F3,F3,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,F1,F1,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,Fz,Fz,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,F2,F2,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,F4,F4,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,F6,F6,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,FC5,FC5,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,FC3,FC3,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,FC1,FC1,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,FCz,FCz,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,FC2,FC2,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,FC4,FC4,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,FC6,FC6,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CFC7,CFC7,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CFC5,CFC5,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CFC3,CFC3,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CFC1,CFC1,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CFC2,CFC2,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CFC4,CFC4,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CFC6,CFC6,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CFC8,CFC8,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,T7,T7,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,C5,C5,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,C3,C3,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,C1,C1,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,Cz,Cz,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,C2,C2,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,C4,C4,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,C6,C6,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,T8,T8,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CCP7,CCP7,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CCP5,CCP5,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CCP3,CCP3,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CCP1,CCP1,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CCP2,CCP2,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CCP4,CCP4,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CCP6,CCP6,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CCP8,CCP8,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CP5,CP5,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CP3,CP3,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CP1,CP1,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CPz,CPz,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CP2,CP2,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CP4,CP4,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,CP6,CP6,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,P5,P5,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,P3,P3,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,P1,P1,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,Pz,Pz,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,P2,P2,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,P4,P4,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,P6,P6,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,PO1,PO1,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,PO2,PO2,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,O1,O1,uV,,14,14
-BCICIV_1,2008-ascii-1000Hz,1000,EEG,O2,O2,uV,,14,14
-BCICIV_2a,2008-gdf,250,EEG,EEG-Fz,Fz,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-0,FC3,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-1,FC1,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-2,FCz,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-3,FC2,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-4,FC4,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-5,C5,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-C3,C3,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-6,C1,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-Cz,Cz,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-7,C2,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-C4,C4,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-8,C6,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-9,CP3,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-10,CP1,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-11,CPz,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-12,CP2,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-13,CP4,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-14,P1,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-Pz,Pz,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-15,P2,V,,18,18
-BCICIV_2a,2008-gdf,250,EEG,EEG-16,POz,V,,18,18
-BCICIV_2a,2008-gdf,250,EOG,EOG-left,EOG-left,V,,18,18
-BCICIV_2a,2008-gdf,250,EOG,EOG-central,EOG-central,V,,18,18
-BCICIV_2a,2008-gdf,250,EOG,EOG-right,EOG-right,V,,18,18
-BCICIV_2b,2008-gdf,250,EEG,EEG:C3,C3,V,,45,45
-BCICIV_2b,2008-gdf,250,EEG,EEG:Cz,Cz,V,,45,45
-BCICIV_2b,2008-gdf,250,EEG,EEG:C4,C4,V,,45,45
-BCICIV_2b,2008-gdf,250,EOG,EOG:ch01,EOG:ch01,V,,45,45
-BCICIV_2b,2008-gdf,250,EOG,EOG:ch02,EOG:ch02,V,,45,45
-BCICIV_2b,2008-gdf,250,EOG,EOG:ch03,EOG:ch03,V,,45,45
-BCICIV_3,2008-mat,400,MEG,LC21,LC21,fT,,467,467
-BCICIV_3,2008-mat,400,MEG,LC22,LC22,fT,,467,467
-BCICIV_3,2008-mat,400,MEG,LC23,LC23,fT,,467,467
-BCICIV_3,2008-mat,400,MEG,LC31,LC31,fT,,467,467
-BCICIV_3,2008-mat,400,MEG,LC32,LC32,fT,,467,467
-BCICIV_3,2008-mat,400,MEG,LC41,LC41,fT,,467,467
-BCICIV_3,2008-mat,400,MEG,LC42,LC42,fT,,467,467
-BCICIV_3,2008-mat,400,MEG,RC41,RC41,fT,,467,467
-BCICIV_3,2008-mat,400,MEG,ZC01,ZC01,fT,,467,467
-BCICIV_3,2008-mat,400,MEG,ZC02,ZC02,fT,,467,467
-BCICIV_4,2008-mat,1000,ECOG,ECoG1,ECoG1,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG2,ECoG2,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG3,ECoG3,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG4,ECoG4,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG5,ECoG5,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG6,ECoG6,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG7,ECoG7,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG8,ECoG8,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG9,ECoG9,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG10,ECoG10,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG11,ECoG11,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG12,ECoG12,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG13,ECoG13,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG14,ECoG14,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG15,ECoG15,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG16,ECoG16,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG17,ECoG17,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG18,ECoG18,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG19,ECoG19,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG20,ECoG20,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG21,ECoG21,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG22,ECoG22,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG23,ECoG23,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG24,ECoG24,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG25,ECoG25,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG26,ECoG26,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG27,ECoG27,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG28,ECoG28,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG29,ECoG29,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG30,ECoG30,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG31,ECoG31,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG32,ECoG32,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG33,ECoG33,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG34,ECoG34,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG35,ECoG35,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG36,ECoG36,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG37,ECoG37,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG38,ECoG38,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG39,ECoG39,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG40,ECoG40,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG41,ECoG41,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG42,ECoG42,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG43,ECoG43,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG44,ECoG44,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG45,ECoG45,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG46,ECoG46,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG47,ECoG47,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG48,ECoG48,,,6,6
-BCICIV_4,2008-mat,1000,ECOG,ECoG49,ECoG49,,,4,4
-BCICIV_4,2008-mat,1000,ECOG,ECoG50,ECoG50,,,4,4
-BCICIV_4,2008-mat,1000,ECOG,ECoG51,ECoG51,,,4,4
-BCICIV_4,2008-mat,1000,ECOG,ECoG52,ECoG52,,,4,4
-BCICIV_4,2008-mat,1000,ECOG,ECoG53,ECoG53,,,4,4
-BCICIV_4,2008-mat,1000,ECOG,ECoG54,ECoG54,,,4,4
-BCICIV_4,2008-mat,1000,ECOG,ECoG55,ECoG55,,,4,4
-BCICIV_4,2008-mat,1000,ECOG,ECoG56,ECoG56,,,4,4
-BCICIV_4,2008-mat,1000,ECOG,ECoG57,ECoG57,,,4,4
-BCICIV_4,2008-mat,1000,ECOG,ECoG58,ECoG58,,,4,4
-BCICIV_4,2008-mat,1000,ECOG,ECoG59,ECoG59,,,4,4
-BCICIV_4,2008-mat,1000,ECOG,ECoG60,ECoG60,,,4,4
-BCICIV_4,2008-mat,1000,ECOG,ECoG61,ECoG61,,,4,4
-BCICIV_4,2008-mat,1000,ECOG,ECoG62,ECoG62,,,4,4
-BCICIV_4,2008-mat,1000,ECOG,ECoG63,ECoG63,,,2,2
-BCICIV_4,2008-mat,1000,ECOG,ECoG64,ECoG64,,,2,2
-BCICIV_4,2008-mat,1000,FLEXION,thumb,thumb,,,3,3
-BCICIV_4,2008-mat,1000,FLEXION,index,index,,,3,3
-BCICIV_4,2008-mat,1000,FLEXION,middle,middle,,,3,3
-BCICIV_4,2008-mat,1000,FLEXION,ring,ring,,,3,3
-BCICIV_4,2008-mat,1000,FLEXION,little,little,,,3,3
-CHB-MIT,1.0.0,256,ECG,ECG,ECG,uV,,36,36
-CHB-MIT,1.0.0,256,EEG,F7,F7,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,F7-CS2,F7-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,FP1-F7,FP1-F7,uV,,683,683
-CHB-MIT,1.0.0,256,EEG,F7-T7,F7-T7,uV,,683,683
-CHB-MIT,1.0.0,256,EEG,T7,T7,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,T7-CS2,T7-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,P7,P7,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,P7-CS2,P7-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,T7-P7,T7-P7,uV,,683,683
-CHB-MIT,1.0.0,256,EEG,P7-O1,P7-O1,uV,,683,683
-CHB-MIT,1.0.0,256,EEG,.,.,uV,,64,320
-CHB-MIT,1.0.0,256,EEG,FP1,FP1,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,FP1-CS2,FP1-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,FP1-F3,FP1-F3,uV,,683,683
-CHB-MIT,1.0.0,256,EEG,F3,F3,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,F3-C3,F3-C3,uV,,683,683
-CHB-MIT,1.0.0,256,EEG,F3-CS2,F3-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,C3,C3,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,C3-CS2,C3-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,C3-P3,C3-P3,uV,,683,683
-CHB-MIT,1.0.0,256,EEG,P3,P3,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,P3-CS2,P3-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,P3-O1,P3-O1,uV,,683,683
-CHB-MIT,1.0.0,256,EEG,01,01,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,FP2-F4,FP2-F4,uV,,683,683
-CHB-MIT,1.0.0,256,EEG,O1-CS2,O1-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,F4-C4,F4-C4,uV,,683,683
-CHB-MIT,1.0.0,256,EEG,C4-P4,C4-P4,uV,,683,683
-CHB-MIT,1.0.0,256,EEG,FZ,FZ,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,FZ-CS2,FZ-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,FZ-CZ,FZ-CZ,uV,,683,683
-CHB-MIT,1.0.0,256,EEG,CZ,CZ,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,CZ-CS2,CZ-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,CZ-PZ,CZ-PZ,uV,,683,683
-CHB-MIT,1.0.0,256,EEG,P4-O2,P4-O2,uV,,683,683
-CHB-MIT,1.0.0,256,EEG,FP2-F8,FP2-F8,uV,,683,683
-CHB-MIT,1.0.0,256,EEG,PZ,PZ,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,PZ-CS2,PZ-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,PZ-OZ,PZ-OZ,uV,,39,39
-CHB-MIT,1.0.0,256,EEG,F8-T8,F8-T8,uV,,683,683
-CHB-MIT,1.0.0,256,EEG,FP2,FP2,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,FP2-CS2,FP2-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,T8-P8,T8-P8,uV,,683,1338
-CHB-MIT,1.0.0,256,EEG,F4,F4,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,F4-CS2,F4-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,P8-O2,P8-O2,uV,,683,683
-CHB-MIT,1.0.0,256,EEG,C4,C4,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,C4-CS2,C4-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,P4,P4,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,P4-CS2,P4-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,O2,O2,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,O2-CS2,O2-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,P7-T7,P7-T7,uV,,655,655
-CHB-MIT,1.0.0,256,EEG,T7-FT9,T7-FT9,uV,,655,655
-CHB-MIT,1.0.0,256,EEG,F8,F8,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,F8-CS2,F8-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,FT9-FT10,FT9-FT10,uV,,655,655
-CHB-MIT,1.0.0,256,EEG,FT10-T8,FT10-T8,uV,,655,655
-CHB-MIT,1.0.0,256,EEG,T8,T8,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,T8-CS2,T8-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,P8,P8,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,P8-CS2,P8-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,EKG1-CHIN,EKG1-CHIN,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,FC1-Ref,FC1-Ref,uV,,40,40
-CHB-MIT,1.0.0,256,EEG,LUE-RAE,LUE-RAE,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,C2,C2,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,C2-CS2,C2-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,EKG1-EKG2,EKG1-EKG2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,FC2-Ref,FC2-Ref,uV,,40,40
-CHB-MIT,1.0.0,256,EEG,C6,C6,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,C6-CS2,C6-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,FC5-Ref,FC5-Ref,uV,,40,40
-CHB-MIT,1.0.0,256,EEG,CP2,CP2,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,CP2-CS2,CP2-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,FC6-Ref,FC6-Ref,uV,,40,40
-CHB-MIT,1.0.0,256,EEG,CP1-Ref,CP1-Ref,uV,,40,40
-CHB-MIT,1.0.0,256,EEG,CP4,CP4,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,CP4-CS2,CP4-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,CP2-Ref,CP2-Ref,uV,,40,40
-CHB-MIT,1.0.0,256,EEG,CP6,CP6,uV,,2,2
-CHB-MIT,1.0.0,256,EEG,CP6-CS2,CP6-CS2,uV,,1,1
-CHB-MIT,1.0.0,256,EEG,LOC-ROC,LOC-ROC,uV,,11,11
-CHB-MIT,1.0.0,256,EEG,CP5-Ref,CP5-Ref,uV,,40,40
-CHB-MIT,1.0.0,256,EEG,CP6-Ref,CP6-Ref,uV,,40,40
-CHB-MIT,1.0.0,256,MISC,-,-,,uncalibrated separator,227,1146
-CHB-MIT,1.0.0,256,MISC,-,-,uV,,65,325
-CHB-MIT,1.0.0,256,VNS,VNS,VNS,uV,,18,18
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,Fp1,Fp1,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,AF3,AF3,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,F3,F3,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,F7,F7,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,FC5,FC5,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,FC1,FC1,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,C3,C3,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,T7,T7,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,CP5,CP5,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,CP1,CP1,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,P3,P3,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,P7,P7,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,PO3,PO3,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,O1,O1,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,Oz,Oz,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,Pz,Pz,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,Fp2,Fp2,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,AF4,AF4,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,Fz,Fz,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,F4,F4,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,F8,F8,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,FC6,FC6,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,FC2,FC2,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,Cz,Cz,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,C4,C4,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,T8,T8,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,CP6,CP6,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,CP2,CP2,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,P4,P4,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,P8,P8,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,PO4,PO4,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,O2,O2,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EMG,zygomaticus,zygomaticus,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EMG,trapezius,trapezius,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EOG,hEOG,hEOG,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,EOG,vEOG,vEOG,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,GSR,GSR,GSR,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,PPG,plethysmograph,plethysmograph,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,RESP,respiration,respiration,,,480,480
-DEAP,kaggle-harshilgupta28-v1-subset,128,TEMP,temperature,temperature,,,480,480
-DREAMER,1.0.2,128,EEG,AF3,AF3,,,828,828
-DREAMER,1.0.2,128,EEG,F7,F7,,,828,828
-DREAMER,1.0.2,128,EEG,F3,F3,,,828,828
-DREAMER,1.0.2,128,EEG,FC5,FC5,,,828,828
-DREAMER,1.0.2,128,EEG,T7,T7,,,828,828
-DREAMER,1.0.2,128,EEG,P7,P7,,,828,828
-DREAMER,1.0.2,128,EEG,O1,O1,,,828,828
-DREAMER,1.0.2,128,EEG,O2,O2,,,828,828
-DREAMER,1.0.2,128,EEG,P8,P8,,,828,828
-DREAMER,1.0.2,128,EEG,T8,T8,,,828,828
-DREAMER,1.0.2,128,EEG,FC6,FC6,,,828,828
-DREAMER,1.0.2,128,EEG,F4,F4,,,828,828
-DREAMER,1.0.2,128,EEG,F8,F8,,,828,828
-DREAMER,1.0.2,128,EEG,AF4,AF4,,,828,828
-DREAMER,1.0.2,256,ECG,ECG1,ECG1,,,828,828
-DREAMER,1.0.2,256,ECG,ECG2,ECG2,,,828,828
-EEGMMI,1.0.0,128,EEG,Fc5.,FC5,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Fc3.,FC3,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Fc1.,FC1,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Fcz.,FCz,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Fc2.,FC2,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Fc4.,FC4,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Fc6.,FC6,uV,,36,36
-EEGMMI,1.0.0,128,EEG,C5..,C5,uV,,36,36
-EEGMMI,1.0.0,128,EEG,C3..,C3,uV,,36,36
-EEGMMI,1.0.0,128,EEG,C1..,C1,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Cz..,Cz,uV,,36,36
-EEGMMI,1.0.0,128,EEG,C2..,C2,uV,,36,36
-EEGMMI,1.0.0,128,EEG,C4..,C4,uV,,36,36
-EEGMMI,1.0.0,128,EEG,C6..,C6,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Cp5.,CP5,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Cp3.,CP3,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Cp1.,CP1,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Cpz.,CPz,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Cp2.,CP2,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Cp4.,CP4,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Cp6.,CP6,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Fp1.,Fp1,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Fpz.,Fpz,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Fp2.,Fp2,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Af7.,AF7,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Af3.,AF3,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Afz.,AFz,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Af4.,AF4,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Af8.,AF8,uV,,36,36
-EEGMMI,1.0.0,128,EEG,F7..,F7,uV,,36,36
-EEGMMI,1.0.0,128,EEG,F5..,F5,uV,,36,36
-EEGMMI,1.0.0,128,EEG,F3..,F3,uV,,36,36
-EEGMMI,1.0.0,128,EEG,F1..,F1,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Fz..,Fz,uV,,36,36
-EEGMMI,1.0.0,128,EEG,F2..,F2,uV,,36,36
-EEGMMI,1.0.0,128,EEG,F4..,F4,uV,,36,36
-EEGMMI,1.0.0,128,EEG,F6..,F6,uV,,36,36
-EEGMMI,1.0.0,128,EEG,F8..,F8,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Ft7.,FT7,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Ft8.,FT8,uV,,36,36
-EEGMMI,1.0.0,128,EEG,T7..,T7,uV,,36,36
-EEGMMI,1.0.0,128,EEG,T8..,T8,uV,,36,36
-EEGMMI,1.0.0,128,EEG,T9..,T9,uV,,36,36
-EEGMMI,1.0.0,128,EEG,T10.,T10,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Tp7.,TP7,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Tp8.,TP8,uV,,36,36
-EEGMMI,1.0.0,128,EEG,P7..,P7,uV,,36,36
-EEGMMI,1.0.0,128,EEG,P5..,P5,uV,,36,36
-EEGMMI,1.0.0,128,EEG,P3..,P3,uV,,36,36
-EEGMMI,1.0.0,128,EEG,P1..,P1,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Pz..,Pz,uV,,36,36
-EEGMMI,1.0.0,128,EEG,P2..,P2,uV,,36,36
-EEGMMI,1.0.0,128,EEG,P4..,P4,uV,,36,36
-EEGMMI,1.0.0,128,EEG,P6..,P6,uV,,36,36
-EEGMMI,1.0.0,128,EEG,P8..,P8,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Po7.,PO7,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Po3.,PO3,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Poz.,POz,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Po4.,PO4,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Po8.,PO8,uV,,36,36
-EEGMMI,1.0.0,128,EEG,O1..,O1,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Oz..,Oz,uV,,36,36
-EEGMMI,1.0.0,128,EEG,O2..,O2,uV,,36,36
-EEGMMI,1.0.0,128,EEG,Iz..,Iz,uV,,36,36
-EEGMMI,1.0.0,160,EEG,Fc5.,FC5,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Fc3.,FC3,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Fc1.,FC1,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Fcz.,FCz,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Fc2.,FC2,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Fc4.,FC4,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Fc6.,FC6,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,C5..,C5,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,C3..,C3,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,C1..,C1,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Cz..,Cz,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,C2..,C2,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,C4..,C4,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,C6..,C6,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Cp5.,CP5,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Cp3.,CP3,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Cp1.,CP1,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Cpz.,CPz,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Cp2.,CP2,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Cp4.,CP4,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Cp6.,CP6,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Fp1.,Fp1,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Fpz.,Fpz,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Fp2.,Fp2,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Af7.,AF7,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Af3.,AF3,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Afz.,AFz,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Af4.,AF4,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Af8.,AF8,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,F7..,F7,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,F5..,F5,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,F3..,F3,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,F1..,F1,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Fz..,Fz,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,F2..,F2,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,F4..,F4,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,F6..,F6,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,F8..,F8,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Ft7.,FT7,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Ft8.,FT8,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,T7..,T7,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,T8..,T8,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,T9..,T9,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,T10.,T10,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Tp7.,TP7,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Tp8.,TP8,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,P7..,P7,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,P5..,P5,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,P3..,P3,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,P1..,P1,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Pz..,Pz,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,P2..,P2,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,P4..,P4,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,P6..,P6,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,P8..,P8,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Po7.,PO7,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Po3.,PO3,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Poz.,POz,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Po4.,PO4,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Po8.,PO8,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,O1..,O1,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Oz..,Oz,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,O2..,O2,uV,,1490,1490
-EEGMMI,1.0.0,160,EEG,Iz..,Iz,uV,,1490,1490
-HGD,gin-edf-snapshot,500,EEG,EEG Fp1,Fp1,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG Fp2,Fp2,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG Fpz,Fpz,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG F7,F7,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG F3,F3,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG Fz,Fz,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG F4,F4,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG F8,F8,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FC5,FC5,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FC1,FC1,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FC2,FC2,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FC6,FC6,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG M1,M1,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG T7,T7,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG C3,C3,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG Cz,Cz,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG C4,C4,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG T8,T8,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG M2,M2,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG CP5,CP5,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG CP1,CP1,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG CP2,CP2,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG CP6,CP6,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG P7,P7,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG P3,P3,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG Pz,Pz,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG P4,P4,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG P8,P8,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG POz,POz,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG O1,O1,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG Oz,Oz,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG O2,O2,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG AF7,AF7,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG AF3,AF3,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG AF4,AF4,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG AF8,AF8,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG F5,F5,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG F1,F1,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG F2,F2,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG F6,F6,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FC3,FC3,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FCz,FCz,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FC4,FC4,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG C5,C5,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG C1,C1,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG C2,C2,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG C6,C6,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG CP3,CP3,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG CPz,CPz,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG CP4,CP4,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG P5,P5,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG P1,P1,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG P2,P2,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG P6,P6,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG PO5,PO5,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG PO3,PO3,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG PO4,PO4,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG PO6,PO6,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FT7,FT7,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FT8,FT8,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG TP7,TP7,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG TP8,TP8,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG PO7,PO7,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG PO8,PO8,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FT9,FT9,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FT10,FT10,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG TPP9h,TPP9h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG TPP10h,TPP10h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG PO9,PO9,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG PO10,PO10,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG P9,P9,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG P10,P10,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG AFF1,AFF1,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG AFz,AFz,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG AFF2,AFF2,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FFC5h,FFC5h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FFC3h,FFC3h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FFC4h,FFC4h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FFC6h,FFC6h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FCC5h,FCC5h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FCC3h,FCC3h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FCC4h,FCC4h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FCC6h,FCC6h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG CCP5h,CCP5h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG CCP3h,CCP3h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG CCP4h,CCP4h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG CCP6h,CCP6h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG CPP5h,CPP5h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG CPP3h,CPP3h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG CPP4h,CPP4h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG CPP6h,CPP6h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG PPO1,PPO1,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG PPO2,PPO2,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG I1,I1,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG Iz,Iz,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG I2,I2,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG AFp3h,AFp3h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG AFp4h,AFp4h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG AFF5h,AFF5h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG AFF6h,AFF6h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FFT7h,FFT7h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FFC1h,FFC1h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FFC2h,FFC2h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FFT8h,FFT8h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FTT9h,FTT9h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FTT7h,FTT7h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FCC1h,FCC1h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FCC2h,FCC2h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FTT8h,FTT8h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG FTT10h,FTT10h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG TTP7h,TTP7h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG CCP1h,CCP1h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG CCP2h,CCP2h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG TTP8h,TTP8h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG TPP7h,TPP7h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG CPP1h,CPP1h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG CPP2h,CPP2h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG TPP8h,TPP8h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG PPO9h,PPO9h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG PPO5h,PPO5h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG PPO6h,PPO6h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG PPO10h,PPO10h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG POO9h,POO9h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG POO3h,POO3h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG POO4h,POO4h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG POO10h,POO10h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG OI1h,OI1h,uV,,28,28
-HGD,gin-edf-snapshot,500,EEG,EEG OI2h,OI2h,uV,,28,28
-HGD,gin-edf-snapshot,500,EMG,EMG EMG_RH,EMG EMG_RH,uV,,28,28
-HGD,gin-edf-snapshot,500,EMG,EMG EMG_LH,EMG EMG_LH,uV,,28,28
-HGD,gin-edf-snapshot,500,EMG,EMG EMG_RF,EMG EMG_RF,uV,,28,28
-HGD,gin-edf-snapshot,500,EOG,EOG EOGh,EOG EOGh,uV,,28,28
-HGD,gin-edf-snapshot,500,EOG,EOG EOGv,EOG EOGv,uV,,28,28
-OpenBMI,100542,1000,EEG,Fp1,Fp1,uV,,1944,1944
-OpenBMI,100542,1000,EEG,Fp2,Fp2,uV,,1944,1944
-OpenBMI,100542,1000,EEG,F7,F7,uV,,1944,1944
-OpenBMI,100542,1000,EEG,F3,F3,uV,,1944,1944
-OpenBMI,100542,1000,EEG,Fz,Fz,uV,,1944,1944
-OpenBMI,100542,1000,EEG,F4,F4,uV,,1944,1944
-OpenBMI,100542,1000,EEG,F8,F8,uV,,1944,1944
-OpenBMI,100542,1000,EEG,FC5,FC5,uV,,1944,1944
-OpenBMI,100542,1000,EEG,FC1,FC1,uV,,1944,1944
-OpenBMI,100542,1000,EEG,FC2,FC2,uV,,1944,1944
-OpenBMI,100542,1000,EEG,FC6,FC6,uV,,1944,1944
-OpenBMI,100542,1000,EEG,T7,T7,uV,,1944,1944
-OpenBMI,100542,1000,EEG,C3,C3,uV,,1944,1944
-OpenBMI,100542,1000,EEG,Cz,Cz,uV,,1944,1944
-OpenBMI,100542,1000,EEG,C4,C4,uV,,1944,1944
-OpenBMI,100542,1000,EEG,T8,T8,uV,,1944,1944
-OpenBMI,100542,1000,EEG,TP9,TP9,uV,,1944,1944
-OpenBMI,100542,1000,EEG,CP5,CP5,uV,,1944,1944
-OpenBMI,100542,1000,EEG,CP1,CP1,uV,,1944,1944
-OpenBMI,100542,1000,EEG,CP2,CP2,uV,,1944,1944
-OpenBMI,100542,1000,EEG,CP6,CP6,uV,,1944,1944
-OpenBMI,100542,1000,EEG,TP10,TP10,uV,,1944,1944
-OpenBMI,100542,1000,EEG,P7,P7,uV,,1944,1944
-OpenBMI,100542,1000,EEG,P3,P3,uV,,1944,1944
-OpenBMI,100542,1000,EEG,Pz,Pz,uV,,1944,1944
-OpenBMI,100542,1000,EEG,P4,P4,uV,,1944,1944
-OpenBMI,100542,1000,EEG,P8,P8,uV,,1944,1944
-OpenBMI,100542,1000,EEG,PO9,PO9,uV,,1944,1944
-OpenBMI,100542,1000,EEG,O1,O1,uV,,1944,1944
-OpenBMI,100542,1000,EEG,Oz,Oz,uV,,1944,1944
-OpenBMI,100542,1000,EEG,O2,O2,uV,,1944,1944
-OpenBMI,100542,1000,EEG,PO10,PO10,uV,,1944,1944
-OpenBMI,100542,1000,EEG,FC3,FC3,uV,,1944,1944
-OpenBMI,100542,1000,EEG,FC4,FC4,uV,,1944,1944
-OpenBMI,100542,1000,EEG,C5,C5,uV,,1944,1944
-OpenBMI,100542,1000,EEG,C1,C1,uV,,1944,1944
-OpenBMI,100542,1000,EEG,C2,C2,uV,,1944,1944
-OpenBMI,100542,1000,EEG,C6,C6,uV,,1944,1944
-OpenBMI,100542,1000,EEG,CP3,CP3,uV,,1944,1944
-OpenBMI,100542,1000,EEG,CPz,CPz,uV,,1944,1944
-OpenBMI,100542,1000,EEG,CP4,CP4,uV,,1944,1944
-OpenBMI,100542,1000,EEG,P1,P1,uV,,1944,1944
-OpenBMI,100542,1000,EEG,P2,P2,uV,,1944,1944
-OpenBMI,100542,1000,EEG,POz,POz,uV,,1944,1944
-OpenBMI,100542,1000,EEG,FT9,FT9,uV,,1944,1944
-OpenBMI,100542,1000,EEG,FTT9h,FTT9h,uV,,1944,1944
-OpenBMI,100542,1000,EEG,TTP7h,TTP7h,uV,,1944,1944
-OpenBMI,100542,1000,EEG,TP7,TP7,uV,,1944,1944
-OpenBMI,100542,1000,EEG,TPP9h,TPP9h,uV,,1944,1944
-OpenBMI,100542,1000,EEG,FT10,FT10,uV,,1944,1944
-OpenBMI,100542,1000,EEG,FTT10h,FTT10h,uV,,1944,1944
-OpenBMI,100542,1000,EEG,TPP8h,TPP8h,uV,,1944,1944
-OpenBMI,100542,1000,EEG,TP8,TP8,uV,,1944,1944
-OpenBMI,100542,1000,EEG,TPP10h,TPP10h,uV,,1944,1944
-OpenBMI,100542,1000,EEG,F9,F9,uV,,1944,1944
-OpenBMI,100542,1000,EEG,F10,F10,uV,,1944,1944
-OpenBMI,100542,1000,EEG,AF7,AF7,uV,,1944,1944
-OpenBMI,100542,1000,EEG,AF3,AF3,uV,,1944,1944
-OpenBMI,100542,1000,EEG,AF4,AF4,uV,,1944,1944
-OpenBMI,100542,1000,EEG,AF8,AF8,uV,,1944,1944
-OpenBMI,100542,1000,EEG,PO3,PO3,uV,,1944,1944
-OpenBMI,100542,1000,EEG,PO4,PO4,uV,,1944,1944
-OpenBMI,100542,1000,EMG,EMG1,EMG1,uV,,648,648
-OpenBMI,100542,1000,EMG,EMG2,EMG2,uV,,648,648
-OpenBMI,100542,1000,EMG,EMG3,EMG3,uV,,648,648
-OpenBMI,100542,1000,EMG,EMG4,EMG4,uV,,648,648
-Sleep-EDF,1.0.0,1,EMG,EMG submental,EMG submental,uV,,153,153
-Sleep-EDF,1.0.0,1,EVENT,Event marker,Event marker,,,153,153
-Sleep-EDF,1.0.0,1,RESP,Resp oro-nasal,Resp oro-nasal,,,153,153
-Sleep-EDF,1.0.0,1,TEMP,Temp rectal,Temp rectal,,,68,68
-Sleep-EDF,1.0.0,1,TEMP,Temp rectal,Temp rectal,DegC,,85,85
-Sleep-EDF,1.0.0,10,MISC,Marker,Marker,ID+M-E,,44,44
-Sleep-EDF,1.0.0,100,EEG,EEG Fpz-Cz,EEG Fpz-Cz,uV,,197,197
-Sleep-EDF,1.0.0,100,EEG,EEG Pz-Oz,EEG Pz-Oz,uV,,197,197
-Sleep-EDF,1.0.0,100,EMG,EMG submental,EMG submental,uV,,44,44
-Sleep-EDF,1.0.0,100,EOG,EOG horizontal,EOG horizontal,uV,,197,197
+dataset,release,fs_hz,channel_type,source_label,mapped_label,unit,unit_source,unit_confidence,unit_reference,calibration,recordings,channel_instances
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,AF3,AF3,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,AF4,AF4,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,F5,F5,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,F3,F3,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,F1,F1,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,Fz,Fz,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,F2,F2,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,F4,F4,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,F6,F6,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,FC5,FC5,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,FC3,FC3,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,FC1,FC1,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,FCz,FCz,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,FC2,FC2,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,FC4,FC4,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,FC6,FC6,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CFC7,CFC7,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CFC5,CFC5,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CFC3,CFC3,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CFC1,CFC1,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CFC2,CFC2,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CFC4,CFC4,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CFC6,CFC6,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CFC8,CFC8,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,T7,T7,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,C5,C5,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,C3,C3,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,C1,C1,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,Cz,Cz,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,C2,C2,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,C4,C4,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,C6,C6,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,T8,T8,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CCP7,CCP7,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CCP5,CCP5,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CCP3,CCP3,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CCP1,CCP1,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CCP2,CCP2,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CCP4,CCP4,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CCP6,CCP6,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CCP8,CCP8,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CP5,CP5,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CP3,CP3,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CP1,CP1,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CPz,CPz,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CP2,CP2,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CP4,CP4,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,CP6,CP6,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,P5,P5,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,P3,P3,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,P1,P1,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,Pz,Pz,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,P2,P2,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,P4,P4,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,P6,P6,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,PO1,PO1,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,PO2,PO2,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,O1,O1,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_1,2008-ascii-1000Hz,1000,EEG,O2,O2,uV,documentation,verified,https://www.bbci.de/competition/iv/desc_1.html,,14,14
+BCICIV_2a,2008-gdf,250,EEG,EEG-Fz,Fz,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-0,FC3,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-1,FC1,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-2,FCz,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-3,FC2,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-4,FC4,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-5,C5,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-C3,C3,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-6,C1,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-Cz,Cz,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-7,C2,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-C4,C4,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-8,C6,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-9,CP3,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-10,CP1,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-11,CPz,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-12,CP2,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-13,CP4,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-14,P1,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-Pz,Pz,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-15,P2,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EEG,EEG-16,POz,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EOG,EOG-left,EOG-left,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EOG,EOG-central,EOG-central,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2a,2008-gdf,250,EOG,EOG-right,EOG-right,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,18,18
+BCICIV_2b,2008-gdf,250,EEG,EEG:C3,C3,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,45,45
+BCICIV_2b,2008-gdf,250,EEG,EEG:Cz,Cz,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,45,45
+BCICIV_2b,2008-gdf,250,EEG,EEG:C4,C4,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,45,45
+BCICIV_2b,2008-gdf,250,EOG,EOG:ch01,EOG:ch01,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,45,45
+BCICIV_2b,2008-gdf,250,EOG,EOG:ch02,EOG:ch02,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,45,45
+BCICIV_2b,2008-gdf,250,EOG,EOG:ch03,EOG:ch03,V,decoder,verified,https://mne.tools/stable/documentation/implementation.html,,45,45
+BCICIV_3,2008-mat,400,MEG,LC21,LC21,fT,file_header,verified,MAT Info.MEGChannelsSpec,,467,467
+BCICIV_3,2008-mat,400,MEG,LC22,LC22,fT,file_header,verified,MAT Info.MEGChannelsSpec,,467,467
+BCICIV_3,2008-mat,400,MEG,LC23,LC23,fT,file_header,verified,MAT Info.MEGChannelsSpec,,467,467
+BCICIV_3,2008-mat,400,MEG,LC31,LC31,fT,file_header,verified,MAT Info.MEGChannelsSpec,,467,467
+BCICIV_3,2008-mat,400,MEG,LC32,LC32,fT,file_header,verified,MAT Info.MEGChannelsSpec,,467,467
+BCICIV_3,2008-mat,400,MEG,LC41,LC41,fT,file_header,verified,MAT Info.MEGChannelsSpec,,467,467
+BCICIV_3,2008-mat,400,MEG,LC42,LC42,fT,file_header,verified,MAT Info.MEGChannelsSpec,,467,467
+BCICIV_3,2008-mat,400,MEG,RC41,RC41,fT,file_header,verified,MAT Info.MEGChannelsSpec,,467,467
+BCICIV_3,2008-mat,400,MEG,ZC01,ZC01,fT,file_header,verified,MAT Info.MEGChannelsSpec,,467,467
+BCICIV_3,2008-mat,400,MEG,ZC02,ZC02,fT,file_header,verified,MAT Info.MEGChannelsSpec,,467,467
+BCICIV_4,2008-mat,1000,ECOG,ECoG1,ECoG1,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG2,ECoG2,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG3,ECoG3,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG4,ECoG4,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG5,ECoG5,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG6,ECoG6,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG7,ECoG7,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG8,ECoG8,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG9,ECoG9,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG10,ECoG10,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG11,ECoG11,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG12,ECoG12,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG13,ECoG13,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG14,ECoG14,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG15,ECoG15,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG16,ECoG16,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG17,ECoG17,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG18,ECoG18,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG19,ECoG19,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG20,ECoG20,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG21,ECoG21,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG22,ECoG22,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG23,ECoG23,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG24,ECoG24,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG25,ECoG25,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG26,ECoG26,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG27,ECoG27,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG28,ECoG28,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG29,ECoG29,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG30,ECoG30,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG31,ECoG31,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG32,ECoG32,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG33,ECoG33,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG34,ECoG34,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG35,ECoG35,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG36,ECoG36,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG37,ECoG37,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG38,ECoG38,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG39,ECoG39,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG40,ECoG40,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG41,ECoG41,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG42,ECoG42,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG43,ECoG43,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG44,ECoG44,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG45,ECoG45,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG46,ECoG46,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG47,ECoG47,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG48,ECoG48,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,6,6
+BCICIV_4,2008-mat,1000,ECOG,ECoG49,ECoG49,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,4,4
+BCICIV_4,2008-mat,1000,ECOG,ECoG50,ECoG50,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,4,4
+BCICIV_4,2008-mat,1000,ECOG,ECoG51,ECoG51,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,4,4
+BCICIV_4,2008-mat,1000,ECOG,ECoG52,ECoG52,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,4,4
+BCICIV_4,2008-mat,1000,ECOG,ECoG53,ECoG53,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,4,4
+BCICIV_4,2008-mat,1000,ECOG,ECoG54,ECoG54,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,4,4
+BCICIV_4,2008-mat,1000,ECOG,ECoG55,ECoG55,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,4,4
+BCICIV_4,2008-mat,1000,ECOG,ECoG56,ECoG56,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,4,4
+BCICIV_4,2008-mat,1000,ECOG,ECoG57,ECoG57,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,4,4
+BCICIV_4,2008-mat,1000,ECOG,ECoG58,ECoG58,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,4,4
+BCICIV_4,2008-mat,1000,ECOG,ECoG59,ECoG59,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,4,4
+BCICIV_4,2008-mat,1000,ECOG,ECoG60,ECoG60,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,4,4
+BCICIV_4,2008-mat,1000,ECOG,ECoG61,ECoG61,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,4,4
+BCICIV_4,2008-mat,1000,ECOG,ECoG62,ECoG62,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,4,4
+BCICIV_4,2008-mat,1000,ECOG,ECoG63,ECoG63,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,2,2
+BCICIV_4,2008-mat,1000,ECOG,ECoG64,ECoG64,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,2,2
+BCICIV_4,2008-mat,1000,FLEXION,thumb,thumb,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,3,3
+BCICIV_4,2008-mat,1000,FLEXION,index,index,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,3,3
+BCICIV_4,2008-mat,1000,FLEXION,middle,middle,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,3,3
+BCICIV_4,2008-mat,1000,FLEXION,ring,ring,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,3,3
+BCICIV_4,2008-mat,1000,FLEXION,little,little,,unknown,unknown,https://www.bbci.de/competition/iv/desc_4.pdf,,3,3
+CHB-MIT,1.0.0,256,ECG,ECG,ECG,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+CHB-MIT,1.0.0,256,EEG,F7,F7,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,F7-CS2,F7-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,FP1-F7,FP1-F7,uV,file_header,verified,EDF signal header (physical dimension),,683,683
+CHB-MIT,1.0.0,256,EEG,F7-T7,F7-T7,uV,file_header,verified,EDF signal header (physical dimension),,683,683
+CHB-MIT,1.0.0,256,EEG,T7,T7,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,T7-CS2,T7-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,P7,P7,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,P7-CS2,P7-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,T7-P7,T7-P7,uV,file_header,verified,EDF signal header (physical dimension),,683,683
+CHB-MIT,1.0.0,256,EEG,P7-O1,P7-O1,uV,file_header,verified,EDF signal header (physical dimension),,683,683
+CHB-MIT,1.0.0,256,EEG,.,.,uV,file_header,verified,EDF signal header (physical dimension),,64,320
+CHB-MIT,1.0.0,256,EEG,FP1,FP1,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,FP1-CS2,FP1-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,FP1-F3,FP1-F3,uV,file_header,verified,EDF signal header (physical dimension),,683,683
+CHB-MIT,1.0.0,256,EEG,F3,F3,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,F3-C3,F3-C3,uV,file_header,verified,EDF signal header (physical dimension),,683,683
+CHB-MIT,1.0.0,256,EEG,F3-CS2,F3-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,C3,C3,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,C3-CS2,C3-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,C3-P3,C3-P3,uV,file_header,verified,EDF signal header (physical dimension),,683,683
+CHB-MIT,1.0.0,256,EEG,P3,P3,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,P3-CS2,P3-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,P3-O1,P3-O1,uV,file_header,verified,EDF signal header (physical dimension),,683,683
+CHB-MIT,1.0.0,256,EEG,01,01,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,FP2-F4,FP2-F4,uV,file_header,verified,EDF signal header (physical dimension),,683,683
+CHB-MIT,1.0.0,256,EEG,O1-CS2,O1-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,F4-C4,F4-C4,uV,file_header,verified,EDF signal header (physical dimension),,683,683
+CHB-MIT,1.0.0,256,EEG,C4-P4,C4-P4,uV,file_header,verified,EDF signal header (physical dimension),,683,683
+CHB-MIT,1.0.0,256,EEG,FZ,FZ,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,FZ-CS2,FZ-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,FZ-CZ,FZ-CZ,uV,file_header,verified,EDF signal header (physical dimension),,683,683
+CHB-MIT,1.0.0,256,EEG,CZ,CZ,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,CZ-CS2,CZ-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,CZ-PZ,CZ-PZ,uV,file_header,verified,EDF signal header (physical dimension),,683,683
+CHB-MIT,1.0.0,256,EEG,P4-O2,P4-O2,uV,file_header,verified,EDF signal header (physical dimension),,683,683
+CHB-MIT,1.0.0,256,EEG,FP2-F8,FP2-F8,uV,file_header,verified,EDF signal header (physical dimension),,683,683
+CHB-MIT,1.0.0,256,EEG,PZ,PZ,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,PZ-CS2,PZ-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,PZ-OZ,PZ-OZ,uV,file_header,verified,EDF signal header (physical dimension),,39,39
+CHB-MIT,1.0.0,256,EEG,F8-T8,F8-T8,uV,file_header,verified,EDF signal header (physical dimension),,683,683
+CHB-MIT,1.0.0,256,EEG,FP2,FP2,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,FP2-CS2,FP2-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,T8-P8,T8-P8,uV,file_header,verified,EDF signal header (physical dimension),,683,1338
+CHB-MIT,1.0.0,256,EEG,F4,F4,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,F4-CS2,F4-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,P8-O2,P8-O2,uV,file_header,verified,EDF signal header (physical dimension),,683,683
+CHB-MIT,1.0.0,256,EEG,C4,C4,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,C4-CS2,C4-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,P4,P4,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,P4-CS2,P4-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,O2,O2,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,O2-CS2,O2-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,P7-T7,P7-T7,uV,file_header,verified,EDF signal header (physical dimension),,655,655
+CHB-MIT,1.0.0,256,EEG,T7-FT9,T7-FT9,uV,file_header,verified,EDF signal header (physical dimension),,655,655
+CHB-MIT,1.0.0,256,EEG,F8,F8,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,F8-CS2,F8-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,FT9-FT10,FT9-FT10,uV,file_header,verified,EDF signal header (physical dimension),,655,655
+CHB-MIT,1.0.0,256,EEG,FT10-T8,FT10-T8,uV,file_header,verified,EDF signal header (physical dimension),,655,655
+CHB-MIT,1.0.0,256,EEG,T8,T8,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,T8-CS2,T8-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,P8,P8,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,P8-CS2,P8-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,EKG1-CHIN,EKG1-CHIN,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,FC1-Ref,FC1-Ref,uV,file_header,verified,EDF signal header (physical dimension),,40,40
+CHB-MIT,1.0.0,256,EEG,LUE-RAE,LUE-RAE,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,C2,C2,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,C2-CS2,C2-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,EKG1-EKG2,EKG1-EKG2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,FC2-Ref,FC2-Ref,uV,file_header,verified,EDF signal header (physical dimension),,40,40
+CHB-MIT,1.0.0,256,EEG,C6,C6,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,C6-CS2,C6-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,FC5-Ref,FC5-Ref,uV,file_header,verified,EDF signal header (physical dimension),,40,40
+CHB-MIT,1.0.0,256,EEG,CP2,CP2,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,CP2-CS2,CP2-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,FC6-Ref,FC6-Ref,uV,file_header,verified,EDF signal header (physical dimension),,40,40
+CHB-MIT,1.0.0,256,EEG,CP1-Ref,CP1-Ref,uV,file_header,verified,EDF signal header (physical dimension),,40,40
+CHB-MIT,1.0.0,256,EEG,CP4,CP4,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,CP4-CS2,CP4-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,CP2-Ref,CP2-Ref,uV,file_header,verified,EDF signal header (physical dimension),,40,40
+CHB-MIT,1.0.0,256,EEG,CP6,CP6,uV,file_header,verified,EDF signal header (physical dimension),,2,2
+CHB-MIT,1.0.0,256,EEG,CP6-CS2,CP6-CS2,uV,file_header,verified,EDF signal header (physical dimension),,1,1
+CHB-MIT,1.0.0,256,EEG,LOC-ROC,LOC-ROC,uV,file_header,verified,EDF signal header (physical dimension),,11,11
+CHB-MIT,1.0.0,256,EEG,CP5-Ref,CP5-Ref,uV,file_header,verified,EDF signal header (physical dimension),,40,40
+CHB-MIT,1.0.0,256,EEG,CP6-Ref,CP6-Ref,uV,file_header,verified,EDF signal header (physical dimension),,40,40
+CHB-MIT,1.0.0,256,MISC,-,-,,file_header,unknown,EDF signal header (physical dimension),uncalibrated separator,227,1146
+CHB-MIT,1.0.0,256,MISC,-,-,uV,file_header,verified,EDF signal header (physical dimension),,65,325
+CHB-MIT,1.0.0,256,VNS,VNS,VNS,uV,file_header,verified,EDF signal header (physical dimension),,18,18
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,Fp1,Fp1,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,AF3,AF3,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,F3,F3,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,F7,F7,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,FC5,FC5,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,FC1,FC1,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,C3,C3,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,T7,T7,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,CP5,CP5,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,CP1,CP1,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,P3,P3,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,P7,P7,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,PO3,PO3,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,O1,O1,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,Oz,Oz,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,Pz,Pz,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,Fp2,Fp2,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,AF4,AF4,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,Fz,Fz,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,F4,F4,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,F8,F8,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,FC6,FC6,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,FC2,FC2,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,Cz,Cz,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,C4,C4,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,T8,T8,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,CP6,CP6,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,CP2,CP2,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,P4,P4,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,P8,P8,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,PO4,PO4,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EEG,O2,O2,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EMG,zygomaticus,zygomaticus,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EMG,trapezius,trapezius,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EOG,hEOG,hEOG,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,EOG,vEOG,vEOG,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,GSR,GSR,GSR,Ohm,documentation,inferred,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,PPG,plethysmograph,plethysmograph,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,RESP,respiration,respiration,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DEAP,kaggle-harshilgupta28-v1-subset,128,TEMP,temperature,temperature,,unknown,unknown,https://web.archive.org/web/20231030222856/https://www.eecs.qmul.ac.uk/mmv/datasets/deap/readme.html#prep,,480,480
+DREAMER,1.0.2,128,EEG,AF3,AF3,,unknown,unknown,https://doi.org/10.1109/JBHI.2017.2688239,,828,828
+DREAMER,1.0.2,128,EEG,F7,F7,,unknown,unknown,https://doi.org/10.1109/JBHI.2017.2688239,,828,828
+DREAMER,1.0.2,128,EEG,F3,F3,,unknown,unknown,https://doi.org/10.1109/JBHI.2017.2688239,,828,828
+DREAMER,1.0.2,128,EEG,FC5,FC5,,unknown,unknown,https://doi.org/10.1109/JBHI.2017.2688239,,828,828
+DREAMER,1.0.2,128,EEG,T7,T7,,unknown,unknown,https://doi.org/10.1109/JBHI.2017.2688239,,828,828
+DREAMER,1.0.2,128,EEG,P7,P7,,unknown,unknown,https://doi.org/10.1109/JBHI.2017.2688239,,828,828
+DREAMER,1.0.2,128,EEG,O1,O1,,unknown,unknown,https://doi.org/10.1109/JBHI.2017.2688239,,828,828
+DREAMER,1.0.2,128,EEG,O2,O2,,unknown,unknown,https://doi.org/10.1109/JBHI.2017.2688239,,828,828
+DREAMER,1.0.2,128,EEG,P8,P8,,unknown,unknown,https://doi.org/10.1109/JBHI.2017.2688239,,828,828
+DREAMER,1.0.2,128,EEG,T8,T8,,unknown,unknown,https://doi.org/10.1109/JBHI.2017.2688239,,828,828
+DREAMER,1.0.2,128,EEG,FC6,FC6,,unknown,unknown,https://doi.org/10.1109/JBHI.2017.2688239,,828,828
+DREAMER,1.0.2,128,EEG,F4,F4,,unknown,unknown,https://doi.org/10.1109/JBHI.2017.2688239,,828,828
+DREAMER,1.0.2,128,EEG,F8,F8,,unknown,unknown,https://doi.org/10.1109/JBHI.2017.2688239,,828,828
+DREAMER,1.0.2,128,EEG,AF4,AF4,,unknown,unknown,https://doi.org/10.1109/JBHI.2017.2688239,,828,828
+DREAMER,1.0.2,256,ECG,ECG1,ECG1,,unknown,unknown,https://doi.org/10.1109/JBHI.2017.2688239,,828,828
+DREAMER,1.0.2,256,ECG,ECG2,ECG2,,unknown,unknown,https://doi.org/10.1109/JBHI.2017.2688239,,828,828
+EEGMMI,1.0.0,128,EEG,Fc5.,FC5,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Fc3.,FC3,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Fc1.,FC1,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Fcz.,FCz,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Fc2.,FC2,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Fc4.,FC4,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Fc6.,FC6,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,C5..,C5,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,C3..,C3,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,C1..,C1,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Cz..,Cz,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,C2..,C2,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,C4..,C4,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,C6..,C6,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Cp5.,CP5,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Cp3.,CP3,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Cp1.,CP1,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Cpz.,CPz,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Cp2.,CP2,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Cp4.,CP4,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Cp6.,CP6,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Fp1.,Fp1,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Fpz.,Fpz,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Fp2.,Fp2,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Af7.,AF7,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Af3.,AF3,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Afz.,AFz,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Af4.,AF4,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Af8.,AF8,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,F7..,F7,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,F5..,F5,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,F3..,F3,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,F1..,F1,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Fz..,Fz,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,F2..,F2,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,F4..,F4,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,F6..,F6,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,F8..,F8,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Ft7.,FT7,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Ft8.,FT8,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,T7..,T7,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,T8..,T8,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,T9..,T9,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,T10.,T10,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Tp7.,TP7,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Tp8.,TP8,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,P7..,P7,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,P5..,P5,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,P3..,P3,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,P1..,P1,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Pz..,Pz,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,P2..,P2,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,P4..,P4,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,P6..,P6,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,P8..,P8,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Po7.,PO7,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Po3.,PO3,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Poz.,POz,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Po4.,PO4,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Po8.,PO8,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,O1..,O1,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Oz..,Oz,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,O2..,O2,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,128,EEG,Iz..,Iz,uV,file_header,verified,EDF signal header (physical dimension),,36,36
+EEGMMI,1.0.0,160,EEG,Fc5.,FC5,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Fc3.,FC3,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Fc1.,FC1,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Fcz.,FCz,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Fc2.,FC2,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Fc4.,FC4,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Fc6.,FC6,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,C5..,C5,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,C3..,C3,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,C1..,C1,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Cz..,Cz,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,C2..,C2,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,C4..,C4,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,C6..,C6,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Cp5.,CP5,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Cp3.,CP3,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Cp1.,CP1,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Cpz.,CPz,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Cp2.,CP2,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Cp4.,CP4,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Cp6.,CP6,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Fp1.,Fp1,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Fpz.,Fpz,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Fp2.,Fp2,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Af7.,AF7,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Af3.,AF3,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Afz.,AFz,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Af4.,AF4,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Af8.,AF8,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,F7..,F7,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,F5..,F5,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,F3..,F3,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,F1..,F1,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Fz..,Fz,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,F2..,F2,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,F4..,F4,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,F6..,F6,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,F8..,F8,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Ft7.,FT7,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Ft8.,FT8,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,T7..,T7,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,T8..,T8,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,T9..,T9,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,T10.,T10,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Tp7.,TP7,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Tp8.,TP8,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,P7..,P7,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,P5..,P5,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,P3..,P3,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,P1..,P1,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Pz..,Pz,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,P2..,P2,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,P4..,P4,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,P6..,P6,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,P8..,P8,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Po7.,PO7,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Po3.,PO3,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Poz.,POz,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Po4.,PO4,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Po8.,PO8,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,O1..,O1,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Oz..,Oz,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,O2..,O2,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+EEGMMI,1.0.0,160,EEG,Iz..,Iz,uV,file_header,verified,EDF signal header (physical dimension),,1490,1490
+HGD,gin-edf-snapshot,500,EEG,EEG Fp1,Fp1,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG Fp2,Fp2,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG Fpz,Fpz,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG F7,F7,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG F3,F3,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG Fz,Fz,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG F4,F4,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG F8,F8,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FC5,FC5,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FC1,FC1,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FC2,FC2,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FC6,FC6,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG M1,M1,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG T7,T7,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG C3,C3,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG Cz,Cz,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG C4,C4,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG T8,T8,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG M2,M2,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG CP5,CP5,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG CP1,CP1,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG CP2,CP2,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG CP6,CP6,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG P7,P7,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG P3,P3,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG Pz,Pz,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG P4,P4,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG P8,P8,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG POz,POz,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG O1,O1,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG Oz,Oz,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG O2,O2,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG AF7,AF7,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG AF3,AF3,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG AF4,AF4,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG AF8,AF8,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG F5,F5,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG F1,F1,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG F2,F2,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG F6,F6,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FC3,FC3,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FCz,FCz,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FC4,FC4,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG C5,C5,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG C1,C1,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG C2,C2,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG C6,C6,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG CP3,CP3,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG CPz,CPz,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG CP4,CP4,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG P5,P5,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG P1,P1,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG P2,P2,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG P6,P6,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG PO5,PO5,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG PO3,PO3,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG PO4,PO4,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG PO6,PO6,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FT7,FT7,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FT8,FT8,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG TP7,TP7,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG TP8,TP8,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG PO7,PO7,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG PO8,PO8,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FT9,FT9,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FT10,FT10,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG TPP9h,TPP9h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG TPP10h,TPP10h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG PO9,PO9,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG PO10,PO10,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG P9,P9,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG P10,P10,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG AFF1,AFF1,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG AFz,AFz,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG AFF2,AFF2,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FFC5h,FFC5h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FFC3h,FFC3h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FFC4h,FFC4h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FFC6h,FFC6h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FCC5h,FCC5h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FCC3h,FCC3h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FCC4h,FCC4h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FCC6h,FCC6h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG CCP5h,CCP5h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG CCP3h,CCP3h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG CCP4h,CCP4h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG CCP6h,CCP6h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG CPP5h,CPP5h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG CPP3h,CPP3h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG CPP4h,CPP4h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG CPP6h,CPP6h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG PPO1,PPO1,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG PPO2,PPO2,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG I1,I1,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG Iz,Iz,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG I2,I2,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG AFp3h,AFp3h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG AFp4h,AFp4h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG AFF5h,AFF5h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG AFF6h,AFF6h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FFT7h,FFT7h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FFC1h,FFC1h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FFC2h,FFC2h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FFT8h,FFT8h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FTT9h,FTT9h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FTT7h,FTT7h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FCC1h,FCC1h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FCC2h,FCC2h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FTT8h,FTT8h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG FTT10h,FTT10h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG TTP7h,TTP7h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG CCP1h,CCP1h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG CCP2h,CCP2h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG TTP8h,TTP8h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG TPP7h,TPP7h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG CPP1h,CPP1h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG CPP2h,CPP2h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG TPP8h,TPP8h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG PPO9h,PPO9h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG PPO5h,PPO5h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG PPO6h,PPO6h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG PPO10h,PPO10h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG POO9h,POO9h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG POO3h,POO3h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG POO4h,POO4h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG POO10h,POO10h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG OI1h,OI1h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EEG,EEG OI2h,OI2h,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EMG,EMG EMG_RH,EMG EMG_RH,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EMG,EMG EMG_LH,EMG EMG_LH,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EMG,EMG EMG_RF,EMG EMG_RF,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EOG,EOG EOGh,EOG EOGh,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+HGD,gin-edf-snapshot,500,EOG,EOG EOGv,EOG EOGv,uV,file_header,verified,EDF signal header (physical dimension),,28,28
+OpenBMI,100542,1000,EEG,Fp1,Fp1,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,Fp2,Fp2,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,F7,F7,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,F3,F3,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,Fz,Fz,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,F4,F4,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,F8,F8,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,FC5,FC5,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,FC1,FC1,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,FC2,FC2,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,FC6,FC6,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,T7,T7,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,C3,C3,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,Cz,Cz,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,C4,C4,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,T8,T8,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,TP9,TP9,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,CP5,CP5,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,CP1,CP1,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,CP2,CP2,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,CP6,CP6,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,TP10,TP10,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,P7,P7,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,P3,P3,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,Pz,Pz,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,P4,P4,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,P8,P8,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,PO9,PO9,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,O1,O1,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,Oz,Oz,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,O2,O2,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,PO10,PO10,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,FC3,FC3,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,FC4,FC4,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,C5,C5,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,C1,C1,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,C2,C2,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,C6,C6,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,CP3,CP3,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,CPz,CPz,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,CP4,CP4,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,P1,P1,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,P2,P2,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,POz,POz,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,FT9,FT9,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,FTT9h,FTT9h,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,TTP7h,TTP7h,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,TP7,TP7,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,TPP9h,TPP9h,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,FT10,FT10,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,FTT10h,FTT10h,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,TPP8h,TPP8h,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,TP8,TP8,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,TPP10h,TPP10h,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,F9,F9,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,F10,F10,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,AF7,AF7,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,AF3,AF3,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,AF4,AF4,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,AF8,AF8,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,PO3,PO3,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EEG,PO4,PO4,uV,loader,inferred,https://doi.org/10.5524/100542,,1944,1944
+OpenBMI,100542,1000,EMG,EMG1,EMG1,uV,loader,inferred,https://doi.org/10.5524/100542,,648,648
+OpenBMI,100542,1000,EMG,EMG2,EMG2,uV,loader,inferred,https://doi.org/10.5524/100542,,648,648
+OpenBMI,100542,1000,EMG,EMG3,EMG3,uV,loader,inferred,https://doi.org/10.5524/100542,,648,648
+OpenBMI,100542,1000,EMG,EMG4,EMG4,uV,loader,inferred,https://doi.org/10.5524/100542,,648,648
+Sleep-EDF,1.0.0,1,EMG,EMG submental,EMG submental,uV,file_header,verified,EDF signal header (physical dimension),,153,153
+Sleep-EDF,1.0.0,1,EVENT,Event marker,Event marker,,file_header,unknown,EDF signal header (physical dimension),,153,153
+Sleep-EDF,1.0.0,1,RESP,Resp oro-nasal,Resp oro-nasal,,file_header,unknown,EDF signal header (physical dimension),,153,153
+Sleep-EDF,1.0.0,1,TEMP,Temp rectal,Temp rectal,,file_header,unknown,EDF signal header (physical dimension),,68,68
+Sleep-EDF,1.0.0,1,TEMP,Temp rectal,Temp rectal,DegC,file_header,verified,EDF signal header (physical dimension),,85,85
+Sleep-EDF,1.0.0,10,MISC,Marker,Marker,ID+M-E,file_header,unknown,EDF signal header (physical dimension),,44,44
+Sleep-EDF,1.0.0,100,EEG,EEG Fpz-Cz,EEG Fpz-Cz,uV,file_header,verified,EDF signal header (physical dimension),,197,197
+Sleep-EDF,1.0.0,100,EEG,EEG Pz-Oz,EEG Pz-Oz,uV,file_header,verified,EDF signal header (physical dimension),,197,197
+Sleep-EDF,1.0.0,100,EMG,EMG submental,EMG submental,uV,file_header,verified,EDF signal header (physical dimension),,44,44
+Sleep-EDF,1.0.0,100,EOG,EOG horizontal,EOG horizontal,uV,file_header,verified,EDF signal header (physical dimension),,197,197

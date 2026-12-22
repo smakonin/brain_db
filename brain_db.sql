@@ -91,12 +91,16 @@ CREATE TABLE channel (
 	channel_type VARCHAR(32) NOT NULL,
 	fs_hz DOUBLE NOT NULL,
 	unit VARCHAR(64),
+	unit_source VARCHAR(32) NOT NULL DEFAULT 'unknown',
+	unit_confidence VARCHAR(16) NOT NULL DEFAULT 'unknown',
+	unit_reference TEXT,
 	gain DOUBLE NOT NULL,
 	`offset` DOUBLE NOT NULL,
 	n_samples BIGINT,
 	details JSON,
 	PRIMARY KEY (recording_id, ordinal),
 	CHECK (fs_hz > 0 AND ordinal >= 0),
+	CONSTRAINT ck_channel_unit CHECK (unit_confidence IN ('verified','inferred','unknown') AND length(trim(unit_source)) > 0 AND (unit_confidence = 'unknown' OR (unit IS NOT NULL AND length(trim(unit)) > 0 AND unit_source <> 'unknown'))),
 	FOREIGN KEY(recording_id) REFERENCES recording (recording_id)
 )ENGINE=InnoDB CHARSET=utf8mb4;
 CREATE TABLE electrode (

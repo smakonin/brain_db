@@ -2,9 +2,11 @@ import numpy as np
 from scipy.io import loadmat
 
 from brain_import.cli import main
+from brain_import.units import with_units
 from brain_import.model import Event, Recording, matrix, named
 
 
+@with_units("DREAMER")
 def read(path):
     d = loadmat(path, simplify_cells=True)["DREAMER"]
     eeg = named(

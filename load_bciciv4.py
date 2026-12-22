@@ -1,9 +1,11 @@
 from scipy.io import loadmat
 
 from brain_import.cli import main
+from brain_import.units import with_units
 from brain_import.model import Recording, matrix, named
 
 
+@with_units("BCICIV_4")
 def read(path):
     d = loadmat(path)
     for part in ["train", "test"]:

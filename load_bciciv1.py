@@ -5,6 +5,7 @@ from itertools import islice
 import numpy as np
 
 from brain_import.cli import main
+from brain_import.units import with_units
 from brain_import.model import Channel, Event, Recording
 
 
@@ -22,6 +23,7 @@ def chunks(path, width):
             yield 0, x.astype("<i2")
 
 
+@with_units("BCICIV_1")
 def read(path):
     _, split, code, rate, _ = path.stem.split("_")
     subject = code[-1].lower()

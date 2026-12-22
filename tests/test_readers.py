@@ -72,6 +72,7 @@ def test_chb_separator_keeps_raw_counts(tmp_path, engine):
     with engine.connect() as conn:
         meta = conn.execute(sa.select(channel).where(channel.c.ordinal == 1)).one()
         assert meta.channel_type == "MISC" and meta.unit is None
+        assert (meta.unit_source, meta.unit_confidence) == ("file_header", "unknown")
         assert meta.details["calibration"] == "uncalibrated separator"
         assert sum(len(x) for x in read_channel(conn, 1, 1)) == stats["values"] // 2
 
@@ -91,6 +92,13 @@ def test_deap(tmp_path, engine):
     savemat(p, dict(data=np.ones((2, 40, 512)), labels=np.ones((2, 4))))
     assert run(engine, load_deap, p)["values"] == 40960
     with engine.connect() as c:
+        channels = c.execute(sa.select(channel).where(channel.c.recording_id == 1)
+                             .order_by(channel.c.ordinal)).all()
+        assert [i for i, ch in enumerate(channels) if ch.unit] == [36]
+        gsr = channels[36]
+        assert (gsr.unit, gsr.unit_source, gsr.unit_confidence) == ("Ohm", "documentation", "inferred")
+        assert gsr.unit_reference.endswith("#prep")
+        assert channels[0].unit_confidence == "unknown"
         assert c.scalar(sa.select(event.c.onset_s)) == 3
 
 

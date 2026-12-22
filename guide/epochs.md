@@ -22,6 +22,7 @@ Labels select named actions. Unknown codes are excluded. `origins="human"` is th
 
 ## Verify comparability
 
+- `data.unit_provenance[i][j]` identifies the native unit and evidence for epoch i, channel j. Epoch extraction defaults to verified voltage channels in µV. Use `unit=None` to inspect uncertain signals separately. Matching inferred labels or blank units do not establish a common scale.
 - Compare references, electrode positions, filters, signal quality and sensor types. Equal channel labels and arrays of the same shape do not guarantee comparable measurements.
 - Filtering by left and right events alone can include a participant who performed only one of these two tasks. Inspect class counts per subject.
 - Confirm the requested window fits the protocol. It is aligned to onset and may extend past an annotation's duration. Out-of-recording bounds raise an error. Use `bounds="skip"` only after examining what would be lost.

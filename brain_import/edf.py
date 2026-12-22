@@ -2,6 +2,7 @@
 
 import pyedflib
 
+from .units import with_units
 from .model import Channel, Event, Recording
 
 
@@ -20,6 +21,7 @@ def samples(file):
             yield i, x.reshape(-1, 1)
 
 
+@with_units("EDF")
 def edf(path, subject, part, kind=None, **kwargs):
     with path.open("rb") as stream:
         stream.seek(192)

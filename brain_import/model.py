@@ -17,6 +17,9 @@ class Channel:
     offset: float = 0.0
     mapped: str | None = None
     details: dict = field(default_factory=dict)
+    unit_source: str = "unknown"
+    unit_confidence: str = "unknown"
+    unit_reference: str | None = None
 
 
 @dataclass

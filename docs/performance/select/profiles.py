@@ -6,7 +6,7 @@ import sys
 from decimal import Decimal
 from pathlib import Path
 
-from channel_units import unit_label
+from channel_units import source_label, unit_label
 from tables import HERE, dataset_rows, duration, rows, savings_pct
 
 sys.path.insert(0, str(HERE.parents[2]))
@@ -18,7 +18,7 @@ NOTES = {
     "BCICIV_1": "Four human participants contributed eight recordings. Recording hours and storage include the six synthetic recordings. The reader retains the original counts and the calibration cues.",
     "EEGMMI": "The first pass loaded one recording. The second loaded 1,525 more and skipped the existing recording. Both passes contribute to the totals. Run numbers distinguish executed and imagined movements.",
     "DEAP": "This restricted subset covers 12 of 32 participants and 40 trials per participant. The 32 EEG and eight auxiliary channels are retained. The figures apply only to the approved subset.",
-    "Sleep-EDF": "The first pass loaded 71 recordings in approximately 19 min 53 s. Its allocation change comes from adjacent snapshots. The retry loaded the remaining 126 in 27 min 14 s. The total excludes the intervening pause.",
+    "Sleep-EDF": "Two passes loaded 71 and 126 recordings. The total excludes the pause. The first pass took about 19 min 53 s.",
     "OpenBMI": "All 54 participants contributed two sessions and three tasks. Each of the 324 files produced training and test recordings with separate rest periods before and after each. Some recordings include EMG.",
 }
 
@@ -29,13 +29,14 @@ PREAMBLE = r"""\documentclass[11pt]{article}
 \definecolor{navy}{HTML}{152E44}
 \definecolor{teal}{HTML}{006861}
 \definecolor{tint}{HTML}{EEF6F5}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \newcommand{\heading}[2]{{\color{teal}\bfseries brain\_db \quad / \quad DATASET IMPORTS \hfill #1}\par
   \vspace{7pt}{\color{navy}\fontsize{20}{23}\selectfont\bfseries #2\par}\vspace{8pt}}
 \newcommand{\topic}[1]{\par\vspace{7pt}{\color{teal}\bfseries #1}\par\vspace{2pt}}
-\newcommand{\rate}[3]{\par\noindent\hangindent=132pt\makebox[56pt][l]{\bfseries #1}%
-  \makebox[76pt][l]{\color{teal}\bfseries #2}#3\par}
+\newcommand{\rate}[4]{\par\noindent\hangindent=182pt\makebox[56pt][l]{\bfseries #1}%
+  \makebox[72pt][l]{\color{teal}\bfseries #2}\makebox[54pt][l]{\itshape #3}#4\par}
 \newcommand{\stat}[3][.195]{\begin{minipage}[t]{#1\linewidth}\centering
   {\fontsize{15}{18}\selectfont\bfseries #2\par}{\small #3\par}\end{minipage}}
 \begin{document}
@@ -55,16 +56,16 @@ def sampling(row, channels):
                 "No recordings have been loaded. Channel rates and units must be verified against the EDF headers.")
     groups = {}
     for c in channels:
-        groups.setdefault((c["fs_hz"], unit_label(c)), []).append(c)
-    if ({hz for hz, _ in groups} != set(row["sampling_rates_hz"].split(";"))
+        groups.setdefault((c["fs_hz"], unit_label(c), c["unit_confidence"]), []).append(c)
+    if ({Decimal(key[0]) for key in groups} != set(map(Decimal, row["sampling_rates_hz"].split(";")))
             or sum(int(c["channel_instances"]) for c in channels) != int(row["channel_instances"])
             or any(c["release"] != row["release"] or not 0 < int(c["recordings"]) <= int(row["recordings"])
                    for c in channels)):
         raise ValueError(f"Channel inventory differs from the import for {name}")
 
-    def line(hz, unit, description):
+    def line(hz, unit, confidence, description):
         return (r"\rate{" + f"{Decimal(hz):,f} Hz" + "}{" + escape(unit)
-                + "}{" + escape(description) + "}")
+                + "}{" + escape(confidence.capitalize()) + "}{" + escape(description) + "}")
 
     if len(groups) == 1:
         description = {
@@ -73,28 +74,33 @@ def sampling(row, channels):
             "BCICIV_2b": "Bipolar EEG channels C3, Cz and C4 and all three EOG channels.",
             "BCICIV_3": "All 10 MEG channels in every trial.",
             "BCICIV_4": "All ECoG channels in training and test recordings, plus five finger flexion channels during training.",
-            "DEAP": "All 32 EEG, two EOG and two EMG channels, plus skin conductance, respiration, plethysmography and temperature.",
             "HGD": "All 128 EEG, two EOG and three EMG channels.",
             "OpenBMI": "All 62 EEG channels in every recording, plus EMG1–EMG4 in 648 recordings.",
         }
         return line(*next(iter(groups)), description.get(name, "All recorded channels."))
 
     lines = []
-    for (hz, unit), group in sorted(groups.items(), key=lambda item: Decimal(item[0][0])):
+    for (hz, unit, confidence), group in sorted(groups.items(), key=lambda item: Decimal(item[0][0])):
+        def describe(text):
+            lines.append(line(hz, unit, confidence, text))
+
         if name == "EEGMMI":
             counts = {int(c["recordings"]) for c in group}
             if len(counts) != 1 or len(group) != 64:
                 raise ValueError("Check the EEGMMI channel layout")
-            lines.append(line(hz, unit, f"All 64 EEG channels in {counts.pop():,} recordings."))
+            describe(f"All 64 EEG channels in {counts.pop():,} recordings.")
+        elif name == "DEAP":
+            describe("GSR (channel 37). The manual gives ohms for skin resistance. The mirror lacks calibration metadata."
+                     if unit == "Ω" else "EEG, EOG, EMG, respiration, plethysmography and temperature.")
         elif name == "CHB-MIT":
             if any(c["source_label"] != "-" for c in group):
-                lines.append(line(hz, unit, "All EEG, ECG and VNS channels."))
+                describe("All EEG, ECG and VNS channels.")
             for c in group:
                 if c["source_label"] == "-":
-                    lines.append(line(hz, unit, f"Separator channels labelled “-” ({c['recordings']} recordings)."))
+                    describe(f"Separator channels labelled “-” ({c['recordings']} recordings).")
         elif name == "DREAMER":
             labels = ", ".join(c["source_label"] for c in group)
-            lines.append(line(hz, unit, f"{len(group)} {group[0]['channel_type']} channels ({labels})."))
+            describe(f"{len(group)} {group[0]['channel_type']} channels ({labels}).")
         else:
             # Sleep-EDF has two layouts. Submental EMG occurs at both 1 and 100 Hz.
             by_count = {}
@@ -104,7 +110,7 @@ def sampling(row, channels):
                     label += f" [{c['unit']}]"
                 by_count.setdefault(int(c["recordings"]), []).append(label)
             for count, labels in by_count.items():
-                lines.append(line(hz, unit, f"{', '.join(labels)} ({count:,} recordings)."))
+                describe(f"{', '.join(labels)} ({count:,} recordings).")
     return "\n".join(lines)
 
 
@@ -157,12 +163,28 @@ def generate(records):
             scope = "Awaiting authorized files"
             detail = "No recordings were loaded. Timing and storage measurements are unavailable."
         time = time.replace("†", r"\textsuperscript{\textdagger}")
-        rates = sampling(row, [c for c in channel_rates if c["dataset"] == key])
-        if rates.count(r"\rate{") > 4:
-            rates = r"{\small " + rates + r"\par}"
+        metadata = [c for c in channel_rates if c["dataset"] == key]
+        rates = sampling(row, metadata)
+        sources_used = {}
+        for c in metadata:
+            ref = c["unit_reference"]
+            label = escape(source_label(c))
+            if ref.startswith("https://") and c["unit_source"] != "unknown":
+                label = r"\href{" + ref.replace("#", r"\#") + "}{" + label + " (reference)}"
+            sources_used[label] = None
+        if metadata and all(c["unit_source"] == "unknown" for c in metadata):
+            ref = metadata[0]["unit_reference"]
+            if ref.startswith("https://"):
+                sources_used = {r"\href{" + ref + "}{No scale confirmed (reference)}": None}
+        if sources_used:
+            rates += r"\par{\small\color{teal}Unit evidence · " + " / ".join(sources_used) + r"\par}"
+        dense = rates.count(r"\rate{") > 4
+        if dense:
+            rates = r"{\fontsize{9.5}{10.5}\selectfont " + rates + r"\par}"
         text.extend([
             r"\clearpage\normalsize\heading{" + f"{i:02d} / {len(records)}" + "}{" + escape(title) + "}",
-            r"\textbf{" + scope + r"}\hfill " + fmt + r" \quad / \quad " + expected + r"\par\vspace{13pt}",
+            r"\textbf{" + scope + r"}\hfill " + fmt + r" \quad / \quad " + expected
+            + (r"\par\vspace{6pt}" if dense else r"\par\vspace{13pt}"),
             r"\begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-14pt\relax}",
             r"\hfill".join(r"\stat{" + v + "}{" + label + "}" for v, label in
                            zip((subjects, count, channels, hours, time),
@@ -172,14 +194,13 @@ def generate(records):
                            zip((size, raw, signals, ratio, savings.replace("%", r"\%")),
                                ("DB growth (MiB)", "Uncompressed (MiB)", "Compressed (MiB)", "Compression ratio", "Storage savings"))),
             r"\end{minipage}}\endgroup\par",
-            r"\topic{Sampling frequency and measurement unit by channel}",
+            r"\topic{Sampling frequency, unit and confidence by channel}",
             rates,
             r"\topic{Import scope}", detail,
             r"\topic{Recording structure}", NOTES.get(key, note),
             r"\vfill{\small\color{teal}\hrule}\vspace{6pt}",
-            r"\small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. "
-            r"DB growth estimates the change in shared data and index allocation during import. "
-            r"The ratio divides uncompressed signal bytes by compressed signal bytes. One MiB is 1,048,576 bytes.\par",
+            r"\small Channels are counted per recording. Load time excludes downloads. DB growth estimates the change in allocated "
+            r"space during import. The ratio divides original by compressed signal bytes. One MiB is 1,048,576 bytes.\par",
         ])
     text.append(r"\end{document}")
     (OUT / "benchmarks.tex").write_text("\n".join(text) + "\n", encoding="utf-8")

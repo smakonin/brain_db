@@ -76,6 +76,9 @@ class Metrics:
                     ch.kind,
                     ch.hz,
                     ch.unit or "",
+                    ch.unit_source,
+                    ch.unit_confidence,
+                    ch.unit_reference or "",
                     ch.gain,
                     ch.offset,
                 )
@@ -142,6 +145,9 @@ class Metrics:
                     "type",
                     "fs_hz",
                     "unit",
+                    "unit_source",
+                    "unit_confidence",
+                    "unit_reference",
                     "gain",
                     "offset",
                 ]

@@ -7,6 +7,7 @@ from scipy.io import loadmat
 
 from brain_import.cli import main
 from brain_import.download import extract, fetch
+from brain_import.units import with_units
 from brain_import.model import Channel, Event, Recording, matrix, named
 
 EEG = "Fp1 AF3 F3 F7 FC5 FC1 C3 T7 CP5 CP1 P3 P7 PO3 O1 Oz Pz Fp2 AF4 Fz F4 F8 FC6 FC2 Cz C4 T8 CP6 CP2 P4 P8 PO4 O2"
@@ -64,6 +65,7 @@ def read_dat(path):
     return {"data": data, "labels": labels}
 
 
+@with_units("DEAP")
 def read(path):
     d = read_dat(path) if path.suffix.lower() == ".dat" else loadmat(path)
     channels = named(EEG.split(), "EEG", 128) + [Channel(a, b, 128) for a, b in AUX]

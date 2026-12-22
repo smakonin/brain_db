@@ -1,14 +1,17 @@
 from scipy.io import loadmat
 
 from brain_import.cli import main
+from brain_import.units import with_units
 from brain_import.model import Event, Recording, matrix, named
 
 
+@with_units("BCICIV_3")
 def read(path):
     d = loadmat(path, simplify_cells=True)
     info = d["Info"]
     hz = float(info["SampleRate"])
-    channels = named(info["MEGChannelPosition"], "MEG", hz, "fT")
+    unit = "fT" if "(unit: fT)" in str(info.get("MEGChannelsSpec", "")) else None
+    channels = named(info["MEGChannelPosition"], "MEG", hz, unit)
     groups = list(d["training_data"]) + [d["test_data"]]
     for idx, group in enumerate(groups):
         train = idx < len(groups) - 1

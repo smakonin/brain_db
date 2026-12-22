@@ -103,7 +103,7 @@
 \field{17}{}{reader\_version}{VARCHAR(16)}
 \end{scope}
 \begin{scope}[shift={(430,0)}]
-\entity{channel}{11}{teal}
+\entity{channel}{14}{teal}
 \field{1}{PK, FK}{recording\_id}{INT}
 \field{2}{PK}{ordinal}{INT}
 \field{3}{}{source\_label}{VARCHAR(255)}
@@ -111,12 +111,15 @@
 \field{5}{}{channel\_type}{VARCHAR(32)}
 \field{6}{}{fs\_hz}{DOUBLE}
 \field{7}{}{unit}{VARCHAR(64)}
-\field{8}{}{gain}{DOUBLE}
-\field{9}{}{offset}{DOUBLE}
-\field{10}{}{n\_samples}{BIGINT}
-\field{11}{}{details}{JSON}
+\field{8}{}{unit\_source}{VARCHAR(32)}
+\field{9}{}{unit\_confidence}{VARCHAR(16)}
+\field{10}{}{unit\_reference}{TEXT}
+\field{11}{}{gain}{DOUBLE}
+\field{12}{}{offset}{DOUBLE}
+\field{13}{}{n\_samples}{BIGINT}
+\field{14}{}{details}{JSON}
 \end{scope}
-\begin{scope}[shift={(430,183)}]
+\begin{scope}[shift={(430,204)}]
 \entity{signal\_block}{6}{teal}
 \field{1}{PK, FK}{recording\_id}{INT}
 \field{2}{PK, FK}{ordinal}{INT}
@@ -169,10 +172,10 @@
 \draw[rel] (215,370)--(201,370)--(201,230)--(176,230);
 \draw[rel] (176,424)--(195,424)--(195,541)--(304,541)--(304,532);
 \draw[muted,line width=.9pt,rounded corners=3pt] (430,26)--(405,26)--(405,334);
-\draw[rel] (518,183)--(518,152);
+\draw[rel] (518,204)--(518,188);
 \draw[rel] (645,32)--(606,32);
 \draw[rel] (733,68)--(733,120);
-\draw[muted,line width=.9pt,rounded corners=3pt] (645,146)--(626,146)--(626,291)--(417,291)--(417,334)--(405,334);
+\draw[muted,line width=.9pt,rounded corners=3pt] (645,146)--(626,146)--(626,320)--(417,320)--(417,334)--(405,334);
 \draw[rel] (430,369)--(417,369)--(417,334)--(391,334);
 \draw[rel] (518,447)--(518,476);
 \begin{scope}[shift={(645,310)}]

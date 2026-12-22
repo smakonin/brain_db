@@ -143,7 +143,7 @@ def write(conn, dataset, release, rec, digest, key, policy):
             reference=rec.reference,
             filters=rec.filters,
             details=rec.details,
-            reader_version="1.0",
+            reader_version="1.1",
         )
     ).inserted_primary_key[0]
     channels = []
@@ -163,6 +163,9 @@ def write(conn, dataset, release, rec, digest, key, policy):
                 channel_type=c.kind,
                 fs_hz=float(c.hz),
                 unit=c.unit,
+                unit_source=c.unit_source,
+                unit_confidence=c.unit_confidence,
+                unit_reference=c.unit_reference,
                 gain=float(c.gain),
                 offset=float(c.offset),
                 details=c.details,

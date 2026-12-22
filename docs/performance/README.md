@@ -33,7 +33,9 @@ Recording hours measure signal duration. Load time measures import time rounded 
 
 **Ch.** counts channels per recording, including auxiliary channels. **Hz** lists the distinct sampling frequencies stored for those channels. A slash separates individual rates. The [sampling frequency query](select/rates.sql) reads channel metadata for each release.
 
-Each [dataset profile](select/profiles/benchmarks.pdf) shows sampling rates and measurement units by channel. The [channel CSV](select/channel_rates.csv) preserves the raw unit strings, source and mapped labels, calibration notes and counts from the [channel metadata query](select/channel_rates.sql). The same label can occur at different rates or with different unit metadata across recordings.
+Each [dataset profile](select/profiles/benchmarks.pdf) shows sampling rates, units and confidence by channel. The [channel CSV](select/channel_rates.csv) includes native labels, unit sources, confidence, references, calibration notes and counts from the [channel metadata query](select/channel_rates.sql). Timing and allocation figures describe the original imports before the metadata upgrade.
+
+**Verified** means the file, decoder or documentation establishes the scale. **Inferred** flags the OpenBMI loader’s µV assumption and the DEAP manual’s Ω label for GSR in the mirrored subset. **Unknown** means the physical scale is unresolved. A reference may document what was checked even when it gives no unit.
 
 **Units** describe calibrated values. The profiles display `uV` as µV and `DegC` as °C. V means volts and fT means femtotesla. **Unspecified** means the database has no unit for that channel. **Uncalibrated** marks CHB-MIT separators with no valid calibration. Sleep-EDF’s `ID+M-E` identifies a marker code. A blank unit in the CSV does not establish that a signal is dimensionless.
 

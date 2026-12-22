@@ -80,6 +80,12 @@ recording = table(
     C("details", sa.JSON),
     required("reader_version", S(16)),
 )
+UNIT_CHECK = (
+    "unit_confidence IN ('verified','inferred','unknown') AND "
+    "length(trim(unit_source)) > 0 AND "
+    "(unit_confidence = 'unknown' OR (unit IS NOT NULL AND length(trim(unit)) > 0 "
+    "AND unit_source <> 'unknown'))"
+)
 channel = table(
     "channel",
     fk(recording, True),
@@ -89,11 +95,15 @@ channel = table(
     required("channel_type", S(32)),
     required("fs_hz", F),
     C("unit", S(64)),
+    C("unit_source", S(32), nullable=False, server_default="unknown"),
+    C("unit_confidence", S(16), nullable=False, server_default="unknown"),
+    C("unit_reference", sa.Text),
     required("gain", F),
     C("offset", F, nullable=False, quote=True),
     C("n_samples", sa.BigInteger),
     C("details", sa.JSON),
     sa.CheckConstraint("fs_hz > 0 AND ordinal >= 0"),
+    sa.CheckConstraint(UNIT_CHECK, name="ck_channel_unit"),
 )
 electrode = table(
     "electrode",

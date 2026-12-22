@@ -6,6 +6,8 @@ These signatures and docstrings are generated from the installed package source.
 
 ::: brain_db.Window
 
+::: brain_db.UnitProvenance
+
 ::: brain_db.Epoch
 
 ::: brain_db.Epochs

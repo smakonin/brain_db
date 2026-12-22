@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "brain-db"
-version = "0.1.1"
+version = "0.2.0"
 license = {text = "MIT"}
 description = "Query multichannel recordings and build labelled machine-learning datasets"
 requires-python = ">=3.11"

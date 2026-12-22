@@ -14,6 +14,16 @@ from brain_import import schema as db
 
 
 @dataclass(frozen=True)
+class UnitProvenance:
+    """Native unit and its evidence before any requested output conversion."""
+
+    unit: str | None
+    unit_source: str
+    unit_confidence: str
+    unit_reference: str | None
+
+
+@dataclass(frozen=True)
 class Window:
     """A channels × samples array and its time and channel coordinates."""
 
@@ -23,6 +33,7 @@ class Window:
     units: tuple
     recording_id: int
     start: float
+    unit_provenance: tuple[UnitProvenance, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -51,6 +62,7 @@ class Epochs:
         self.channels = first.channels
         self.fs = first.fs
         self.units = first.units
+        self.unit_provenance = tuple(e.window.unit_provenance for e in self.rows)
         for e in self.rows:
             w = e.window
             if (w.channels, w.fs, w.units, w.data.shape) != (
@@ -171,6 +183,7 @@ class BrainDB:
 
     def __init__(self, url=None):
         self.owns_engine = not isinstance(url, sa.engine.Engine)
+        self._channel_columns = None
         self.engine = (
             sa.create_engine(
                 url or os.environ["BRAIN_DATABASE_URL"], hide_parameters=True
@@ -206,6 +219,9 @@ class BrainDB:
                         [(0, x)], [Event(1, "L", "left"), Event(4, "R", "right")],
                         origin="synthetic",
                     )
+                    for ch in rec.channels:
+                        ch.unit_source, ch.unit_confidence = "synthetic", "verified"
+                        ch.unit_reference = "BrainDB.demo"
                     write(conn, "DEMO", "1", rec, hashlib.sha256(x.tobytes()).hexdigest(),
                           key, {"access_tier": "demo"})
         except Exception:
@@ -300,10 +316,22 @@ class BrainDB:
         return self._rows(q.order_by(r.recording_id))
 
     def channels(self, rid):
-        """Return source order, names, type, sample count, physical units and calibration."""
+        """Return ordered channel dictionaries with native unit, evidence and calibration.
+
+        unit_source identifies the evidence, unit_confidence is verified, inferred
+        or unknown, and unit_reference contains a citation or file field when available.
+        Reopen the client after migrating an older database.
+        """
         c = db.channel.c
+        if self._channel_columns is None:
+            names = {col["name"] for col in sa.inspect(self.engine).get_columns("channel")}
+            defaults = {"unit_source": "unknown", "unit_confidence": "unknown", "unit_reference": None}
+            self._channel_columns = [
+                col if col.name in names else sa.literal(defaults[col.name]).label(col.name)
+                for col in c
+            ]
         return self._rows(
-            sa.select(db.channel).where(c.recording_id == rid).order_by(c.ordinal)
+            sa.select(*self._channel_columns).where(c.recording_id == rid).order_by(c.ordinal)
         )
 
     def events(self, rid, labels=None):
@@ -323,6 +351,8 @@ class BrainDB:
 
         Channels are ordered mapped names or zero-based integers. Request fs
         when mixing rates. Without unit, calibrated native units are returned.
+        An explicit unit requires verified native units. Window.unit_provenance
+        retains the original evidence in the requested channel order.
         """
         return self._window(rid, self.channels(rid), channels, start, stop, fs, unit)
 
@@ -341,6 +371,13 @@ class BrainDB:
             selected.append(matches[0])
         if len({c["ordinal"] for c in selected}) != len(selected):
             raise ValueError("Repeated channel")
+        if unit is not None:
+            for c in selected:
+                if c["unit_confidence"] != "verified":
+                    raise ValueError(
+                        f"Cannot convert {c['mapped_label']}: {c['unit_confidence']} native unit. "
+                        "Use unit=None to inspect native values."
+                    )
         rates = {c["fs_hz"] for c in selected}
         if fs is None and len(rates) > 1:
             raise ValueError("Mixed sample rates require fs")
@@ -358,6 +395,8 @@ class BrainDB:
             tuple(unit or c["unit"] for c in selected),
             rid,
             start,
+            tuple(UnitProvenance(c["unit"], c["unit_source"], c["unit_confidence"],
+                                 c["unit_reference"]) for c in selected),
         )
 
     def iter_epochs(

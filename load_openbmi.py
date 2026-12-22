@@ -2,9 +2,11 @@ import numpy as np
 from scipy.io import loadmat
 
 from brain_import.cli import main
+from brain_import.units import with_units
 from brain_import.model import Event, Recording, matrix, named
 
 
+@with_units("OpenBMI")
 def read(path):
     session, subject, _, task = path.stem.split("_")
     d = loadmat(path, simplify_cells=True)

@@ -24,6 +24,9 @@ def ingest(
             "Legacy layout detected. Select an empty schema for this import."
         )
     store.db.schema.create_all(engine)
+    columns = {c["name"] for c in sa.inspect(engine).get_columns("channel")}
+    if not {"unit_source", "unit_confidence", "unit_reference"} <= columns:
+        raise ValueError("Run migrate_units.py as a schema administrator before importing.")
     metrics = Metrics(engine, analyze)
     stats = dict(recordings=0, skipped=0, events=0, values=0,
                  compressed_signal_bytes=0, uncompressed_signal_bytes=0)

@@ -1,6 +1,8 @@
+from .units import with_units
 from .model import Event, Recording, named
 
 
+@with_units("GDF")
 def read_gdf(path, eeg_labels, reference):
     import mne
 

@@ -88,6 +88,20 @@ For an existing checkout use the current checkout directly if its owner is the a
 
 ## 2. Install the schema once
 
+### Existing 14-table installation
+
+For a database that already has `recording` and `channel`, back up the channel metadata, pause imports and use the updated checkout with the Python dependencies from step 3. Set `BRAIN_DATABASE_URL` privately for a database administrator with SELECT, ALTER and UPDATE privileges. Review the database name, DDL and row counts before applying the upgrade.
+
+```bash
+python migrate_units.py
+python migrate_units.py --apply
+python migrate_units.py
+```
+
+The final preview should report zero pending rows. MariaDB commits the schema change separately. Repeating the command resumes the metadata update and preserves previously reviewed rows. It recognizes the original public releases, DREAMER 1.0.2 and the approved DEAP mirror imported by reader 1.0. Other releases keep unknown provenance until reviewed. The migration leaves signal blocks, gains and offsets untouched. Restore the normal account and reopen clients before resuming work. Skip the fresh installation below.
+
+### Fresh installation
+
 **Use a new empty database.** An older installation with an eeg table and 18 node columns cannot be upgraded by applying this SQL on top. Keep any existing service intact. Choose a fresh schema name and adjust both grants and the connection URL if brain_db is already taken. Do not continue if CREATE DATABASE fails.
 
 ```bash
@@ -291,7 +305,8 @@ JOIN channel c USING (recording_id)
 GROUP BY d.acronym, dr.version ORDER BY d.acronym;
 
 SELECT r.recording_id, c.ordinal, c.source_label, c.mapped_label,
-       c.channel_type, c.fs_hz, c.unit, c.gain, c.n_samples
+       c.channel_type, c.fs_hz, c.unit, c.unit_source, c.unit_confidence,
+       c.unit_reference, c.gain, c.n_samples
 FROM recording r JOIN channel c USING (recording_id)
 WHERE c.mapped_label IN ('C3','Cz','C4')
 ORDER BY r.recording_id, c.ordinal LIMIT 30;
@@ -321,7 +336,20 @@ with engine.connect() as conn:
         print(len(samples), samples[:3])
 ```
 
-The native channel is stored as typed, zlib-compressed binary blocks. Physical values equal stored values times gain plus offset. A NULL unit means the reader has no validated unit. The GDF reader stores MNE-decoded physical volts. No reader applies a common channel subset. The database does not imply that different montages or tasks are interchangeable.
+The native channel is stored as typed, zlib-compressed binary blocks. Calibrated values equal stored values times gain plus offset. No reader applies a common channel subset. The database does not imply that different montages or tasks are interchangeable.
+
+### Channel unit provenance
+
+| Field | Meaning |
+| --- | --- |
+| `unit` | Native label after calibration. NULL means unspecified. A marker code can also occupy this field. |
+| `unit_source` | Origin of the label, such as `file_header`, `documentation`, `decoder`, `loader` or `unknown`. |
+| `unit_confidence` | `verified` for direct evidence, `inferred` for a plausible label, or `unknown` for an unresolved scale. |
+| `unit_reference` | File field or reference URL. For unknown units this identifies material consulted, when available. |
+
+Verification concerns the declared scale of the exported values. It does not certify sensor accuracy. BCI IV-3 declares fT in `Info.MEGChannelsSpec`. GDF signals decoded by MNE are in volts. OpenBMI’s µV label is a loader assumption. For the DEAP subset, the original manual identifies channel 37 as skin resistance in ohms. The mirrored export lacks calibration metadata, so the label is inferred. BCI IV-4 and DREAMER remain unspecified.
+
+Custom readers should supply these attributes on each `Channel`. Missing provenance defaults to unknown. With the Python library, use `unit=None` for native values. An explicit target unit requires verified evidence for every selected channel, including when the requested label matches the native one.
 
 ## 8. Generate the performance table
 

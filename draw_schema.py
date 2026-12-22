@@ -16,7 +16,7 @@ layout = {
     "subject": (215, 204, "ink"),
     "recording": (215, 308, "ink"),
     "channel": (430, 0, "teal"),
-    "signal_block": (430, 183, "teal"),
+    "signal_block": (430, 204, "teal"),
     "annotation": (430, 343, "gold"),
     "action": (430, 476, "gold"),
     "channel_electrode": (645, 0, "teal"),
