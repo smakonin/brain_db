@@ -1,8 +1,10 @@
 """Generate only explicitly approved static documentation inputs."""
 import csv
+from html import escape
 from pathlib import Path
 import re
 import shutil
+from textwrap import indent
 
 root=Path(__file__).resolve().parent
 guide=root/"guide"
@@ -73,7 +75,6 @@ followSection();
 
 
 def details(title, content):
-    from textwrap import indent
     return f'??? info "{title}"\n\n' + indent(content.strip(), "    ")
 
 
@@ -85,7 +86,8 @@ for folder in ("select", "select/preview"):
     for filename in select_files:
         shutil.copyfile(report_dir / folder / filename, guide / folder / filename)
 for filename in ("imports.csv", "passes.csv", "report.pdf", "report.tex",
-                 "datasets.tex", "queries.tex", "storage.sql", "recordings.sql", "rates.sql"):
+                 "datasets.tex", "queries.tex", "storage.sql", "recordings.sql", "rates.sql",
+                 "channel_rates.csv", "channel_rates.sql"):
     shutil.copyfile(select / filename, guide / "select" / filename)
 page("select/preview/index", (select / "preview/README.md").read_text())
 page("licence","# Software and data rights\n\nThe following MIT licence applies to the software and original documentation. Obtain recordings under each provider’s separate terms.\n\n"+(root/"LICENSE").read_text())
@@ -132,6 +134,8 @@ for name in ["brain_db_erd.pdf","brain_db_erd.png","brain_db_erd.tex","performan
 profiles = select / "profiles"
 with (select / "imports.csv").open(newline="") as stream:
     imports = list(csv.DictReader(stream))
+with (select / "channel_rates.csv").open(newline="") as stream:
+    channel_rates = list(csv.DictReader(stream))
 if sorted(r["dataset"] for r in imports) != sorted(names):
     raise ValueError("The profile inventory differs from the dataset list")
 dest = guide / "benchmarks"
@@ -145,6 +149,30 @@ intro = summary.split("[Two-page report", 1)[0].strip()
 dataset_table, notes = section.split("<!-- /datasets -->", 1)
 dataset_table = report_table(dataset_table + "<!-- /datasets -->", "datasets")
 storage, notes = notes.split("[Per-dataset measurements]", 1)[0].split("**Load time**", 1)
+storage = storage.replace("](select/profiles/benchmarks.pdf)", "](#dataset-profiles)")
+
+
+def channel_details(row):
+    groups = {}
+    for channel in channel_rates:
+        if channel["dataset"] == row["dataset"] and channel["release"] == row["release"]:
+            key = channel["fs_hz"], channel["channel_type"]
+            groups.setdefault(key, []).append(channel)
+    if not groups:
+        if row["scope"] != "not loaded":
+            raise ValueError(f"Missing channel rates for {row['dataset']}")
+        return ("The loader expects 200 Hz for all 62 EEG channels. No rates measured."
+                if row["dataset"] == "SEED" else "No rates measured. The loader reads each EDF channel’s frequency.")
+    lines = []
+    for (hz, kind), group in groups.items():
+        counts = {int(c["recordings"]) for c in group}
+        scope = f" · {next(iter(counts)):,} recordings" if len(counts) == 1 else ""
+        labels = ", ".join(escape(c["source_label"]) for c in group)
+        # Keep literal source labels such as CHB-MIT's "-" out of Markdown syntax.
+        lines.append(f"<strong>{escape(hz)} Hz · {escape(kind)}{scope}</strong><br>{labels}")
+    return details("Channel labels by sampling rate", "\n\n".join(lines))
+
+
 gallery = []
 for row in imports:
     name = row["dataset"]
@@ -154,9 +182,10 @@ for row in imports:
         title += " (subset)"
     dataset_table = dataset_table.replace(f"| {title} |", f"| [{title}](#{anchor}) |")
     alt = f"{name}, {row['scope']}, {int(row['recordings']):,} recordings"
-    image = f"benchmarks/{name}.png"
+    image = f"benchmarks/{name}.png?v=2"
     gallery.append(f'-   **{title}**{{ #{anchor} }}\n\n'
-                   f'    [![{alt}]({image}){{ loading=lazy width=1530 height=1170 }}]({image})')
+                   f'    [![{alt}]({image}){{ loading=lazy width=1530 height=1170 }}]({image})\n\n'
+                   + indent(channel_details(row), "    "))
 
 queries = report_table((select / "README.md").read_text(), "queries")
 queries = queries.replace("](latency.svg)", "](select/latency.svg)").replace(
@@ -200,7 +229,7 @@ page("benchmarks", "\n\n".join([
     "to jump to its profile. For query timings across the entire database, "
     "see [Database performance](performance.md#query-performance).",
     "[Dataset CSV](select/imports.csv){ .md-button .md-button--primary } "
-    "[All 15 profiles (PDF)](benchmarks/benchmarks.pdf){ .md-button } "
+    "[All 15 profiles (PDF)](benchmarks/benchmarks.pdf?v=2){ .md-button } "
     "[Overview image](benchmarks/overview.png){ .md-button }",
     "## Dataset imports", dataset_table.strip(),
     storage.strip(),
@@ -208,7 +237,8 @@ page("benchmarks", "\n\n".join([
     "[Import passes](select/passes.csv) · [LaTeX table](select/datasets.tex) · "
     "[Two-page report (PDF)](select/report.pdf)",
     "## Dataset profiles",
-    "Choose a name in the table to expand its profile here. Select the image for the full-size version.",
+    "Select a dataset in the table to enlarge its profile. Open **Channel labels by sampling rate** "
+    "to see source labels grouped by frequency and channel type. Counts refer to recordings containing each label.",
     '<div class="grid cards profile-gallery" markdown>', "\n\n".join(gallery), "</div>",
     "## Reproduce the import benchmarks", setup.strip(),
     "[Rebuild the report and profiles](performance.md#reproduce-the-measurements)",

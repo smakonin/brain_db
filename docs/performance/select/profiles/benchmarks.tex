@@ -9,7 +9,8 @@
 \setlength{\parindent}{0pt}
 \newcommand{\heading}[2]{{\color{teal}\bfseries brain\_db \quad / \quad DATASET IMPORTS \hfill #1}\par
   \vspace{7pt}{\color{navy}\fontsize{20}{23}\selectfont\bfseries #2\par}\vspace{8pt}}
-\newcommand{\topic}[1]{\par\vspace{10pt}{\color{teal}\bfseries #1}\par\vspace{2pt}}
+\newcommand{\topic}[1]{\par\vspace{7pt}{\color{teal}\bfseries #1}\par\vspace{2pt}}
+\newcommand{\rate}[2]{\par\noindent\hangindent=58pt\makebox[58pt][l]{\bfseries #1}#2\par}
 \newcommand{\stat}[3][.195]{\begin{minipage}[t]{#1\linewidth}\centering
   {\fontsize{15}{18}\selectfont\bfseries #2\par}{\small #3\par}\end{minipage}}
 \begin{document}
@@ -50,6 +51,8 @@ OpenBMI & MAT & 54 & 1,944 & 62--66 & 1000 & 252.51 & 11h26 & 153,046 & 2.98× &
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
 \stat{3,089.02}{DB growth (MiB)}\hfill\stat{3,326.80}{Uncompressed (MiB)}\hfill\stat{2,331.13}{Compressed (MiB)}\hfill\stat{1.43×}{Compression ratio}\hfill\stat{29.93\%}{Storage savings}
 \end{minipage}}\endgroup\par
+\topic{Sampling frequency by channel}
+\rate{1,000 Hz}{All 59 EEG channels in both human and synthetic recordings.}
 \topic{Import scope}
 14 primary files, 1,744,202,722 channel samples and 1,400 annotations. The 106,967 signal blocks contain 3,488,405,444 bytes before compression and 2,444,371,967 bytes after compression.
 \topic{Recording structure}
@@ -63,6 +66,8 @@ Four human participants contributed eight recordings. Recording hours and storag
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
 \stat{797.27}{DB growth (MiB)}\hfill\stat{2,297.72}{Uncompressed (MiB)}\hfill\stat{720.45}{Compressed (MiB)}\hfill\stat{3.19×}{Compression ratio}\hfill\stat{68.64\%}{Storage savings}
 \end{minipage}}\endgroup\par
+\topic{Sampling frequency by channel}
+\rate{250 Hz}{All 22 EEG channels and the left, central and right EOG channels.}
 \topic{Import scope}
 18 primary files, 301,166,500 channel samples and 11,068 annotations. The 9,375 signal blocks contain 2,409,332,000 bytes before compression and 755,448,806 bytes after compression.
 \topic{Recording structure}
@@ -76,6 +81,8 @@ The reader maps 22 EEG positions, retains three eye-movement channels and distin
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
 \stat{426.88}{DB growth (MiB)}\hfill\stat{1,082.50}{Uncompressed (MiB)}\hfill\stat{406.43}{Compressed (MiB)}\hfill\stat{2.66×}{Compression ratio}\hfill\stat{62.45\%}{Storage savings}
 \end{minipage}}\endgroup\par
+\topic{Sampling frequency by channel}
+\rate{250 Hz}{Bipolar EEG channels C3, Cz and C4 and all three EOG channels.}
 \topic{Import scope}
 45 primary files, 141,885,360 channel samples and 19,093 annotations. The 4,506 signal blocks contain 1,135,082,880 bytes before compression and 426,169,394 bytes after compression.
 \topic{Recording structure}
@@ -89,6 +96,8 @@ The three bipolar EEG channels measure the sensorimotor region. Three EOG channe
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
 \stat{72.00}{DB growth (MiB)}\hfill\stat{14.25}{Uncompressed (MiB)}\hfill\stat{13.84}{Compressed (MiB)}\hfill\stat{1.03×}{Compression ratio}\hfill\stat{2.92\%}{Storage savings}
 \end{minipage}}\endgroup\par
+\topic{Sampling frequency by channel}
+\rate{400 Hz}{All 10 MEG channels in every trial.}
 \topic{Import scope}
 2 primary files, 1,868,000 channel samples and 467 annotations. The 4,670 signal blocks contain 14,944,000 bytes before compression and 14,507,584 bytes after compression.
 \topic{Recording structure}
@@ -102,6 +111,8 @@ Each trial is a separate recording. Training trials carry movement directions. T
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
 \stat{288.02}{DB growth (MiB)}\hfill\stat{371.55}{Uncompressed (MiB)}\hfill\stat{202.63}{Compressed (MiB)}\hfill\stat{1.83×}{Compression ratio}\hfill\stat{45.46\%}{Storage savings}
 \end{minipage}}\endgroup\par
+\topic{Sampling frequency by channel}
+\rate{1,000 Hz}{All ECoG channels in training and test recordings, plus five finger flexion channels during training.}
 \topic{Import scope}
 3 primary files, 110,400,000 channel samples and 0 annotations. The 3,675 signal blocks contain 389,600,000 bytes before compression and 212,475,707 bytes after compression.
 \topic{Recording structure}
@@ -115,6 +126,9 @@ A training recording includes five additional glove signals. The electrode order
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
 \stat{2,905.09}{DB growth (MiB)}\hfill\stat{6,790.38}{Uncompressed (MiB)}\hfill\stat{2,467.91}{Compressed (MiB)}\hfill\stat{2.75×}{Compression ratio}\hfill\stat{63.66\%}{Storage savings}
 \end{minipage}}\endgroup\par
+\topic{Sampling frequency by channel}
+\rate{128 Hz}{All 64 EEG channels in 36 recordings.}
+\rate{160 Hz}{All 64 EEG channels in 1,490 recordings.}
 \topic{Import scope}
 1,526 primary files, 1,780,056,064 channel samples and 39,569 annotations. The 97,664 signal blocks contain 7,120,224,256 bytes before compression and 2,587,791,052 bytes after compression.
 \topic{Recording structure}
@@ -128,6 +142,8 @@ The first pass loaded one recording. The second loaded 1,525 more and skipped th
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
 \stat{37,426.48}{DB growth (MiB)}\hfill\stat{87,265.48}{Uncompressed (MiB)}\hfill\stat{31,841.66}{Compressed (MiB)}\hfill\stat{2.74×}{Compression ratio}\hfill\stat{63.51\%}{Storage savings}
 \end{minipage}}\endgroup\par
+\topic{Sampling frequency by channel}
+\rate{256 Hz}{All recorded channels, including EEG, ECG, VNS and any separator channels.}
 \topic{Import scope}
 686 primary files, 22,876,123,136 channel samples and 198 annotations. The 712,477 signal blocks contain 91,504,492,544 bytes before compression and 33,388,403,174 bytes after compression.
 \topic{Recording structure}
@@ -141,6 +157,8 @@ The seizure summary provides interval boundaries. The channel ordinal distinguis
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
 \stat{993.52}{DB growth (MiB)}\hfill\stat{1,181.25}{Uncompressed (MiB)}\hfill\stat{1,048.89}{Compressed (MiB)}\hfill\stat{1.13×}{Compression ratio}\hfill\stat{11.21\%}{Storage savings}
 \end{minipage}}\endgroup\par
+\topic{Sampling frequency by channel}
+\rate{128 Hz}{All 32 EEG, two EOG and two EMG channels, plus skin conductance, respiration, plethysmography and temperature.}
 \topic{Import scope}
 12 primary files, 154,828,800 channel samples and 480 annotations. The 19,200 signal blocks contain 1,238,630,400 bytes before compression and 1,099,837,903 bytes after compression.
 \topic{Recording structure}
@@ -154,6 +172,8 @@ This restricted subset covers 12 of 32 participants and 40 trials per participan
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
 \stat{—}{DB growth (MiB)}\hfill\stat{—}{Uncompressed (MiB)}\hfill\stat{—}{Compressed (MiB)}\hfill\stat{—}{Compression ratio}\hfill\stat{—}{Storage savings}
 \end{minipage}}\endgroup\par
+\topic{Sampling frequency by channel}
+The loader expects 200 Hz for all 62 EEG channels. No recordings have been measured.
 \topic{Import scope}
 No recordings were loaded. Timing and storage measurements are unavailable.
 \topic{Recording structure}
@@ -167,6 +187,11 @@ Use the original preprocessed trial matrices and the accompanying label file. Se
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
 \stat{9,388.08}{DB growth (MiB)}\hfill\stat{16,620.44}{Uncompressed (MiB)}\hfill\stat{6,742.00}{Compressed (MiB)}\hfill\stat{2.47×}{Compression ratio}\hfill\stat{59.44\%}{Storage savings}
 \end{minipage}}\endgroup\par
+\topic{Sampling frequency by channel}
+\rate{1 Hz}{EMG submental, Event marker, Resp oro-nasal, Temp rectal (153 recordings).}
+\rate{10 Hz}{Marker (44 recordings).}
+\rate{100 Hz}{EEG Fpz-Cz, EEG Pz-Oz, EOG horizontal (197 recordings).}
+\rate{100 Hz}{EMG submental (44 recordings).}
 \topic{Import scope}
 197 primary files, 4,356,948,980 channel samples and 28,452 annotations. The 133,619 signal blocks contain 17,427,795,920 bytes before compression and 7,069,501,295 bytes after compression.
 \topic{Recording structure}
@@ -180,6 +205,8 @@ The first pass loaded 71 recordings in approximately 19 min 53 s. Its allocation
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
 \stat{—}{DB growth (MiB)}\hfill\stat{—}{Uncompressed (MiB)}\hfill\stat{—}{Compressed (MiB)}\hfill\stat{—}{Compression ratio}\hfill\stat{—}{Storage savings}
 \end{minipage}}\endgroup\par
+\topic{Sampling frequency by channel}
+No recordings have been measured. The loader reads each channel’s rate from the EDF header.
 \topic{Import scope}
 No recordings were loaded. Timing and storage measurements are unavailable.
 \topic{Recording structure}
@@ -193,6 +220,8 @@ The reader handles the waveform tree. Clinical narratives are excluded. Check re
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
 \stat{11,209.03}{DB growth (MiB)}\hfill\stat{26,206.14}{Uncompressed (MiB)}\hfill\stat{11,623.70}{Compressed (MiB)}\hfill\stat{2.25×}{Compression ratio}\hfill\stat{55.65\%}{Storage savings}
 \end{minipage}}\endgroup\par
+\topic{Sampling frequency by channel}
+\rate{500 Hz}{All 128 EEG, two EOG and three EMG channels.}
 \topic{Import scope}
 28 primary files, 6,869,782,500 channel samples and 13,484 annotations. The 211,337 signal blocks contain 27,479,130,000 bytes before compression and 12,188,333,151 bytes after compression.
 \topic{Recording structure}
@@ -206,10 +235,13 @@ Training and test partitions are preserved. The import includes the auxiliary ey
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
 \stat{3.05}{DB growth (MiB)}\hfill\stat{1,625.95}{Uncompressed (MiB)}\hfill\stat{428.59}{Compressed (MiB)}\hfill\stat{3.79×}{Compression ratio}\hfill\stat{73.64\%}{Storage savings}
 \end{minipage}}\endgroup\par
+\topic{Sampling frequency by channel}
+\rate{128 Hz}{14 EEG channels (AF3, F7, F3, FC5, T7, P7, O1, O2, P8, T8, FC6, F4, F8, AF4).}
+\rate{256 Hz}{2 ECG channels (ECG1, ECG2).}
 \topic{Import scope}
 1 primary file, 255,739,392 channel samples and 828 annotations. The 15,502 signal blocks contain 1,704,929,280 bytes before compression and 449,409,297 bytes after compression.
 \topic{Recording structure}
-The restricted release includes 23 participants and 18 trials each. Each trial has a baseline and a stimulus recording. The reader retains 14 EEG channels at 128 Hz and two ECG channels at 256 Hz. Stimulus annotations carry ratings of valence, arousal and dominance.
+The restricted release includes 23 participants and 18 trials each. Each trial has a baseline and a stimulus recording. Stimulus annotations carry ratings of valence, arousal and dominance.
 \vfill{\small\color{teal}\hrule}\vspace{6pt}
 \small Channels are counted per recording. Load time (hh:mm:ss) excludes downloads. DB growth estimates the change in shared data and index allocation during import. The ratio divides uncompressed signal bytes by compressed signal bytes. One MiB is 1,048,576 bytes.\par
 \clearpage\normalsize\heading{14 / 15}{Temple University Hospital Seizure Detection}
@@ -219,6 +251,8 @@ The restricted release includes 23 participants and 18 trials each. Each trial h
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
 \stat{—}{DB growth (MiB)}\hfill\stat{—}{Uncompressed (MiB)}\hfill\stat{—}{Compressed (MiB)}\hfill\stat{—}{Compression ratio}\hfill\stat{—}{Storage savings}
 \end{minipage}}\endgroup\par
+\topic{Sampling frequency by channel}
+No recordings have been measured. The loader reads each channel’s rate from the EDF header.
 \topic{Import scope}
 No recordings were loaded. Timing and storage measurements are unavailable.
 \topic{Recording structure}
@@ -232,6 +266,8 @@ The event table keeps binary and multiclass seizure layers separate. Check for o
 \par\vspace{7pt}{\color{teal}\hrule}\vspace{7pt}
 \stat{165,120.67}{DB growth (MiB)}\hfill\stat{455,367.39}{Uncompressed (MiB)}\hfill\stat{153,045.62}{Compressed (MiB)}\hfill\stat{2.98×}{Compression ratio}\hfill\stat{66.39\%}{Storage savings}
 \end{minipage}}\endgroup\par
+\topic{Sampling frequency by channel}
+\rate{1,000 Hz}{All 62 EEG channels in every recording, plus EMG1–EMG4 in 648 recordings.}
 \topic{Import scope}
 324 primary files, 59,685,914,160 channel samples and 491,616 annotations. The 1,856,838 signal blocks contain 477,487,313,280 bytes before compression and 160,479,965,559 bytes after compression.
 \topic{Recording structure}

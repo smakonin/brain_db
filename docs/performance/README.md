@@ -33,6 +33,8 @@ Recording hours measure signal duration. Load time measures import time rounded 
 
 **Ch.** counts channels per recording, including auxiliary channels. **Hz** lists the distinct sampling frequencies stored for those channels. A slash separates individual rates. The [sampling frequency query](select/rates.sql) reads channel metadata for each release.
 
+Each [dataset profile](select/profiles/benchmarks.pdf) shows which channels use each rate. The [channel CSV](select/channel_rates.csv) lists source and mapped labels, sampling rates and recording counts from the [channel frequency query](select/channel_rates.sql). A label may appear more than once in a recording or at different rates across recordings.
+
 - **EEGMMI** has 36 recordings at 128 Hz and 1,490 at 160 Hz.
 - **DREAMER** has EEG at 128 Hz and ECG at 256 Hz.
 - **Sleep-EDF** has EEG at 100 Hz. Auxiliary channels also use 1 Hz and 10 Hz.
