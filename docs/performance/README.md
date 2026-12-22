@@ -10,32 +10,34 @@ Recording hours measure signal duration. Load time measures import time rounded 
 
 <!-- datasets -->
 
-| Dataset | Subjects | Recordings | Channels | Recording hours | Load time | Compressed (MiB) | Compression ratio | Storage savings |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| BCI IV-1 | 4 | 14 | 59 | 8.21 | 00h33 | 2,331.13 | 1.43× | 29.9% |
-| BCI IV-2a | 9 | 18 | 25 | 13.39 | 00h12 | 720.45 | 3.19× | 68.6% |
-| BCI IV-2b | 9 | 45 | 6 | 26.28 | 00h24 | 406.43 | 2.66× | 62.5% |
-| BCI IV-3 | 2 | 467 | 10 | 0.13 | 00h05 | 13.84 | 1.03× | 2.9% |
-| BCI IV-4 | 3 | 6 | 48–69 | 0.50 | 00h03 | 202.63 | 1.83× | 45.5% |
-| EEGMMI | 109 | 1,526 | 64 | 48.53 | 00h41 | 2,467.91 | 2.75× | 63.7% |
-| CHB-MIT | 23 | 686 | 22–38 | 982.94 | 03h06 | 31,841.66 | 2.74× | 63.5% |
-| DEAP (subset) | 12 | 480 | 40 | 8.40 | 00h23 | 1,048.89 | 1.13× | 11.2% |
-| SEED | 0 | 0 | — | — | — | — | — | — |
-| Sleep-EDF | 100 | 197 | 5–7 | 3,849.04 | 00h48† | 6,742.00 | 2.47× | 59.4% |
-| TUEG | 0 | 0 | — | — | — | — | — | — |
-| HGD | 14 | 28 | 133 | 28.70 | 01h14 | 11,623.70 | 2.25× | 55.6% |
-| DREAMER | 23 | 828 | 16 | 30.83 | 00h06 | 428.59 | 3.79× | 73.6% |
-| TUSZ | 0 | 0 | — | — | — | — | — | — |
-| OpenBMI | 54 | 1,944 | 62–66 | 252.51 | 11h26 | 153,045.62 | 2.98× | 66.4% |
-| **Total** | **362** | **6,239** | **—** | **5,249.45** | **18h55†** | **210,872.86** | **2.86×** | **65.0%** |
+| Dataset | Format | Subj. | Rec. | Channels | Rec. Hours | Load time | Comp. (MiB) | Ratio | Storage savings |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| BCI IV-1 | ASCII | 4 | 14 | 59 | 8.21 | 00h33 | 2,331 | 1.43× | 29.9% |
+| BCI IV-2a | GDF | 9 | 18 | 25 | 13.39 | 00h12 | 720 | 3.19× | 68.6% |
+| BCI IV-2b | GDF | 9 | 45 | 6 | 26.28 | 00h24 | 406 | 2.66× | 62.5% |
+| BCI IV-3 | MAT | 2 | 467 | 10 | 0.13 | 00h05 | 14 | 1.03× | 2.9% |
+| BCI IV-4 | MAT | 3 | 6 | 48–69 | 0.50 | 00h03 | 203 | 1.83× | 45.5% |
+| EEGMMI | EDF+ | 109 | 1,526 | 64 | 48.53 | 00h41 | 2,468 | 2.75× | 63.7% |
+| CHB-MIT | EDF | 23 | 686 | 22–38 | 982.94 | 03h06 | 31,842 | 2.74× | 63.5% |
+| DEAP (subset) | DAT | 12 | 480 | 40 | 8.40 | 00h23 | 1,049 | 1.13× | 11.2% |
+| SEED | MAT | 0 | 0 | — | — | — | — | — | — |
+| Sleep-EDF | EDF | 100 | 197 | 5–7 | 3,849.04 | 00h48† | 6,742 | 2.47× | 59.4% |
+| TUEG | EDF | 0 | 0 | — | — | — | — | — | — |
+| HGD | EDF+ | 14 | 28 | 133 | 28.70 | 01h14 | 11,624 | 2.25× | 55.6% |
+| DREAMER | MAT | 23 | 828 | 16 | 30.83 | 00h06 | 429 | 3.79× | 73.6% |
+| TUSZ | EDF | 0 | 0 | — | — | — | — | — | — |
+| OpenBMI | MAT | 54 | 1,944 | 62–66 | 252.51 | 11h26 | 153,046 | 2.98× | 66.4% |
+| **Total** | **—** | **362** | **6,239** | **—** | **5,249.45** | **18h55†** | **210,873** | **2.86×** | **65.0%** |
 
 <!-- /datasets -->
 
-The **Subjects** column counts distinct human subject codes within each dataset. The total sums these counts. A person in more than one dataset may count more than once. BCI IV-1 has four human subjects and six synthetic recordings. The synthetic recordings count toward duration and storage.
+**Format** identifies the signal files used for the import. For SEED, TUEG and TUSZ, it shows the expected format because no recordings were loaded. ASCII means plain text (`.txt`), MAT means MATLAB (`.mat`) and DAT refers to the preprocessed DEAP subset (`.dat`). EEGMMI and HGD use EDF+ files with embedded annotations. Sleep-EDF pairs EDF signals with EDF+ sleep stages. TUSZ requires separate CSV or CSV_BI annotations.
 
-To calculate **recording hours**, divide each channel’s sample count by its sampling rate. Take the longest channel duration in each recording, add those durations and convert seconds to hours. Channel counts include auxiliary signals. The [recordings query](select/recordings.sql) returns subject counts and durations.
+**Subj.** counts distinct human subjects within each dataset. The total sums these counts. A person in more than one dataset may count more than once. **Rec.** counts recordings, including the six synthetic recordings in BCI IV-1 alongside eight recordings from four human subjects.
 
-The **Compressed** column reports the size of the stored signal blocks in MiB. **Compression ratio** divides the uncompressed signal bytes by the compressed bytes. **Storage savings** gives the percentage of the original signal space saved. A ratio of 2.00× corresponds to 50.0% savings. Totals use the combined byte and time measurements before rounding.
+**Rec. Hours** gives total recording hours, including synthetic recordings. Divide each channel’s sample count by its sampling rate, take the longest channel duration in each recording, add those durations and convert seconds to hours. Channel counts include auxiliary signals. The [recordings query](select/recordings.sql) returns subject counts and durations.
+
+**Comp. (MiB)** gives the compressed size of the stored signal blocks, rounded to the nearest whole MiB. **Ratio** is the compression ratio, calculated by dividing uncompressed signal bytes by compressed bytes. **Storage savings** gives the percentage of the original signal space saved. A ratio of 2.00× corresponds to 50.0% savings. Totals use the combined byte and time measurements before rounding.
 
 Individual profiles and the [dataset CSV](select/imports.csv) retain uncompressed signal size, estimated DB growth and more precise load times. The [storage query](select/storage.sql) reproduces the compression measurements.
 

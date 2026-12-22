@@ -43,7 +43,7 @@ def report_table(text, key):
         text = text.replace("<!-- queries -->",
                             "Select a heading to sort, then select it again to reverse the order.\n\n<!-- queries -->")
     text = text.replace(f"<!-- {key} -->", f'<div class="{css}" markdown="1">')
-    return text.replace(f"<!-- /{key} -->", '</div>\n\n<script src="../benchmark-sort.js?v=2" defer></script>')
+    return text.replace(f"<!-- /{key} -->", '</div>\n\n<script src="../benchmark-sort.js?v=3" defer></script>')
 
 
 def redirect_select():
@@ -195,7 +195,7 @@ redirect_select()
 page("benchmarks", "\n\n".join([
     "# Dataset benchmarks",
     moved_section("select-performance", "performance/#query-performance"),
-    "Compare subjects, recording hours, load times and compression across the 15 datasets. "
+    "Compare file formats, subjects, recording hours, load times and compression across the 15 datasets. "
     "Select a heading to sort, then select it again to reverse the order. Select a dataset name "
     "to jump to its profile. For query timings across the entire database, "
     "see [Database performance](performance.md#query-performance).",

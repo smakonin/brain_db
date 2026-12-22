@@ -1,23 +1,23 @@
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
 \toprule
-Dataset & Subjects & Recordings & Channels & \shortstack[r]{Recording\\hours} & \shortstack[r]{Load\\time} & \shortstack[r]{Compressed\\(MiB)} & \shortstack[r]{Compression\\ratio} & \shortstack[r]{Storage\\savings} \\
+Dataset & Format & Subj. & Rec. & Channels & \shortstack[r]{Rec.\\Hours} & \shortstack[r]{Load\\time} & \shortstack[r]{Comp.\\(MiB)} & Ratio & \shortstack[r]{Storage\\savings} \\
 \midrule
-BCI IV-1 & 4 & 14 & 59 & 8.21 & 00h33 & 2,331.13 & 1.43× & 29.9\% \\
-BCI IV-2a & 9 & 18 & 25 & 13.39 & 00h12 & 720.45 & 3.19× & 68.6\% \\
-BCI IV-2b & 9 & 45 & 6 & 26.28 & 00h24 & 406.43 & 2.66× & 62.5\% \\
-BCI IV-3 & 2 & 467 & 10 & 0.13 & 00h05 & 13.84 & 1.03× & 2.9\% \\
-BCI IV-4 & 3 & 6 & 48--69 & 0.50 & 00h03 & 202.63 & 1.83× & 45.5\% \\
-EEGMMI & 109 & 1,526 & 64 & 48.53 & 00h41 & 2,467.91 & 2.75× & 63.7\% \\
-CHB-MIT & 23 & 686 & 22--38 & 982.94 & 03h06 & 31,841.66 & 2.74× & 63.5\% \\
-DEAP (subset) & 12 & 480 & 40 & 8.40 & 00h23 & 1,048.89 & 1.13× & 11.2\% \\
-SEED & 0 & 0 & --- & --- & --- & --- & --- & --- \\
-Sleep-EDF & 100 & 197 & 5--7 & 3,849.04 & 00h48\textsuperscript{\textdagger} & 6,742.00 & 2.47× & 59.4\% \\
-TUEG & 0 & 0 & --- & --- & --- & --- & --- & --- \\
-HGD & 14 & 28 & 133 & 28.70 & 01h14 & 11,623.70 & 2.25× & 55.6\% \\
-DREAMER & 23 & 828 & 16 & 30.83 & 00h06 & 428.59 & 3.79× & 73.6\% \\
-TUSZ & 0 & 0 & --- & --- & --- & --- & --- & --- \\
-OpenBMI & 54 & 1,944 & 62--66 & 252.51 & 11h26 & 153,045.62 & 2.98× & 66.4\% \\
+BCI IV-1 & ASCII & 4 & 14 & 59 & 8.21 & 00h33 & 2,331 & 1.43× & 29.9\% \\
+BCI IV-2a & GDF & 9 & 18 & 25 & 13.39 & 00h12 & 720 & 3.19× & 68.6\% \\
+BCI IV-2b & GDF & 9 & 45 & 6 & 26.28 & 00h24 & 406 & 2.66× & 62.5\% \\
+BCI IV-3 & MAT & 2 & 467 & 10 & 0.13 & 00h05 & 14 & 1.03× & 2.9\% \\
+BCI IV-4 & MAT & 3 & 6 & 48--69 & 0.50 & 00h03 & 203 & 1.83× & 45.5\% \\
+EEGMMI & EDF+ & 109 & 1,526 & 64 & 48.53 & 00h41 & 2,468 & 2.75× & 63.7\% \\
+CHB-MIT & EDF & 23 & 686 & 22--38 & 982.94 & 03h06 & 31,842 & 2.74× & 63.5\% \\
+DEAP (subset) & DAT & 12 & 480 & 40 & 8.40 & 00h23 & 1,049 & 1.13× & 11.2\% \\
+SEED & MAT & 0 & 0 & --- & --- & --- & --- & --- & --- \\
+Sleep-EDF & EDF & 100 & 197 & 5--7 & 3,849.04 & 00h48\textsuperscript{\textdagger} & 6,742 & 2.47× & 59.4\% \\
+TUEG & EDF & 0 & 0 & --- & --- & --- & --- & --- & --- \\
+HGD & EDF+ & 14 & 28 & 133 & 28.70 & 01h14 & 11,624 & 2.25× & 55.6\% \\
+DREAMER & MAT & 23 & 828 & 16 & 30.83 & 00h06 & 429 & 3.79× & 73.6\% \\
+TUSZ & EDF & 0 & 0 & --- & --- & --- & --- & --- & --- \\
+OpenBMI & MAT & 54 & 1,944 & 62--66 & 252.51 & 11h26 & 153,046 & 2.98× & 66.4\% \\
 \midrule
-\textbf{Total} & \textbf{362} & \textbf{6,239} & \textbf{---} & \textbf{5,249.45} & \textbf{18h55\textsuperscript{\textdagger}} & \textbf{210,872.86} & \textbf{2.86×} & \textbf{65.0\%} \\
+\textbf{Total} & \textbf{---} & \textbf{362} & \textbf{6,239} & \textbf{---} & \textbf{5,249.45} & \textbf{18h55\textsuperscript{\textdagger}} & \textbf{210,873} & \textbf{2.86×} & \textbf{65.0\%} \\
 \bottomrule
 \end{tabular*}

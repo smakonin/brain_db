@@ -56,6 +56,9 @@ def dataset_rows():
     for r in imports:
         dataset = r["dataset"]
         label = dataset.replace("BCICIV_", "BCI IV-")
+        fmt = r["source_format"]
+        if fmt not in {"ASCII", "GDF", "MAT", "EDF", "EDF+", "DAT"}:
+            raise ValueError(f"Unknown signal format for {dataset}: {fmt}")
         if r["scope"] == "not loaded":
             if (int(r["recordings"]) or r["load_seconds"] or r["db_growth_bytes"]
                     or r["compressed_signal_bytes"] or r["signal_blocks"]
@@ -63,7 +66,7 @@ def dataset_rows():
                     or r["storage_savings_pct"] or int(r["subjects"]) or int(r["synthetic_recordings"])
                     or r["recording_seconds"] or r["recording_hours"]):
                 raise ValueError(f"Unexpected measurements for {dataset}")
-            yield [label, "0", "0", *["—"] * 6]
+            yield [label, fmt, "0", "0", *["—"] * 6]
             continue
         signal = int(r["compressed_signal_bytes"])
         raw = int(r["uncompressed_signal_bytes"])
@@ -95,8 +98,8 @@ def dataset_rows():
         time = duration(elapsed)
         if r["approximate_time"] == "1":
             time += "†"
-        yield [label, f"{subjects:,}", f"{count:,}", lo if lo == hi else f"{lo}–{hi}",
-               f"{seconds / 3600:,.2f}", time, f"{signal / 2**20:,.2f}", *compression(raw, signal)]
+        yield [label, fmt, f"{subjects:,}", f"{count:,}", lo if lo == hi else f"{lo}–{hi}",
+               f"{seconds / 3600:,.2f}", time, f"{signal / 2**20:,.0f}", *compression(raw, signal)]
         total_subjects += subjects
         total_seconds += seconds
         total_bytes += growth
@@ -105,9 +108,9 @@ def dataset_rows():
         total_time += elapsed
     if total_bytes + between != int(passes[-1]["db_after_bytes"]) - int(passes[0]["db_before_bytes"]):
         raise ValueError("Database growth does not reconcile")
-    yield ["Total", f"{total_subjects:,}", f"{sum(expected.values()):,}", "—",
+    yield ["Total", "—", f"{total_subjects:,}", f"{sum(expected.values()):,}", "—",
            f"{total_seconds / 3600:,.2f}", duration(total_time) + "†",
-           f"{total_signal / 2**20:,.2f}", *compression(total_raw, total_signal)]
+           f"{total_signal / 2**20:,.0f}", *compression(total_raw, total_signal)]
 
 
 def query_rows():
@@ -130,11 +133,12 @@ def render(name, heading, table, document):
         return (" & ".join(row) + r" \\").replace("–", "--").replace("—", "---").replace(
             "†", r"\textsuperscript{\textdagger}").replace("%", r"\%")
 
-    n = len(heading) - 1
-    markdown = [md(heading), "|---|" + "---:|" * n]
+    labels = 2 if name == "datasets" else 1
+    n = len(heading) - labels
+    markdown = [md(heading), "|" + "---|" * labels + "---:|" * n]
     tex_heading = [r"\shortstack[r]{" + h.replace(" ", r"\\", 1) + "}"
-                   if name == "datasets" and i >= 4 else h for i, h in enumerate(heading)]
-    latex = [r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l" + "r" * n + "@{}}",
+                   if name == "datasets" and " " in h else h for h in heading]
+    latex = [r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}" + "l" * labels + "r" * n + "@{}}",
              r"\toprule", tex(tex_heading), r"\midrule"]
     for row in table:
         if row[0] == "Total":
@@ -155,8 +159,8 @@ def render(name, heading, table, document):
 
 
 if __name__ == "__main__":
-    render("datasets", ["Dataset", "Subjects", "Recordings", "Channels", "Recording hours",
-                        "Load time", "Compressed (MiB)", "Compression ratio", "Storage savings"],
+    render("datasets", ["Dataset", "Format", "Subj.", "Rec.", "Channels", "Rec. Hours",
+                        "Load time", "Comp. (MiB)", "Ratio", "Storage savings"],
            dataset_rows(), HERE.parent / "README.md")
     render("queries", ["Query", "Rows", "Min (ms)", "Median (ms)", "P95 (ms)", "Max (ms)"],
            query_rows(), HERE / "README.md")

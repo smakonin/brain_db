@@ -14,7 +14,7 @@ document.querySelectorAll(".results-table table").forEach(table => {
   function sortKey(cell) {
     const text = cell.textContent.trim();
     if (!text || text === "—") return null;
-    if (cell.cellIndex === 0) return text;
+    if (cell.cellIndex === 0 || headers[cell.cellIndex].textContent.trim() === "Format") return text;
     const time = text.match(/^(\d+)h(\d{2})/);
     if (time) return [Number(time[1]) * 60 + Number(time[2])];
     // Numeric prefixes cover grouped MiB, decimal hours, ratios and percentages.
@@ -37,7 +37,7 @@ document.querySelectorAll(".results-table table").forEach(table => {
       // Start from the published order for ties. Missing measurements always go last.
       const sorted = values.slice().sort(({ key: a }, { key: b }) => {
         if (a === null || b === null) return Number(a === null) - Number(b === null);
-        const order = index === 0 ? names.compare(a, b)
+        const order = typeof a === "string" ? names.compare(a, b)
           : a[0] - b[0] || (a[1] ?? a[0]) - (b[1] ?? b[0]);
         return descending ? -order : order;
       });

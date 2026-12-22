@@ -43,23 +43,25 @@ PREAMBLE = r"""\documentclass[11pt]{article}
 
 def generate(records):
     metrics = list(dataset_rows())
-    sources = {key: (title, expected, fmt, note) for key, title, expected, fmt, note in SOURCES}
+    sources = {key: (title, expected, note) for key, title, expected, _, note in SOURCES}
     if len(metrics) != len(records) + 1 or set(sources) != {r["dataset"] for r in records}:
         raise ValueError("Inventory and gallery dataset lists differ")
     text = [PREAMBLE, r"{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.07}",
             (HERE / "datasets.tex").read_text(), r"\par}\vspace{6pt}",
-            r"\small Subjects count distinct human codes within each dataset. Recording hours sum each recording's "
+            r"\small Subj. counts distinct human subjects within each dataset. Rec. counts recordings. Rec. Hours sums each recording's "
             r"longest channel, including synthetic recordings. Load times round up to whole minutes (01h12 means 1 hour 12 minutes). "
-            r"Compressed size counts stored signals. Savings are relative to uncompressed signals. Totals use unrounded data. "
+            r"Format identifies the signal file type, expected for unloaded datasets. MAT denotes MATLAB files. "
+            r"Comp. gives compressed signal size rounded to whole MiB. Ratio divides original by compressed bytes. Totals use unrounded data. "
             r"Dashes mark unavailable values. "
             r"\textsuperscript{\textdagger} The first Sleep-EDF pass uses job-log timing."]
     for i, row in enumerate(records, 1):
         key = row["dataset"]
-        title, expected, fmt, note = sources[key]
-        if key == "DEAP":
-            fmt = "Preprocessed .dat"
-        _, subjects, count, channels, hours, _, signals, _, _ = metrics[i-1]
-        time = size = raw = ratio = savings = "—"
+        title, expected, note = sources[key]
+        _, fmt, subjects, count, channels, hours, *_ = metrics[i-1]
+        fmt = {"MAT": "MATLAB", "DAT": "Preprocessed .dat"}.get(fmt, fmt)
+        if key == "TUSZ":
+            fmt += " + CSV"
+        time = size = raw = signals = ratio = savings = "—"
         loaded = int(row["recordings"]) > 0
         if loaded:
             time = duration(Decimal(row["load_seconds"]), with_seconds=True)
@@ -67,6 +69,7 @@ def generate(records):
                 time += "†"
             source = int(row["uncompressed_signal_bytes"])
             stored = int(row["compressed_signal_bytes"])
+            signals = f"{stored / 2**20:,.2f}"
             size = f"{int(row['db_growth_bytes']) / 2**20:,.2f}"
             raw = f"{source / 2**20:,.2f}"
             ratio = f"{source / stored:.2f}×"
