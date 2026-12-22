@@ -26,6 +26,8 @@ Holdout selects records by dataset. The library cannot identify a participant re
 
 ## Classical machine learning
 
+To compare the same classifier on MariaDB and EDF+ data, [reproduce the MOABB classification experiment](performance.md#moabb-classification). It uses 20 EEGMMI participants, with each participant held out once.
+
 A runnable [motor imagery example](https://github.com/smakonin/brain_db/blob/main/examples/motor_imagery.py) uses log variance per channel and linear discriminant analysis. Run it from the repository root after loading both corpora.
 
 ```bash

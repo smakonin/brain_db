@@ -2,7 +2,7 @@
 
 The SFU import produced **6,239 recordings** totalling **5,249.45 hours** from **2,856 primary files** across ten public collections, DREAMER and the authorized DEAP subset. The 3,175,830 signal blocks total **588.04 GiB** before compression and **205.93 GiB** after compression, a **2.86×** ratio and **64.98%** storage savings. MariaDB’s estimated allocation grew by **226.29 GiB** during the imports.
 
-[Two-page report (PDF)](select/report.pdf) · [All 15 profiles (PDF)](select/profiles/benchmarks.pdf) · [Query performance](select/README.md) · [Dataset CSV](select/imports.csv) · [LaTeX table](select/datasets.tex)
+[Two-page report (PDF)](select/report.pdf) · [All 15 profiles (PDF)](select/profiles/benchmarks.pdf) · [Query performance](select/README.md) · [MOABB classification](classification/) · [Dataset CSV](select/imports.csv) · [LaTeX table](select/datasets.tex)
 
 ## Dataset imports
 

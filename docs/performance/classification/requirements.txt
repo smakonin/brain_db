@@ -1,0 +1,8 @@
+moabb==1.7.2
+mne==1.13.2
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+SQLAlchemy==2.1.10
+PyMySQL==1.2.4
+pyEDFlib==0.1.42

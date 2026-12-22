@@ -56,6 +56,8 @@ with BrainDB() as db:
 
 Use `db.window()` for an interval, `db.batches()` to stream examples, and `data.split(seed=42)` for disjoint participant groups when at least two participants are available. To combine corpora set `datasets=["EEGMMI", "BCICIV_1"]` and remove the run filter. Review reference and montage differences before combining recordings. See [the example classifier](examples/motor_imagery.py).
 
+For a reproducible comparison with MOABB, see the [EEGMMI classification results](https://makonin.com/brain_db/performance/#moabb-classification) and [experiment script and instructions](docs/performance/classification/). The experiment needs only 60 public EEGMMI recordings.
+
 ## 1. Prepare a new Ubuntu server
 
 These instructions target Ubuntu 24.04, MariaDB 10.11, Python 3.12 and a local Unix socket. Use a host and storage location approved for the chosen datasets. Keep database files, backups, keys, data directories and reports private. Check disk space for all source archives, extracted files, database tables, transaction logs and backups. The ten downloadable collections together can require hundreds of GB. Run one collection first and measure actual usage.

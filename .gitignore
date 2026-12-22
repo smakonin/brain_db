@@ -246,6 +246,8 @@ guide/select/
 guide/loaders.md
 guide/licence.md
 guide/performance.md
+guide/classification/
+.venv-moabb/
 guide/benchmarks/
 guide/benchmarks.md
 guide/brainvis.md

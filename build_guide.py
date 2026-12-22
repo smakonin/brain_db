@@ -1,6 +1,7 @@
 """Generate only explicitly approved static documentation inputs."""
 import csv
 from html import escape
+import json
 from pathlib import Path
 import re
 import shutil
@@ -80,8 +81,56 @@ def details(title, content):
     return f'??? info "{title}"\n\n' + indent(content.strip(), "    ")
 
 
+def classification_section(folder):
+    """Render the public aggregate results without importing MOABB or accessing MariaDB."""
+    results = json.loads((folder / "results.json").read_text())
+    left, right = results["class_counts"]
+    trials = results["trials"]
+    correct = results["brain_db"]["pooled"]["correct"]
+    if (results["same_predictions"] != trials
+            or results["brain_db"]["pooled"] != results["MOABB"]["pooled"]):
+        raise ValueError("Review the agreement statement before publishing different predictions")
+    magnitude, exponent = f"{results['max_abs_difference_uV']:.2e}".split("e")
+    table = [
+        f"| Method | Left ({left}) | Right ({right}) | Correct | Accuracy | Balanced accuracy |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for name, metrics in (("Majority class", results["training_majority"]),
+                          ("brain_db", results["brain_db"]["pooled"]),
+                          ("MOABB", results["MOABB"]["pooled"])):
+        (ll, lr), (rl, rr) = metrics["confusion_matrix"]
+        if (results["class_order"] != ["left", "right"] or left + right != trials
+                or [ll + lr, rl + rr] != [left, right] or ll + rr != metrics["correct"]
+                or abs((ll + rr) / trials - metrics["accuracy"]) > 1e-12
+                or abs((ll / left + rr / right) / 2 - metrics["balanced_accuracy"]) > 1e-12):
+            raise ValueError(f"Inconsistent classification scores for {name}")
+        table.append(f"| {name} | {ll} | {rr} | {ll + rr} | {metrics['accuracy']:.2%} "
+                     f"| {metrics['balanced_accuracy']:.2%} |")
+    # The query table already loads the deferred sorting script for this page.
+    source = "https://github.com/smakonin/brain_db/blob/main/docs/performance/classification"
+    methods = (folder / "README.md").read_text().split("\n## How we compared the readers\n", 1)[1]
+    return "\n\n".join([
+        "## MOABB classification",
+        f"**The classifiers agreed on all {trials} trials.** Both identified the imagined hand correctly "
+        f"on {correct} trials and made the same {trials - correct} errors. We compared brain_db and MOABB "
+        f"at SFU using {results['recordings']} EEGMMI recordings from {results['subjects']} participants.",
+        '<div class="results-table" markdown="1">\n\n' + "\n".join(table) + "\n\n</div>",
+        "Left and Right count correct predictions out of the trials shown in parentheses. "
+        "Balanced accuracy averages the fraction correct for each hand across all test trials.",
+        f"The readers agreed on every cue label and onset. Across {results['paired_values']:,} paired "
+        f"readings, the largest absolute difference was {magnitude} × 10<sup>{int(exponent)}</sup> µV.",
+        f"[Python script]({source}/compare_readers.py) · [Requirements]({source}/requirements.txt) · "
+        "[Aggregate results (JSON)](classification/results.json){ download=\"results.json\" } · "
+        "[Reproduce the classification](#reproduce-the-classification)",
+        "### How we compared the readers",
+        methods.strip().replace("\n## Reproduce the classification", "\n### Reproduce the classification"),
+    ])
+
+
 report_dir = root / "docs" / "performance"
 select = report_dir / "select"
+(guide / "classification").mkdir(exist_ok=True)
+shutil.copyfile(report_dir / "classification/results.json", guide / "classification/results.json")
 select_files = ("summary.csv", "timings.csv", "expected.csv", "environment.json", "latency.svg")
 for folder in ("select", "select/preview"):
     (guide / folder).mkdir(parents=True, exist_ok=True)
@@ -215,7 +264,8 @@ page("performance", "\n\n".join([
     intro,
     moved_section("dataset-imports", "benchmarks/#dataset-imports"),
     "[Two-page report (PDF)](select/report.pdf){ .md-button .md-button--primary } "
-    "[Dataset benchmarks](benchmarks.md#dataset-imports){ .md-button }",
+    "[Dataset benchmarks](benchmarks.md#dataset-imports){ .md-button } "
+    "[MOABB classification](#moabb-classification){ .md-button }",
     '<span id="select-performance"></span>'
     '<span id="select-performance-after-loading"></span><span id="select-performance-after-import"></span>',
     query_section,
@@ -227,6 +277,7 @@ page("performance", "\n\n".join([
     "[Benchmark SQL and Python](https://github.com/smakonin/brain_db/blob/main/query_performance.py) · "
     "[Report source](select/report.tex) · [Latency chart](select/latency.svg)",
     details("Rebuild the charts, report and dataset profiles", gallery_commands),
+    classification_section(report_dir / "classification"),
 ]))
 redirect_select()
 
