@@ -35,7 +35,9 @@ Recording hours measure signal duration. Load time measures import time rounded 
 
 Each [dataset profile](select/profiles/benchmarks.pdf) shows sampling rates, units and confidence by channel. The [channel CSV](select/channel_rates.csv) includes native labels, unit sources, confidence, references, calibration notes and counts from the [channel metadata query](select/channel_rates.sql). Timing and allocation figures describe the original imports before the metadata upgrade.
 
-**Verified** means the file, decoder or documentation establishes the scale. **Inferred** flags the OpenBMI loader’s µV assumption and the DEAP manual’s Ω label for GSR in the mirrored subset. **Unknown** means the physical scale is unresolved. A reference may document what was checked even when it gives no unit.
+**Verified** means the file, decoder, documentation or dataset team establishes the scale. **Inferred** marks a plausible unit without direct confirmation for that field, including the DEAP subset’s GSR in Ω. **Unknown** means the physical scale is unresolved.
+
+For OpenBMI, a [project collaborator](https://github.com/PatternRecognition/OpenBMI/issues/53#issuecomment-814588946) confirmed µV for the continuous task EEG field `x`. Its 0.1 µV resolution is already reflected in the samples. Resting EEG shares the acquisition and resolution. The [MOABB reader](https://github.com/NeuroTechX/moabb/blob/5b9fa1eb9a2eea0015ab7a39136c39ecbebaed40/moabb/datasets/Lee2019.py#L148-L172) treats EMG as µV. Both remain inferred. The CSV separates task and rest using `signal_scope`.
 
 **Units** describe calibrated values. The profiles display `uV` as µV and `DegC` as °C. V means volts and fT means femtotesla. **Unspecified** means the database has no unit for that channel. **Uncalibrated** marks CHB-MIT separators with no valid calibration. Sleep-EDF’s `ID+M-E` identifies a marker code. A blank unit in the CSV does not establish that a signal is dimensionless.
 

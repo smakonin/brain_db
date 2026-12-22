@@ -11,8 +11,19 @@ REFERENCES = {
     "BCICIV_4": "https://www.bbci.de/competition/iv/desc_4.pdf",
     "DREAMER": "https://doi.org/10.1109/JBHI.2017.2688239",
     "DEAP": DEAP_MANUAL,
-    "OpenBMI": "https://doi.org/10.5524/100542",
     "SEED": "https://bcmi.sjtu.edu.cn/home/seed/seed.html",
+}
+
+# The collaborator confirmed the continuous x field. The 0.1 µV resolution
+# is already represented in the MAT values, so all three retain unit gain.
+OPENBMI_DATASET = "https://doi.org/10.5524/100542"
+OPENBMI_UNITS = {
+    "x": ("collaborator", "verified",
+          "https://github.com/PatternRecognition/OpenBMI/issues/53#issuecomment-814588946"),
+    "rest": ("acquisition", "inferred", OPENBMI_DATASET),
+    "EMG": ("moabb", "inferred",
+            "https://github.com/NeuroTechX/moabb/blob/5b9fa1eb9a2eea0015ab7a39136c39ecbebaed40/"
+            "moabb/datasets/Lee2019.py#L148-L172"),
 }
 
 
@@ -29,8 +40,6 @@ def evidence(dataset, kind, unit, *, gsr=False):
         return unit, "documentation", "verified", ref
     if dataset == "BCICIV_3" and kind == "MEG" and unit == "fT":
         return unit, "file_header", "verified", "MAT Info.MEGChannelsSpec"
-    if dataset == "OpenBMI" and kind in {"EEG", "EMG"} and unit == "uV":
-        return unit, "loader", "inferred", ref
     if dataset == "DEAP" and gsr and kind == "GSR" and unit in (None, "Ohm"):
         # Channel 37 in the preprocessed release. The mirror has no unit header.
         return "Ohm", "documentation", "inferred", ref

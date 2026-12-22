@@ -347,7 +347,9 @@ The native channel is stored as typed, zlib-compressed binary blocks. Calibrated
 | `unit_confidence` | `verified` for direct evidence, `inferred` for a plausible label, or `unknown` for an unresolved scale. |
 | `unit_reference` | File field or reference URL. For unknown units this identifies material consulted, when available. |
 
-Verification concerns the declared scale of the exported values. It does not certify sensor accuracy. BCI IV-3 declares fT in `Info.MEGChannelsSpec`. GDF signals decoded by MNE are in volts. OpenBMI’s µV label is a loader assumption. For the DEAP subset, the original manual identifies channel 37 as skin resistance in ohms. The mirrored export lacks calibration metadata, so the label is inferred. BCI IV-4 and DREAMER remain unspecified.
+Verification concerns the declared scale of the exported values. It does not certify sensor accuracy. BCI IV-3 declares fT in `Info.MEGChannelsSpec`. GDF signals decoded by MNE are in volts. For the DEAP subset, the original manual identifies channel 37 as skin resistance in ohms. The mirrored export lacks calibration metadata, so the label is inferred. BCI IV-4 and DREAMER remain unspecified.
+
+An [OpenBMI collaborator](https://github.com/PatternRecognition/OpenBMI/issues/53#issuecomment-814588946) confirmed µV for task EEG in `x`. The exported values already reflect the 0.1 µV resolution. The loader keeps gain 1. Resting EEG and EMG remain inferred. Rerun the migration above on existing installations to replace the original OpenBMI loader defaults for release 100542 (readers 1.0 and 1.1). Manually reviewed entries are preserved.
 
 Custom readers should supply these attributes on each `Channel`. Missing provenance defaults to unknown. With the Python library, use `unit=None` for native values. An explicit target unit requires verified evidence for every selected channel, including when the requested label matches the native one.
 

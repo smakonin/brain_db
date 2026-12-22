@@ -6,7 +6,7 @@ import re
 import shutil
 from textwrap import indent
 
-from docs.performance.select.channel_units import source_label, unit_label
+from docs.performance.select.channel_units import signal_label, source_label, unit_label
 
 root=Path(__file__).resolve().parent
 guide=root/"guide"
@@ -158,7 +158,7 @@ def channel_details(row):
     groups = {}
     for channel in channel_rates:
         if channel["dataset"] == row["dataset"] and channel["release"] == row["release"]:
-            key = (channel["fs_hz"], channel["channel_type"], unit_label(channel),
+            key = (channel["fs_hz"], signal_label(channel), unit_label(channel),
                    channel["unit_confidence"], source_label(channel), channel["unit_reference"])
             groups.setdefault(key, []).append(channel)
     if not groups:
@@ -191,7 +191,7 @@ for row in imports:
         title += " (subset)"
     dataset_table = dataset_table.replace(f"| {title} |", f"| [{title}](#{anchor}) |")
     alt = f"{name}, {row['scope']}, {int(row['recordings']):,} recordings"
-    image = f"benchmarks/{name}.png?v=4"
+    image = f"benchmarks/{name}.png?v=5"
     gallery.append(f'-   **{title}**{{ #{anchor} }}\n\n'
                    f'    [![{alt}]({image}){{ loading=lazy width=1530 height=1170 }}]({image})\n\n'
                    + indent(channel_details(row), "    "))
@@ -238,7 +238,7 @@ page("benchmarks", "\n\n".join([
     "to jump to its profile. For query timings across the entire database, "
     "see [Database performance](performance.md#query-performance).",
     "[Dataset CSV](select/imports.csv){ .md-button .md-button--primary } "
-    "[All 15 profiles (PDF)](benchmarks/benchmarks.pdf?v=4){ .md-button } "
+    "[All 15 profiles (PDF)](benchmarks/benchmarks.pdf?v=5){ .md-button } "
     "[Overview image](benchmarks/overview.png){ .md-button }",
     "## Dataset imports", dataset_table.strip(),
     storage.strip(),

@@ -8,7 +8,7 @@ from sqlalchemy.schema import CreateColumn
 
 from brain_import import schema as db
 from brain_import.access import PUBLIC_RELEASES
-from brain_import.units import evidence
+from brain_import.units import OPENBMI_DATASET, OPENBMI_UNITS, evidence
 
 FIELDS = ("unit_source", "unit_confidence", "unit_reference")
 RELEASES = {**PUBLIC_RELEASES, "DREAMER": "1.0.2", "DEAP": "kaggle-harshilgupta28-v1-subset"}
@@ -40,13 +40,55 @@ def upgrade(conn, apply):
     return columns | set(FIELDS) if apply else columns
 
 
+def backfill_openbmi(conn, apply, columns):
+    """Upgrade only the original OpenBMI release and the previous loader default."""
+    c, r, d, v = db.channel.c, db.recording.c, db.dataset.c, db.release.c
+    tasks = [f"sess{session:02}-{task}-{split}" for session in (1, 2)
+             for task in ("MI", "ERP", "SSVEP") for split in ("train", "test")]
+    rests = [f"{part}-{phase}_rest" for part in tasks for phase in ("pre", "post")]
+
+    def matches(*values):
+        # A preview before the schema upgrade cannot query missing fields.
+        conditions = []
+        for name, value in zip(FIELDS, values, strict=True):
+            if name in columns:
+                conditions.append(sa.cast(c[name], sa.LargeBinary) ==
+                                  (value.encode() if value is not None else None))
+        return sa.and_(sa.true(), *conditions)
+
+    eligible = sa.or_(matches("unknown", "unknown", None),
+                      matches("loader", "inferred", OPENBMI_DATASET))
+    total = 0
+    for field, (source, confidence, ref) in OPENBMI_UNITS.items():
+        ids = (sa.select(r.recording_id).select_from(db.recording)
+               .join(db.release).join(db.dataset)
+               .where(d.acronym == "OpenBMI", v.version == RELEASES["OpenBMI"],
+                      r.reader_version.in_(("1.0", "1.1")),
+                      r.part.in_(rests if field == "rest" else tasks)))
+        filters = [c.recording_id.in_(ids), eligible, c.gain == 1, c.offset == 0,
+                   sa.cast(c.unit, sa.LargeBinary) == b"uV",
+                   c.channel_type == ("EMG" if field == "EMG" else "EEG")]
+        count = conn.scalar(sa.select(sa.func.count()).select_from(db.channel).where(*filters))
+        if count:
+            print("OpenBMI", field, source, confidence, count)
+            if apply:
+                result = conn.execute(db.channel.update().where(*filters).values(
+                    unit_source=source, unit_confidence=confidence, unit_reference=ref))
+                if result.rowcount != count:
+                    raise RuntimeError("Concurrent change detected, rolling back backfill")
+            total += count
+    return total
+
+
 def backfill(conn, apply=False, columns=FIELDS):
-    """Only classify known 1.0 imports with untouched provenance. Never read signal blocks."""
+    """Classify known imports without reading signal blocks or overwriting reviews."""
     c, r, d, v = db.channel.c, db.recording.c, db.dataset.c, db.release.c
     untouched = [c[name] == (None if name == "unit_reference" else "unknown")
                  for name in FIELDS if name in columns]
-    total = 0
+    total = backfill_openbmi(conn, apply, columns)
     for dataset, version in RELEASES.items():
+        if dataset == "OpenBMI":
+            continue
         recordings = (sa.select(r.recording_id).select_from(db.recording)
                       .join(db.release).join(db.dataset)
                       .where(d.acronym == dataset, v.version == version, r.reader_version == "1.0"))

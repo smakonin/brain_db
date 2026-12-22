@@ -6,7 +6,7 @@ import sys
 from decimal import Decimal
 from pathlib import Path
 
-from channel_units import source_label, unit_label
+from channel_units import signal_label, source_label, unit_label
 from tables import HERE, dataset_rows, duration, rows, savings_pct
 
 sys.path.insert(0, str(HERE.parents[2]))
@@ -19,7 +19,7 @@ NOTES = {
     "EEGMMI": "The first pass loaded one recording. The second loaded 1,525 more and skipped the existing recording. Both passes contribute to the totals. Run numbers distinguish executed and imagined movements.",
     "DEAP": "This restricted subset covers 12 of 32 participants and 40 trials per participant. The 32 EEG and eight auxiliary channels are retained. The figures apply only to the approved subset.",
     "Sleep-EDF": "Two passes loaded 71 and 126 recordings. The total excludes the pause. The first pass took about 19 min 53 s.",
-    "OpenBMI": "All 54 participants contributed two sessions and three tasks. Each of the 324 files produced training and test recordings with separate rest periods before and after each. Some recordings include EMG.",
+    "OpenBMI": "Each file contains training and test data with rest periods before and after each task. The continuous EEG values in x already reflect the 0.1 µV resolution. Resting EEG and EMG retain inferred units.",
 }
 
 PREAMBLE = r"""\documentclass[11pt]{article}
@@ -67,6 +67,17 @@ def sampling(row, channels):
         return (r"\rate{" + f"{Decimal(hz):,f} Hz" + "}{" + escape(unit)
                 + "}{" + escape(confidence.capitalize()) + "}{" + escape(description) + "}")
 
+    if name == "OpenBMI":
+        lines = []
+        for label in ("Task EEG", "Resting EEG", "EMG"):
+            group = [c for c in channels if signal_label(c) == label]
+            (hz, unit, confidence, count), = {
+                (c["fs_hz"], unit_label(c), c["unit_confidence"], int(c["recordings"])) for c in group
+            }
+            lines.append(line(hz, unit, confidence,
+                              f"{label} · {len(group)} channels in {count:,} recordings."))
+        return "\n".join(lines)
+
     if len(groups) == 1:
         description = {
             "BCICIV_1": "All 59 EEG channels in both human and synthetic recordings.",
@@ -75,7 +86,6 @@ def sampling(row, channels):
             "BCICIV_3": "All 10 MEG channels in every trial.",
             "BCICIV_4": "All ECoG channels in training and test recordings, plus five finger flexion channels during training.",
             "HGD": "All 128 EEG, two EOG and three EMG channels.",
-            "OpenBMI": "All 62 EEG channels in every recording, plus EMG1–EMG4 in 648 recordings.",
         }
         return line(*next(iter(groups)), description.get(name, "All recorded channels."))
 

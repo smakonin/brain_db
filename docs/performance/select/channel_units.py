@@ -16,7 +16,17 @@ def source_label(channel):
         return channel["unit_reference"] or "File header"
     return {
         "decoder": "MNE decoder",
+        "collaborator": "OpenBMI collaborator",
+        "acquisition": "Shared acquisition and resolution",
+        "moabb": "MOABB reader",
         "documentation": "Dataset manual",
         "loader": "Loader assumption",
         "unknown": "No scale confirmed",
     }.get(source, source.replace("_", " ").capitalize())
+
+
+def signal_label(channel):
+    if channel["dataset"] == "OpenBMI":
+        return {("task", "EEG"): "Task EEG", ("rest", "EEG"): "Resting EEG",
+                ("task", "EMG"): "EMG"}[channel["signal_scope"], channel["channel_type"]]
+    return channel["channel_type"]
