@@ -10,34 +10,42 @@ Recording hours measure signal duration. Load time measures import time rounded 
 
 <!-- datasets -->
 
-| Dataset | Format | Subj. | Rec. | Channels | Rec. Hours | Load time | Comp. (MiB) | Ratio | Storage savings |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| BCI IV-1 | ASCII | 4 | 14 | 59 | 8.21 | 00h33 | 2,331 | 1.43× | 29.9% |
-| BCI IV-2a | GDF | 9 | 18 | 25 | 13.39 | 00h12 | 720 | 3.19× | 68.6% |
-| BCI IV-2b | GDF | 9 | 45 | 6 | 26.28 | 00h24 | 406 | 2.66× | 62.5% |
-| BCI IV-3 | MAT | 2 | 467 | 10 | 0.13 | 00h05 | 14 | 1.03× | 2.9% |
-| BCI IV-4 | MAT | 3 | 6 | 48–69 | 0.50 | 00h03 | 203 | 1.83× | 45.5% |
-| EEGMMI | EDF+ | 109 | 1,526 | 64 | 48.53 | 00h41 | 2,468 | 2.75× | 63.7% |
-| CHB-MIT | EDF | 23 | 686 | 22–38 | 982.94 | 03h06 | 31,842 | 2.74× | 63.5% |
-| DEAP (subset) | DAT | 12 | 480 | 40 | 8.40 | 00h23 | 1,049 | 1.13× | 11.2% |
-| SEED | MAT | 0 | 0 | — | — | — | — | — | — |
-| Sleep-EDF | EDF | 100 | 197 | 5–7 | 3,849.04 | 00h48† | 6,742 | 2.47× | 59.4% |
-| TUEG | EDF | 0 | 0 | — | — | — | — | — | — |
-| HGD | EDF+ | 14 | 28 | 133 | 28.70 | 01h14 | 11,624 | 2.25× | 55.6% |
-| DREAMER | MAT | 23 | 828 | 16 | 30.83 | 00h06 | 429 | 3.79× | 73.6% |
-| TUSZ | EDF | 0 | 0 | — | — | — | — | — | — |
-| OpenBMI | MAT | 54 | 1,944 | 62–66 | 252.51 | 11h26 | 153,046 | 2.98× | 66.4% |
-| **Total** | **—** | **362** | **6,239** | **—** | **5,249.45** | **18h55†** | **210,873** | **2.86×** | **65.0%** |
+| Dataset | Format | Subj. | Rec. | Ch. | Hz | Rec. Hours | Load time | Comp. (MiB) | Ratio | Savings |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| BCI IV-1 | TSV | 4 | 14 | 59 | 1000 | 8.21 | 00h33 | 2,331 | 1.43× | 29.9% |
+| BCI IV-2a | GDF | 9 | 18 | 25 | 250 | 13.39 | 00h12 | 720 | 3.19× | 68.6% |
+| BCI IV-2b | GDF | 9 | 45 | 6 | 250 | 26.28 | 00h24 | 406 | 2.66× | 62.5% |
+| BCI IV-3 | MAT | 2 | 467 | 10 | 400 | 0.13 | 00h05 | 14 | 1.03× | 2.9% |
+| BCI IV-4 | MAT | 3 | 6 | 48–69 | 1000 | 0.50 | 00h03 | 203 | 1.83× | 45.5% |
+| EEGMMI | EDF+ | 109 | 1,526 | 64 | 128/160 | 48.53 | 00h41 | 2,468 | 2.75× | 63.7% |
+| CHB-MIT | EDF | 23 | 686 | 22–38 | 256 | 982.94 | 03h06 | 31,842 | 2.74× | 63.5% |
+| DEAP (subset) | DAT | 12 | 480 | 40 | 128 | 8.40 | 00h23 | 1,049 | 1.13× | 11.2% |
+| SEED | MAT | 0 | 0 | — | — | — | — | — | — | — |
+| Sleep-EDF | EDF | 100 | 197 | 5–7 | 1/10/100 | 3,849.04 | 00h48† | 6,742 | 2.47× | 59.4% |
+| TUEG | EDF | 0 | 0 | — | — | — | — | — | — | — |
+| HGD | EDF+ | 14 | 28 | 133 | 500 | 28.70 | 01h14 | 11,624 | 2.25× | 55.6% |
+| DREAMER | MAT | 23 | 828 | 16 | 128/256 | 30.83 | 00h06 | 429 | 3.79× | 73.6% |
+| TUSZ | EDF | 0 | 0 | — | — | — | — | — | — | — |
+| OpenBMI | MAT | 54 | 1,944 | 62–66 | 1000 | 252.51 | 11h26 | 153,046 | 2.98× | 66.4% |
+| **Total** | **—** | **362** | **6,239** | **—** | **—** | **5,249.45** | **18h55†** | **210,873** | **2.86×** | **65.0%** |
 
 <!-- /datasets -->
 
-**Format** identifies the signal files used for the import. For SEED, TUEG and TUSZ, it shows the expected format because no recordings were loaded. ASCII means plain text (`.txt`), MAT means MATLAB (`.mat`) and DAT refers to the preprocessed DEAP subset (`.dat`). EEGMMI and HGD use EDF+ files with embedded annotations. Sleep-EDF pairs EDF signals with EDF+ sleep stages. TUSZ requires separate CSV or CSV_BI annotations.
+**Ch.** counts channels per recording, including auxiliary channels. **Hz** lists the distinct sampling frequencies stored for those channels. A slash separates individual rates. The [sampling frequency query](select/rates.sql) reads channel metadata for each release.
+
+- **EEGMMI** has 36 recordings at 128 Hz and 1,490 at 160 Hz.
+- **DREAMER** has EEG at 128 Hz and ECG at 256 Hz.
+- **Sleep-EDF** has EEG at 100 Hz. Auxiliary channels also use 1 Hz and 10 Hz.
+
+SEED, TUEG and TUSZ have no imported recordings. Their sampling frequencies are unmeasured. The SEED loader expects 200 Hz. The Temple loaders read the rate from each EDF channel.
+
+**Format** identifies the signal files used for the import or expected for unloaded datasets. BCI IV-1 stores tab-separated values (TSV) in ASCII `.txt` files. MAT means MATLAB (`.mat`) and DAT refers to the preprocessed DEAP subset (`.dat`). EEGMMI and HGD use EDF+ files with embedded annotations. Sleep-EDF pairs EDF signals with EDF+ sleep stages. TUSZ requires separate CSV or CSV_BI annotations.
 
 **Subj.** counts distinct human subjects within each dataset. The total sums these counts. A person in more than one dataset may count more than once. **Rec.** counts recordings, including the six synthetic recordings in BCI IV-1 alongside eight recordings from four human subjects.
 
-**Rec. Hours** gives total recording hours, including synthetic recordings. Divide each channel’s sample count by its sampling rate, take the longest channel duration in each recording, add those durations and convert seconds to hours. Channel counts include auxiliary signals. The [recordings query](select/recordings.sql) returns subject counts and durations.
+**Rec. Hours** gives total recording hours, including synthetic recordings. Divide each channel’s sample count by its sampling rate, take the longest channel duration in each recording, add those durations and convert seconds to hours. The [recordings query](select/recordings.sql) returns subject counts and durations.
 
-**Comp. (MiB)** gives the compressed size of the stored signal blocks, rounded to the nearest whole MiB. **Ratio** is the compression ratio, calculated by dividing uncompressed signal bytes by compressed bytes. **Storage savings** gives the percentage of the original signal space saved. A ratio of 2.00× corresponds to 50.0% savings. Totals use the combined byte and time measurements before rounding.
+**Comp. (MiB)** gives the compressed size of the stored signal blocks, rounded to the nearest whole MiB. **Ratio** is the compression ratio, calculated by dividing uncompressed signal bytes by compressed bytes. **Savings** gives the percentage of the original signal space saved. A ratio of 2.00× corresponds to 50.0% savings. Totals use the combined byte and time measurements before rounding.
 
 Individual profiles and the [dataset CSV](select/imports.csv) retain uncompressed signal size, estimated DB growth and more precise load times. The [storage query](select/storage.sql) reproduces the compression measurements.
 

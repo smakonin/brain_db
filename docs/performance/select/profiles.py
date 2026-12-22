@@ -50,14 +50,15 @@ def generate(records):
             (HERE / "datasets.tex").read_text(), r"\par}\vspace{6pt}",
             r"\small Subj. counts distinct human subjects within each dataset. Rec. counts recordings. Rec. Hours sums each recording's "
             r"longest channel, including synthetic recordings. Load times round up to whole minutes (01h12 means 1 hour 12 minutes). "
-            r"Format identifies the signal file type, expected for unloaded datasets. MAT denotes MATLAB files. "
+            r"Ch. counts channels. Hz lists distinct sampling rates across all channels, separated by slashes. "
+            r"TSV denotes tab-separated text and MAT denotes MATLAB files. "
             r"Comp. gives compressed signal size rounded to whole MiB. Ratio divides original by compressed bytes. Totals use unrounded data. "
             r"Dashes mark unavailable values. "
             r"\textsuperscript{\textdagger} The first Sleep-EDF pass uses job-log timing."]
     for i, row in enumerate(records, 1):
         key = row["dataset"]
         title, expected, note = sources[key]
-        _, fmt, subjects, count, channels, hours, *_ = metrics[i-1]
+        _, fmt, subjects, count, channels, _, hours, *_ = metrics[i-1]
         fmt = {"MAT": "MATLAB", "DAT": "Preprocessed .dat"}.get(fmt, fmt)
         if key == "TUSZ":
             fmt += " + CSV"

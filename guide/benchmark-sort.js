@@ -18,7 +18,15 @@ document.querySelectorAll(".results-table table").forEach(table => {
     const time = text.match(/^(\d+)h(\d{2})/);
     if (time) return [Number(time[1]) * 60 + Number(time[2])];
     // Numeric prefixes cover grouped MiB, decimal hours, ratios and percentages.
-    return text.replaceAll(",", "").split("–").map(Number.parseFloat);
+    return text.replaceAll(",", "").split(/[–/]/).map(Number.parseFloat);
+  }
+
+  // Compare ranges and lists of distinct sampling rates one value at a time.
+  function compareNumbers(a, b) {
+    for (let i = 0; i < Math.min(a.length, b.length); i++) {
+      if (a[i] !== b[i]) return a[i] - b[i];
+    }
+    return a.length - b.length;
   }
 
   headers.forEach((header, index) => {
@@ -37,8 +45,7 @@ document.querySelectorAll(".results-table table").forEach(table => {
       // Start from the published order for ties. Missing measurements always go last.
       const sorted = values.slice().sort(({ key: a }, { key: b }) => {
         if (a === null || b === null) return Number(a === null) - Number(b === null);
-        const order = typeof a === "string" ? names.compare(a, b)
-          : a[0] - b[0] || (a[1] ?? a[0]) - (b[1] ?? b[0]);
+        const order = typeof a === "string" ? names.compare(a, b) : compareNumbers(a, b);
         return descending ? -order : order;
       });
       body.append(...sorted.map(item => item.row));

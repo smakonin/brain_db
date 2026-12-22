@@ -43,7 +43,7 @@ def report_table(text, key):
         text = text.replace("<!-- queries -->",
                             "Select a heading to sort, then select it again to reverse the order.\n\n<!-- queries -->")
     text = text.replace(f"<!-- {key} -->", f'<div class="{css}" markdown="1">')
-    return text.replace(f"<!-- /{key} -->", '</div>\n\n<script src="../benchmark-sort.js?v=3" defer></script>')
+    return text.replace(f"<!-- /{key} -->", '</div>\n\n<script src="../benchmark-sort.js?v=4" defer></script>')
 
 
 def redirect_select():
@@ -85,7 +85,7 @@ for folder in ("select", "select/preview"):
     for filename in select_files:
         shutil.copyfile(report_dir / folder / filename, guide / folder / filename)
 for filename in ("imports.csv", "passes.csv", "report.pdf", "report.tex",
-                 "datasets.tex", "queries.tex", "storage.sql", "recordings.sql"):
+                 "datasets.tex", "queries.tex", "storage.sql", "recordings.sql", "rates.sql"):
     shutil.copyfile(select / filename, guide / "select" / filename)
 page("select/preview/index", (select / "preview/README.md").read_text())
 page("licence","# Software and data rights\n\nThe following MIT licence applies to the software and original documentation. Obtain recordings under each provider’s separate terms.\n\n"+(root/"LICENSE").read_text())
@@ -195,7 +195,7 @@ redirect_select()
 page("benchmarks", "\n\n".join([
     "# Dataset benchmarks",
     moved_section("select-performance", "performance/#query-performance"),
-    "Compare file formats, subjects, recording hours, load times and compression across the 15 datasets. "
+    "Compare file formats, sampling rates, subjects, recording hours, load times and compression across the 15 datasets. "
     "Select a heading to sort, then select it again to reverse the order. Select a dataset name "
     "to jump to its profile. For query timings across the entire database, "
     "see [Database performance](performance.md#query-performance).",

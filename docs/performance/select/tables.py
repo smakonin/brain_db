@@ -57,17 +57,21 @@ def dataset_rows():
         dataset = r["dataset"]
         label = dataset.replace("BCICIV_", "BCI IV-")
         fmt = r["source_format"]
-        if fmt not in {"ASCII", "GDF", "MAT", "EDF", "EDF+", "DAT"}:
+        if fmt not in {"TSV", "GDF", "MAT", "EDF", "EDF+", "DAT"}:
             raise ValueError(f"Unknown signal format for {dataset}: {fmt}")
         if r["scope"] == "not loaded":
             if (int(r["recordings"]) or r["load_seconds"] or r["db_growth_bytes"]
                     or r["compressed_signal_bytes"] or r["signal_blocks"]
                     or r["uncompressed_signal_bytes"] or r["compression_ratio"]
                     or r["storage_savings_pct"] or int(r["subjects"]) or int(r["synthetic_recordings"])
-                    or r["recording_seconds"] or r["recording_hours"]):
+                    or r["recording_seconds"] or r["recording_hours"] or r["sampling_rates_hz"]):
                 raise ValueError(f"Unexpected measurements for {dataset}")
-            yield [label, fmt, "0", "0", *["—"] * 6]
+            yield [label, fmt, "0", "0", *["—"] * 7]
             continue
+        rates = [Decimal(v) for v in r["sampling_rates_hz"].split(";")]
+        if any(not hz.is_finite() or hz <= 0 for hz in rates) or rates != sorted(set(rates)):
+            raise ValueError(f"Expected distinct positive sampling rates in ascending order for {dataset}")
+        hz = "/".join(f"{v:f}" for v in rates)
         signal = int(r["compressed_signal_bytes"])
         raw = int(r["uncompressed_signal_bytes"])
         blocks = int(r["signal_blocks"])
@@ -98,7 +102,7 @@ def dataset_rows():
         time = duration(elapsed)
         if r["approximate_time"] == "1":
             time += "†"
-        yield [label, fmt, f"{subjects:,}", f"{count:,}", lo if lo == hi else f"{lo}–{hi}",
+        yield [label, fmt, f"{subjects:,}", f"{count:,}", lo if lo == hi else f"{lo}–{hi}", hz,
                f"{seconds / 3600:,.2f}", time, f"{signal / 2**20:,.0f}", *compression(raw, signal)]
         total_subjects += subjects
         total_seconds += seconds
@@ -108,7 +112,7 @@ def dataset_rows():
         total_time += elapsed
     if total_bytes + between != int(passes[-1]["db_after_bytes"]) - int(passes[0]["db_before_bytes"]):
         raise ValueError("Database growth does not reconcile")
-    yield ["Total", "—", f"{total_subjects:,}", f"{sum(expected.values()):,}", "—",
+    yield ["Total", "—", f"{total_subjects:,}", f"{sum(expected.values()):,}", "—", "—",
            f"{total_seconds / 3600:,.2f}", duration(total_time) + "†",
            f"{total_signal / 2**20:,.0f}", *compression(total_raw, total_signal)]
 
@@ -159,8 +163,8 @@ def render(name, heading, table, document):
 
 
 if __name__ == "__main__":
-    render("datasets", ["Dataset", "Format", "Subj.", "Rec.", "Channels", "Rec. Hours",
-                        "Load time", "Comp. (MiB)", "Ratio", "Storage savings"],
+    render("datasets", ["Dataset", "Format", "Subj.", "Rec.", "Ch.", "Hz", "Rec. Hours",
+                        "Load time", "Comp. (MiB)", "Ratio", "Savings"],
            dataset_rows(), HERE.parent / "README.md")
     render("queries", ["Query", "Rows", "Min (ms)", "Median (ms)", "P95 (ms)", "Max (ms)"],
            query_rows(), HERE / "README.md")
