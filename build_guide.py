@@ -7,6 +7,7 @@ import re
 import shutil
 from textwrap import indent
 
+from docs.database_tables import database_tables
 from docs.performance.select.channel_units import signal_label, source_label, unit_label
 
 root=Path(__file__).resolve().parent
@@ -21,7 +22,10 @@ def page(name,text):
 
 page("brainvis", (root / "BrainVis" / "README.md").read_text())
 page("server","# Prepare the server\n\n"+sections[1]+"\n## "+sections[2]+"\n## "+sections[3]+"\n## "+sections[4])
+page("tables", database_tables())
 page("schema", """# Database structure
+
+The [Database tables guide](tables.md) explains each table and gives an example for every field.
 
 ## Entity relationship diagram (ERD)
 

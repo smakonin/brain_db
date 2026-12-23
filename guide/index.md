@@ -43,7 +43,8 @@ with BrainDB() as db:
 | Get a few seconds of calibrated data | [Time and channel slicing](windows.md) |
 | Combine motor imagery from two corpora | [Cross-dataset epochs](epochs.md) |
 | Prepare arrays for classifiers or neural networks | [Training and testing](training.md) |
-| Understand a table or trace a foreign key | [Database structure and ERD](schema.md) |
+| Look up what a table or field means | [Database tables](tables.md) |
+| See how the tables connect | [Database structure and ERD](schema.md) |
 | Download recordings or inspect import speed | [Loader directory](loaders.md) and [Dataset benchmarks](benchmarks.md) |
 | Check database query speed | [Database performance](performance.md#query-performance) |
 

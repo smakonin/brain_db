@@ -7,6 +7,46 @@
 .md-nav {font-size:.77rem}
 .md-typeset table:not([class]) {font-size:.79em}
 
+/* Field names, plain-language descriptions and examples in the table guide. */
+.md-typeset .db-fields .md-typeset__table {
+  display: block;
+  width: 100%;
+}
+.md-typeset .db-fields table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border: 1px solid #c9dddd;
+  border-radius: .3rem;
+  overflow: hidden;
+  font-size: .82rem;
+  line-height: 1.4;
+}
+.md-typeset .db-fields table :is(th, td) {
+  min-width: 0;
+  padding: .55em .7em;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.md-typeset .db-fields thead th {
+  background: #075a59;
+  color: #fff;
+}
+.md-typeset .db-fields thead th:first-child { width: 23%; }
+.md-typeset .db-fields thead th:last-child { width: 24%; }
+.md-typeset .db-fields tbody th {
+  color: #163753;
+  border-top: 1px solid var(--md-typeset-table-color);
+}
+.md-typeset .db-fields tbody th code {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+}
+.md-typeset .db-fields tbody tr:nth-child(even) { background: #f4f8f8; }
+
 /* Keep every measurement visible in the two performance tables. */
 .md-typeset .results-table .md-typeset__table {
   display: block;

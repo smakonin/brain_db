@@ -47,7 +47,7 @@ markdown_extensions:
   - pymdownx.details
   - toc:
       permalink: true
-extra_css: ["style.css?v=3"]
+extra_css: ["style.css?v=4"]
 copyright: Copyright © 2026 Stephen Makonin · MIT licence
 nav:
   - Start here: index.md
@@ -64,6 +64,7 @@ nav:
     - All 15 loaders: loaders.md
     - Check upload status: status/index.md
     - Database structure: schema.md
+    - Database tables: tables.md
     - Database performance: performance.md
     - Dataset benchmarks: benchmarks.md
   - Help:

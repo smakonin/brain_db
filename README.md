@@ -2,7 +2,7 @@
 
 Store multichannel EEG, MEG, ECoG and auxiliary signals in MariaDB. Each of the 15 datasets has its own Python script. Run the script to download public files, validate a local recording or import the data. The scripts never download or upload data when you clone the repository.
 
-[Database diagram (PDF)](docs/brain_db_erd.pdf) · [LaTeX source](docs/brain_db_erd.tex) · [SQL schema](brain_db.sql) · [Performance report](docs/performance/) · [Import benchmarks](docs/performance/benchmarks/benchmarks.pdf) · [Two-file pilot](docs/performance/performance-note.pdf)
+[Database tables](https://makonin.com/brain_db/tables/) · [Database diagram (PDF)](docs/brain_db_erd.pdf) · [LaTeX source](docs/brain_db_erd.tex) · [SQL schema](brain_db.sql) · [Performance report](docs/performance/) · [Import benchmarks](docs/performance/benchmarks/benchmarks.pdf) · [Two-file pilot](docs/performance/performance-note.pdf)
 
 The canonical schema has 14 unprefixed tables. Each recording belongs to a dataset release, a pseudonymous subject and a use policy. Channels have independent sampling rates, calibration and units. The signal store retains the reader's numeric representation in compressed blocks. Event times are relative to recording start. An unknown class remains unknown.
 

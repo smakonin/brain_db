@@ -241,6 +241,7 @@ guide/brain_db_erd.png
 guide/brain_db_erd.tex
 guide/server.md
 guide/schema.md
+guide/tables.md
 guide/status/
 guide/select/
 guide/loaders.md
