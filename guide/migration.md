@@ -2,6 +2,11 @@
 
 You can move a populated `brain_db` to another server **without downloading or importing the EEG datasets again**. A duplicate is an independent snapshot. A migration switches the applications and writers to the new server. Neither procedure keeps two servers synchronized.
 
+!!! tip "Fun fact · How much time could you save?"
+    Loading **6,239 recordings across 12 datasets** took about **18 hours 55 minutes** of combined import time in the [SFU benchmark](benchmarks.md#dataset-imports), excluding downloads. OpenBMI alone accounted for 11 hours 26 minutes.
+
+    If a backup, transfer, restore and verification together take **3 hours**, you save about **15 hours 55 minutes (84%)** compared with running those imports one after another. Three hours is an illustrative estimate. For your own comparison, time the entire migration and subtract it from your sequential import time. Any avoided downloads save additional work.
+
 !!! warning "Keep InnoDB files together"
     Copying a live `/var/lib/mysql/brain_db/` directory, even through a bind mount, can leave the destination with inconsistent tables and missing InnoDB state. For a physical copy, take and prepare a complete backup using [MariaDB Backup](https://mariadb.com/docs/server/server-usage/backup-and-restore/mariadb-backup/full-backup-and-restore-with-mariadb-backup).
 
@@ -178,11 +183,94 @@ FROM brain_db.signal_block;
 
 Use the [Python library](windows.md) to compare the same recording IDs, channels and time ranges on both servers. Include the start and end of recordings from several releases. Compare decoded values, sampling frequencies, units and annotation times. Keep any clinical output private.
 
+## Set up BrainVis on the database server
+
+Run these steps on the **destination computer that runs MariaDB**. The browser connects to Nginx at `/BrainVis/`. Nginx forwards requests to Gunicorn on `127.0.0.1:8975`. BrainVis reads the local database through a Unix socket. Leave ports 3306 and 8975 closed to external clients.
+
+!!! warning "Decide who can reach the viewer"
+    This version has no application login. Restrict access to the approved network or VPN before enabling the route. Use [the HTTPS instructions](brainvis.md#https-complex-sites-and-manually-managed-proxies) for an internet-facing site. The automatic installation below targets a private HTTP site.
+
+### Prepare the destination
+
+Use a normal operator account with sudo access. Run the following from the root of a trusted `smakonin/brain_db` checkout. If needed, follow [Install and load](server.md) to clone the repository. A restored database already has recordings, so skip the dataset loaders.
+
+```bash
+sudo apt-get update
+sudo apt-get install -y nginx python3-venv curl
+sudo systemctl enable --now nginx
+sudo nginx -t
+sudo mariadb brain_db -e "SELECT @@socket;
+  SELECT TABLE_NAME, DEFINER FROM information_schema.VIEWS
+    WHERE TABLE_SCHEMA='brain_db';
+  SELECT User, Host FROM mysql.user WHERE User='brainvis_read';"
+umask 077
+mkdir -p "$HOME/.config/brainvis"
+chmod 700 "$HOME/.config/brainvis"
+reader="$HOME/.config/brainvis/reader.cnf"
+python3 -m venv "$HOME/.venvs/brainvis"
+"$HOME/.venvs/brainvis/bin/python" -m pip install -r BrainVis/requirements.txt
+```
+
+### Configure the local reader
+
+Keep this shell open so `$reader` points to the private option file. Choose the path that matches the inspection above.
+
+**Fresh setup or logical restore.** If the four BrainVis views, reader account and option file are all absent, run the following once. For a nonstandard socket, append `--socket /actual/socket/path` to the provisioning command.
+
+```bash
+sudo "$HOME/.venvs/brainvis/bin/python" -m BrainVis.provision --output "$reader" &&
+sudo chown "$(id -u):$(id -g)" "$reader" &&
+chmod 600 "$reader"
+```
+
+**Physical clone with an existing reader.** Skip provisioning. Check the view definers and run `sudo mariadb -e "SHOW GRANTS FOR 'brainvis_read'@'localhost';"`. The reader should only have SELECT access to the four filtered views. Have the DBA issue a destination-specific credential and store it in `$reader` with these settings. Replace the placeholder locally using a secure editor. The file must belong to the operator and have mode 0600. Changing the password on the isolated clone leaves the source account unchanged.
+
+```ini
+[client]
+user=brainvis_read
+password=REPLACE_WITH_DESTINATION_READER_PASSWORD
+database=brain_db
+socket=/run/mysqld/mysqld.sock
+```
+
+If only some objects exist, stop and have the DBA reconcile the account, grants and views. The provisioner refuses to overwrite them. Keep the loader key and administrative credentials out of BrainVis.
+
+### Verify access before starting the service
+
+Run both checks using the destination reader. Confirm that the list contains at least one scan and only the [approved releases](brainvis.md#1-load-the-collections-you-want). The second query must return zero. Check the administrator queries in the next section as well.
+
+```bash
+mariadb --defaults-file="$reader" -e "
+  SELECT dataset, version, COUNT(*) AS scans FROM brainvis_scan GROUP BY dataset, version;
+  SELECT COUNT(*) AS controlled FROM brainvis_scan
+    WHERE dataset IN ('DEAP','DREAMER','SEED','TUEG','TUSZ');"
+```
+
+### Install and test the web service
+
+Replace `lab.example.edu` with the destination DNS name. Choose **one** of the following commands in the same Bash shell.
+
+- For an existing single-host HTTP site, set `site=(--site /etc/nginx/conf.d/lab.conf)` using the actual site file.
+- For an unused hostname that already resolves to this server, set `site=(--new-site lab.example.edu)`.
+
+Run the installer as the operator. The first pass checks a real waveform through a temporary Nginx instance. Only proceed with installation if the check succeeds.
+
+```bash
+python3 BrainVis/deploy/install.py "${site[@]}" --check &&
+python3 BrainVis/deploy/install.py "${site[@]}"
+sudo nginx -t
+systemctl is-active mariadb brainvis nginx
+curl -fsS -H 'Host: lab.example.edu' http://127.0.0.1/BrainVis/api/scans/start >/dev/null &&
+echo 'BrainVis scan API responded'
+```
+
+Open `http://lab.example.edu/BrainVis/` from an authorized computer. Select a known scan, play a signal and check its annotations. If you see HTTP 502, check `systemctl status brainvis` and `sudo journalctl -u brainvis -n 50` privately. See [Run BrainVis](brainvis.md) for upgrades, HTTPS and troubleshooting.
+
 ## Reconnect applications and manage access
 
 - **Accounts.** A physical restore includes the source database accounts. Review grants, view definers and credentials before allowing connections. A logical restore requires new grants. Follow [Install and load](server.md) to create only the accounts the new host needs.
 - **Imports.** Keep the original subject key in separate protected storage. Provision it securely only on an authorized writer that will continue the same import history. A newly generated key changes subject tokens and duplicate detection. A read-only analysis host does not need this key.
-- **BrainVis.** A logical restore needs the four filtered views and reader provisioned through [Run BrainVis](brainvis.md). On a physical clone, review the existing reader and views before configuring the service. Keep public access disabled until the query below returns zero and the visible release list matches the approved list.
+- **BrainVis.** After [local setup](#set-up-brainvis-on-the-database-server), run these checks as an administrator. Keep public access disabled until the first query returns zero and the release list matches the approved list.
 - **Files outside MariaDB.** Repository code, source EDF archives, loader checkpoints, web services and host configuration require separate handling. Avoid copying private SSH keys or starting a second loader from a stale checkpoint.
 
 ```sql
@@ -190,7 +278,7 @@ SELECT COUNT(*) AS unexpected_public_recordings
 FROM brain_db.brainvis_scan s
 JOIN brain_db.recording r USING (recording_id)
 JOIN brain_db.use_policy p USING (policy_id)
-WHERE p.access_tier <> 'public' OR s.dataset IN ('TUEG','TUSZ','DEAP','DREAMER');
+WHERE p.access_tier <> 'public' OR s.dataset IN ('TUEG','TUSZ','DEAP','DREAMER','SEED');
 
 SELECT dataset, version, COUNT(*) AS visible_recordings
 FROM brain_db.brainvis_scan GROUP BY dataset, version ORDER BY dataset, version;
