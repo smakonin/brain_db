@@ -62,7 +62,7 @@ nav:
     - API reference: api.md
   - Data management:
     - Install and load: server.md
-    - Database migration and duplication: migration.md
+    - Migration and duplication: migration.md
     - All 15 loaders: loaders.md
     - Check upload status: status/index.md
     - Database structure: schema.md

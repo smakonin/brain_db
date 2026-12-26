@@ -1,4 +1,4 @@
-# Database migration and duplication
+# Migration and duplication
 
 You can move a populated `brain_db` to another server **without downloading or importing the EEG datasets again**. A duplicate is an independent snapshot. A migration switches the applications and writers to the new server. Neither procedure keeps two servers synchronized.
 
