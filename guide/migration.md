@@ -7,8 +7,6 @@ You can move a populated `brain_db` to another server **without downloading or i
 
     At SFU, TUEG took 32 hours 34 minutes to download and TUSZ took 58 minutes. The [other 12 datasets](benchmarks.md#dataset-imports) would take about 5½ hours at TUEG’s average download speed of 15 MB/s. Import time includes about 75 hours for TUEG with four workers at 6.5 MB/s.
 
-    We started importing TUEG while it was downloading at SFU. If the entire TUEG download overlaps with importing at the same rate, a 24-hour migration could still save **about 83 hours**.
-
 !!! warning "Keep InnoDB files together"
     Copying a live `/var/lib/mysql/brain_db/` directory, even through a bind mount, can leave the destination with inconsistent tables and missing InnoDB state. For a physical copy, take and prepare a complete backup using [MariaDB Backup](https://mariadb.com/docs/server/server-usage/backup-and-restore/mariadb-backup/full-backup-and-restore-with-mariadb-backup).
 
