@@ -9,7 +9,7 @@ The canonical schema has 14 unprefixed tables. Each recording belongs to a datas
 
 [Search the documentation](https://makonin.com/brain_db/) · [Python API](https://makonin.com/brain_db/api/) · [Train and test](https://makonin.com/brain_db/training/) · [MIT licence](LICENSE)
 
-Use [remote_brain.py](examples/remote_brain.py) to [query SFU’s MariaDB database from your workstation](https://makonin.com/brain_db/remote/) with the full `BrainDB` library. The script opens an SSH tunnel and prompts for your own database login.
+Use [remote_brain.py](examples/remote_brain.py) to [query SFU’s MariaDB database from your workstation](https://makonin.com/brain_db/remote/) with the full `BrainDB` library. The script opens an SSH tunnel and uses MariaDB Unix socket authentication by default. Use `--db-password` for a separate MariaDB login.
 
 ## Run BrainVis after importing recordings
 

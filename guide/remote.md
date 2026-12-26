@@ -41,7 +41,17 @@ python3 remote_brain.py
 
 Enter your **SSH username** for `ensc-mcl-39.engineering.sfu.ca` and follow the SSH prompts. On a first connection, verify the host fingerprint with the server administrator before accepting it.
 
-Next, enter your **MariaDB username** and **MariaDB password**. These may differ from your SSH login. The password stays hidden as you type. Your SSH account needs permission to forward connections, and your database account needs read access to the selected data.
+If your lab account uses **Unix socket authentication**, the SSH login is all you need. When SSH asks for your password, type it in Terminal and press Return. The characters stay hidden as you type. The script uses the same username for MariaDB. There is no separate database password prompt.
+
+### If you have a separate MariaDB password
+
+For a password-based database account, use this command instead.
+
+```bash
+python3 remote_brain.py --db-password
+```
+
+After SSH connects, enter your MariaDB username and password. You can combine `--db-password` with `--mix`. In your own Python code, use `connect(db_password=True)` for this login method.
 
 ## Check the result
 
@@ -99,6 +109,6 @@ You can also call `db.epochs()` or stream larger selections with `db.batches()`.
 
 ## Connection problems
 
-- **Missing Linux socket or error 2003**. The old path `/run/mysqld/mysqld.sock` refers to a file on the database server. This script creates a private temporary socket on your workstation and forwards it to the server’s `127.0.0.1:3306`. It ignores `BRAIN_DATABASE_URL`. You do not need a local MariaDB server.
+- **Missing Linux socket or error 2003**. The old path `/run/mysqld/mysqld.sock` refers to a file on the database server. The script creates a private temporary socket on your workstation. SSH forwards it to the MariaDB socket on the server by default. With `--db-password`, SSH forwards it to the server’s `127.0.0.1:3306` instead. It ignores `BRAIN_DATABASE_URL`. You do not need a local MariaDB server.
 - **SSH login failed**. Check the VPN, hostname and SSH account. If SSH reports that forwarding is prohibited, ask the administrator whether your account allows it.
-- **MariaDB access denied**. Check the database login and ask whether the reader account accepts TCP connections from the server’s loopback address. An account limited to Unix socket authentication requires a different configuration. Never put passwords in the script or send them by email.
+- **MariaDB access denied**. For the default connection, check that your server login has a matching MariaDB account configured for Unix socket authentication. For `--db-password`, check that your database account accepts connections from the server’s loopback address. Both methods require read permission for the requested data. Never put passwords in the script or send them by email.

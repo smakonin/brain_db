@@ -8,7 +8,7 @@ Use **brain_db** to explore EEG, MEG and ECoG recordings in MariaDB. Select the 
 
 ## Try one recording
 
-**From your workstation**, [connect to SFU’s MariaDB database with Python](remote.md). Use your SSH and database accounts on the SFU network or VPN. The example returns a two-second EEGMMI window and shows how to combine labelled trials from EEGMMI and BCICIV_1 with the same `BrainDB` client.
+**From your workstation**, [connect to SFU’s MariaDB database with Python](remote.md). Connect to the SFU network or VPN and use your authorized SSH login. The example returns a two-second EEGMMI window and shows how to combine labelled trials from EEGMMI and BCICIV_1 with the same `BrainDB` client.
 
 [Download remote_brain.py](remote_brain.py){ download="remote_brain.py" } · [Run your own queries](remote.md#write-your-own-queries)
 

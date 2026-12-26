@@ -19,13 +19,14 @@ CHANNELS = ["C3", "Cz", "C4"]
 
 
 @contextmanager
-def tunnel(ssh_user):
+def tunnel(ssh_user, *, db_password=False):
     """Create a private local socket forwarded to MariaDB on the SFU host."""
     with TemporaryDirectory(dir="/tmp") as folder:
         path = Path(folder) / "db.sock"
+        target = "127.0.0.1:3306" if db_password else "/run/mysqld/mysqld.sock"
         command = [
             "ssh", "-NT", "-S", "none", "-o", "ExitOnForwardFailure=yes",
-            "-o", "ConnectTimeout=15", "-L", f"{path}:127.0.0.1:3306",
+            "-o", "ConnectTimeout=15", "-L", f"{path}:{target}",
             "-l", ssh_user, HOST,
         ]
         with subprocess.Popen(command) as ssh:
@@ -47,17 +48,20 @@ def tunnel(ssh_user):
 
 
 @contextmanager
-def connect():
-    """Yield the normal BrainDB client for the duration of the SSH session."""
+def connect(*, db_password=False):
+    """Use the SSH identity for MariaDB, or request a separate TCP login."""
     ssh_user = input(f"SSH username on {HOST}: ").strip()
     if not ssh_user:
         raise ValueError("Enter your SSH username.")
-    with tunnel(ssh_user) as path:
-        reader = input("MariaDB username: ").strip()
-        if not reader:
-            raise ValueError("Enter your MariaDB username.")
+    with tunnel(ssh_user, db_password=db_password) as path:
+        reader, password = ssh_user, None
+        if db_password:
+            reader = input("MariaDB username: ").strip()
+            if not reader:
+                raise ValueError("Enter your MariaDB username.")
+            password = getpass("MariaDB password: ")
         url = URL.create(
-            "mysql+pymysql", username=reader, password=getpass("MariaDB password: "),
+            "mysql+pymysql", username=reader, password=password,
             database="brain_db", query={"unix_socket": path, "connect_timeout": "15"},
         )
         with BrainDB(url) as db:
@@ -90,8 +94,10 @@ def mixed_epochs(db):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mix", action="store_true", help="Also combine EEGMMI and BCICIV_1")
+    parser.add_argument("--db-password", action="store_true",
+                        help="Use a separate MariaDB login over TCP instead of Unix socket authentication")
     args = parser.parse_args()
-    with connect() as db:
+    with connect(db_password=args.db_password) as db:
         print(db.datasets())
         window = first_window(db)
         print("EEGMMI run 04, C3/Cz/C4, 128 Hz, µV:", window.data.shape)
@@ -107,7 +113,7 @@ if __name__ == "__main__":
         main()
     except DBAPIError as exc:
         code = exc.orig.args[0] if exc.orig.args else None
-        if code in (1044, 1045, 1142):
+        if code in (1044, 1045, 1142, 1698):
             raise SystemExit("Check your MariaDB login and read permissions for brain_db.") from None
         raise SystemExit(f"MariaDB error {code}. Check SSH forwarding and database access.") from None
     except (OSError, LookupError, ValueError) as exc:

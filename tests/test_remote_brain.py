@@ -43,35 +43,45 @@ def test_queries():
         assert list(mixed.y) == ["MI:left", "MI:right"] * 2
 
 
-def test_connection(monkeypatch):
+@pytest.mark.parametrize("use_password", [False, True])
+def test_connection(monkeypatch, use_password):
     @contextmanager
-    def fake_tunnel(user):
+    def fake_tunnel(user, *, db_password):
+        assert db_password == use_password
         assert user == "ssh-user"
         yield "/tmp/test.sock"
 
-    answers = iter(["ssh-user", "db-user"])
+    answers = iter(["ssh-user", "db-user"] if use_password else ["ssh-user"])
     monkeypatch.setattr("builtins.input", lambda prompt: next(answers))
-    monkeypatch.setattr(example, "getpass", lambda prompt: "test@/#:%")
+    monkeypatch.setattr(example, "getpass", lambda prompt: "test@/#:%" if use_password else pytest.fail("Unexpected password prompt"))
     monkeypatch.setattr(example, "tunnel", fake_tunnel)
     monkeypatch.setenv("BRAIN_DATABASE_URL", "invalid-old-socket")
-    with example.connect() as db:
+    with example.connect(db_password=use_password) as db:
         assert isinstance(db, BrainDB)
         args = db.engine.dialect.create_connect_args(db.engine.url)[1]
         assert args["unix_socket"] == "/tmp/test.sock"
-        assert args["user"] == "db-user" and args["password"] == "test@/#:%"
+        if use_password:
+            assert args["user"] == "db-user" and args["password"] == "test@/#:%"
+        else:
+            assert args["user"] == "ssh-user" and not args.get("password")
         assert args["database"] == "brain_db" and args["connect_timeout"] == 15
 
 
-def test_failed_ssh_cleans_up(monkeypatch):
+@pytest.mark.parametrize("use_password, target", [
+    (False, "/run/mysqld/mysqld.sock"), (True, "127.0.0.1:3306"),
+])
+def test_failed_ssh_cleans_up(monkeypatch, use_password, target):
     popen = subprocess.Popen
     paths = []
 
     def fail(command):
-        paths.append(Path(command[command.index("-L") + 1].split(":")[0]))
+        path, destination = command[command.index("-L") + 1].split(":", 1)
+        assert destination == target
+        paths.append(Path(path))
         return popen(["/usr/bin/false"])
 
     monkeypatch.setattr(example.subprocess, "Popen", fail)
     with pytest.raises(ConnectionError, match="SSH failed"):
-        with example.tunnel("test"):
+        with example.tunnel("test", db_password=use_password):
             pytest.fail("Failed SSH must not yield a connection")
     assert not paths[0].parent.exists()
