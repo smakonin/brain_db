@@ -1,25 +1,35 @@
-# Query SFU’s MariaDB database from Python
+# Remote Query
 
-Run Python on your Mac or Linux workstation and use the full `brain_db` library to search recordings, read signals and combine datasets. The example opens an SSH tunnel to `ensc-mcl-39.engineering.sfu.ca` and connects to MariaDB on that server. The resulting arrays live in your Python session.
+Use the `brain_db` Python library on your Mac or Linux workstation to query SFU’s MariaDB database directly. The script opens an SSH tunnel for you. You do not need to edit the file, set `BRAIN_DATABASE_URL` or install MariaDB on your computer.
 
 [Download remote_brain.py](remote_brain.py){ .md-button .md-button--primary download="remote_brain.py" }
 [View the source](https://github.com/smakonin/brain_db/blob/main/examples/remote_brain.py)
 
 ## Run the example
 
-Connect to the SFU network or VPN. You need an SSH login on the server with local forwarding allowed, a MariaDB account with read access to the relevant data, and the [Python library](install.md). If you already installed `brain_db`, use that same Python environment.
-
-In Terminal, change to your project folder. Download the file with the button above or run the first command below. Then run the second command.
+1. Connect to the SFU network or VPN.
+2. Download **remote_brain.py** using the button above and save it in **Downloads**.
+3. Open Terminal and activate the Python environment where you [installed the library](install.md). If it is already active, keep using it.
+4. Run these commands.
 
 ```bash
-curl -fLO https://makonin.com/brain_db/remote_brain.py
+cd ~/Downloads
 python remote_brain.py
 ```
 
-1. Enter your **SSH username**. Follow the usual SSH prompts. On a first connection, verify the host fingerprint with the server administrator before accepting it.
-2. Enter your **MariaDB username** and **MariaDB password** when prompted. These may differ from your SSH login. The password stays hidden as you type.
+Enter your **SSH username** for `ensc-mcl-39.engineering.sfu.ca` and follow the SSH prompts. On a first connection, verify the host fingerprint with the server administrator before accepting it.
 
-The example prints the dataset summary from `db.datasets()`, finds a human EEGMMI run 04 and reads the first two seconds with `db.window()`. Expect `(3, 256)` for C3, Cz and C4 at 128 Hz in microvolts.
+Next, enter your **MariaDB username** and **MariaDB password**. These may differ from your SSH login. The password stays hidden as you type. Your SSH account needs permission to forward connections, and your database account needs read access to the selected data.
+
+## Check the result
+
+You should see the dataset summary from `db.datasets()` followed by this line for the first two seconds of EEGMMI run 04.
+
+```text
+EEGMMI run 04, C3/Cz/C4, 128 Hz, µV: (3, 256)
+```
+
+The three rows contain 256 samples each. To combine recordings from two datasets, run `python remote_brain.py --mix` in the same folder.
 
 ## Write your own queries
 

@@ -2,7 +2,7 @@
 
 Use Python 3.11 or later and Git. You can import `brain_db` in any script, notebook or application that uses the Python environment where you installed it. You can try the library offline without MariaDB, credentials or EEG files.
 
-To query SFU’s database from a Mac or Linux workstation, install the library below and follow the [remote BrainDB example](remote.md). You will need your own SSH and MariaDB accounts.
+Already installed `brain_db`? Go to [Remote Query](remote.md) to download the Python example and connect to SFU’s database from your workstation.
 
 ## Install once per environment
 

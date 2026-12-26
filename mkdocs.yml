@@ -53,8 +53,8 @@ nav:
   - Start here: index.md
   - Run BrainVis: brainvis.md
   - Python library:
-    - Query MariaDB remotely: remote.md
     - Install and run: install.md
+    - Remote Query: remote.md
     - Search recordings: search.md
     - Slice signals: windows.md
     - Mix datasets: epochs.md
