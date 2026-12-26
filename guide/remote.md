@@ -5,12 +5,34 @@ Use the `brain_db` Python library on your Mac or Linux workstation to query SFUâ
 [Download remote_brain.py](remote_brain.py){ .md-button .md-button--primary download="remote_brain.py" }
 [View the source](https://github.com/smakonin/brain_db/blob/main/examples/remote_brain.py)
 
+## Install the Python packages
+
+If you already installed `brain_db`, activate that environment and [run the example](#run-the-example). No extra Python packages are needed for remote queries.
+
+For a new installation, use **Python 3.11 or later**. You also need **Git** to install the library and **OpenSSH** (`ssh`) for the tunnel. You can check for these command-line tools in Terminal with `git --version` and `ssh -V`.
+
+Activate your existing Python environment. If you need a new one, run these commands first.
+
+```bash
+python3 -m venv ~/brain_db_env
+source ~/brain_db_env/bin/activate
+```
+
+Install the library once in the active environment.
+
+```bash
+python -m pip install "git+https://github.com/smakonin/brain_db.git"
+```
+
+This installs `brain_db` and its four required packages. **SQLAlchemy** and **PyMySQL** connect to MariaDB. **NumPy** and **SciPy** handle signal arrays and resampling.
+
+If you created `~/brain_db_env` above, run `source ~/brain_db_env/bin/activate` whenever you open a new terminal.
+
 ## Run the example
 
 1. Connect to the SFU network or VPN.
 2. Download **remote_brain.py** using the button above and save it in **Downloads**.
-3. Open Terminal and activate the Python environment where you [installed the library](install.md). If it is already active, keep using it.
-4. Run these commands.
+3. In the same Python environment, run these commands.
 
 ```bash
 cd ~/Downloads
