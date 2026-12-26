@@ -53,6 +53,7 @@ nav:
   - Start here: index.md
   - Run BrainVis: brainvis.md
   - Python library:
+    - Read EEG remotely: remote.md
     - Install and run: install.md
     - Search recordings: search.md
     - Slice signals: windows.md

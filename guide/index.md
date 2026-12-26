@@ -8,31 +8,13 @@ Use **brain_db** to explore EEG, MEG and ECoG recordings in MariaDB. Select the 
 
 ## Try one recording
 
-Install the Python package with Python 3.11 or later. The command installs directly from GitHub.
+**On your workstation** you can read real EEG samples from SFU through BrainVis. Connect to the SFU network or VPN and open the [remote Python example](remote.md). It reads two seconds of EEGMMI run 04 and returns a NumPy array of shape `(3, 256)`. You do not need a local database or a database login.
 
-```bash
-python -m pip install "git+https://github.com/smakonin/brain_db.git"
-python -m brain_db demo
-```
+[Download remote_eeg.py](remote_eeg.py){ download="remote_eeg.py" } · [Run it on your computer](remote.md)
 
-The demo runs in memory with synthetic data. For real recordings, follow the [database connection guide](https://makonin.com/brain_db/search/) to set **BRAIN_DATABASE_URL** to your authorized SQLAlchemy connection. For example, a local reader account authenticated through a Unix socket can use the following.
+**For an offline demo**, [install the Python library](install.md) and run `python -m brain_db demo` to work with synthetic signals.
 
-```bash
-export BRAIN_DATABASE_URL='mysql+pymysql://brain_reader@localhost/brain_db?unix_socket=/run/mysqld/mysqld.sock'
-```
-
-This example uses the [EEGMMI sample](loaders.md#eegmmi). A fresh installation needs at least one imported recording.
-
-```python
-from brain_db import BrainDB
-
-with BrainDB() as db:
-    print(db.datasets())
-    run = db.recordings(datasets="EEGMMI", runs="04")[0]
-    window = db.window(run["recording_id"], channels=["C3", "Cz", "C4"],
-                       start=0, stop=2, fs=128, unit="uV")
-    print(window.data.shape)  # (3, 256)
-```
+**For direct database access**, see [Connect to MariaDB](install.md#read-a-real-database). Only use the Linux socket example on the database server itself.
 
 ## Choose a task
 

@@ -9,6 +9,8 @@ The canonical schema has 14 unprefixed tables. Each recording belongs to a datas
 
 [Search the documentation](https://makonin.com/brain_db/) · [Python API](https://makonin.com/brain_db/api/) · [Train and test](https://makonin.com/brain_db/training/) · [MIT licence](LICENSE)
 
+On the SFU network or VPN, [read real EEG remotely](https://makonin.com/brain_db/remote/) with [remote_eeg.py](examples/remote_eeg.py). The example uses BrainVis and needs only NumPy and SciPy.
+
 ## Run BrainVis after importing recordings
 
 [BrainVis setup and Nginx installer](BrainVis/README.md) · [Searchable setup guide](https://makonin.com/brain_db/brainvis/)

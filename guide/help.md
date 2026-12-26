@@ -1,5 +1,11 @@
 # Troubleshooting
 
+## Python cannot connect to MySQL on localhost
+
+If PyMySQL reports error 2003 with `[Errno 2] No such file or directory`, check the socket path in your connection settings. The Linux example looks for `/run/mysqld/mysqld.sock` on the computer running Python. On a Mac, `localhost` means the Mac itself.
+
+To read EEG from SFU, follow the [remote Python example](remote.md). It ignores `BRAIN_DATABASE_URL`. You can remove the local setting from your current terminal with `unset BRAIN_DATABASE_URL`.
+
 ## My query returned no recordings
 
 Call `db.datasets()` and inspect `db.recordings()` before adding filters. Check release names, two-digit run codes and partitions. An evaluation file can have no known events. The default epoch origin excludes synthetic recordings.

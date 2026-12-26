@@ -2,6 +2,8 @@
 
 Use Python 3.11 or later and Git. You can import `brain_db` in any script, notebook or application that uses the Python environment where you installed it. You can try the library offline without MariaDB, credentials or EEG files.
 
+To read real EEG from your workstation on the SFU network or VPN, start with the [remote Python example](remote.md). It works in an existing environment with NumPy and SciPy.
+
 ## Install once per environment
 
 Choose your existing project environment or create one. On macOS and Linux, open a terminal in your project directory and run the following.
@@ -61,7 +63,7 @@ Run `python try_brain.py`. The array contains three rows of 256 samples. Closing
 
 ## Read a real database
 
-Ask the administrator for a read-only connection to an imported database. Follow the [reader account instructions](search.md) if you manage the server. With a local Linux reader account using Unix socket authentication, run the following in the same shell.
+For direct SQL access, ask the administrator for a read-only connection to an imported database. Follow the [reader account instructions](search.md) if you manage the server. With a local Linux reader account using Unix socket authentication, run the following in the same shell.
 
 ```bash
 export BRAIN_DATABASE_URL='mysql+pymysql://brain_reader@localhost/brain_db?unix_socket=/run/mysqld/mysqld.sock'
@@ -70,7 +72,20 @@ python -m brain_db datasets
 
 The command lists dataset names, releases, participant counts and recording counts. The socket example runs on the database host. If you work remotely, use the connection settings approved by your administrator. Keep credentials out of scripts and version control.
 
-In your script change `with BrainDB.demo() as db:` to `with BrainDB() as db:`. Check that the requested channels exist with `db.channels(recording_id)` before selecting a window. [Find recordings](search.md), [slice signals](windows.md) or [combine datasets](epochs.md).
+For the [EEGMMI sample](loaders.md#eegmmi), use the following after importing run 04.
+
+```python
+from brain_db import BrainDB
+
+with BrainDB() as db:
+    print(db.datasets())
+    run = db.recordings(datasets="EEGMMI", runs="04")[0]
+    window = db.window(run["recording_id"], channels=["C3", "Cz", "C4"],
+                       start=0, stop=2, fs=128, unit="uV")
+    print(window.data.shape)  # (3, 256)
+```
+
+For other recordings, check that the requested channels exist with `db.channels(recording_id)` before selecting a window. [Find recordings](search.md), [slice signals](windows.md) or [combine datasets](epochs.md).
 
 ## Use a notebook or IDE
 

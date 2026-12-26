@@ -9,7 +9,7 @@ CREATE USER 'brain_reader'@'localhost' IDENTIFIED VIA unix_socket;
 GRANT SELECT ON `brain\_db`.* TO 'brain_reader'@'localhost';
 ```
 
-Use the [connection example](index.md) in a shell running as that Linux user. Keep credentials outside source code and notebooks. Passing an existing SQLAlchemy Engine to `BrainDB(engine)` also works. The caller owns that engine.
+Use the [connection example](install.md#read-a-real-database) in a shell running as that Linux user. Keep credentials outside source code and notebooks. Passing an existing SQLAlchemy Engine to `BrainDB(engine)` also works. The caller owns that engine.
 
 ## Browse the catalogue
 
