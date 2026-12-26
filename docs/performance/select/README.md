@@ -32,6 +32,57 @@ Each time covers the complete result, including transfer and fetching all rows. 
 - **Annotation counts** groups all annotations into 57 combinations of release and action, including unlabelled events.
 - **Signal blocks** fetches the first 32,768 samples on each of the first three EEG channels of the lowest eligible recording ID. The three blocks contained 361,117 compressed bytes. Decompression and further processing are outside the timed interval.
 
+### Reproduce the 1,554 EEG recordings
+
+On **21 December 2026 at 17:59 UTC**, the high-density EEG query matched **1,554 of 6,239 recordings** across 12 releases. Only two releases contributed matches. Each qualifying channel had to be an EEG channel sampled at 128 Hz or higher.
+
+| Dataset | Release | Qualifying EEG channels per recording | Recordings |
+|---|---|---:|---:|
+| EEGMMI | `1.0.0` | 64 | 1,526 |
+| High Gamma Dataset (HGD) | `gin-edf-snapshot` | 128 | 28 |
+
+Connect to `brain_db` with read access and paste either query into the MariaDB client, including the final semicolon. Each row represents one recording. The `channels` column counts qualifying EEG channels.
+
+#### Search all loaded releases
+
+This is the original benchmark query. It searches every release in your database, so additional imports can change the row count.
+
+```sql
+SELECT r.recording_id, COUNT(*) AS channels
+FROM recording r
+JOIN channel c USING (recording_id)
+WHERE c.channel_type = 'EEG'
+  AND c.fs_hz >= 128
+GROUP BY r.recording_id
+HAVING COUNT(*) >= 64
+ORDER BY r.recording_id;
+```
+
+#### Check the original count on a larger database
+
+Use this version to restrict the search to the two releases above. You can leave all other datasets in place.
+
+```sql
+SELECT r.recording_id, COUNT(*) AS channels
+FROM recording r
+JOIN channel c USING (recording_id)
+JOIN dataset_release dr USING (release_id)
+JOIN dataset d USING (dataset_id)
+WHERE c.channel_type = 'EEG'
+  AND c.fs_hz >= 128
+  AND (
+      (d.acronym = 'EEGMMI' AND dr.version = '1.0.0')
+      OR (d.acronym = 'HGD' AND dr.version = 'gin-edf-snapshot')
+  )
+GROUP BY r.recording_id
+HAVING COUNT(*) >= 64
+ORDER BY r.recording_id;
+```
+
+With both releases complete and unchanged, the MariaDB client should report `1554 rows in set`. If the count differs, check the release names, versions and recording counts against the table above. Recording IDs can vary with import order.
+
+The filtered query checks the count. To repeat the timing experiment, use the original query through `query_performance.py` with the full 12-release inventory. The extra joins and filters change the work MariaDB performs.
+
 ### How the benchmark ran
 
 One client used a read-only transaction and a loopback TCP connection to MariaDB 10.11.14. Each query ran once to warm up, then 30 times in succession. The timer covered SQL execution, transfer and fetching rows through SQLAlchemy and PyMySQL. Connection setup and inventory verification ran outside the timed interval.
