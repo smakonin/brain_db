@@ -5,7 +5,7 @@ You can move a populated `brain_db` to another server **without downloading or i
 !!! tip "Fun fact · How much time could you save?"
     Moving all **14 datasets** in 24 hours could save **about 116 hours** — nearly five days. Downloading everything first would take about **39 hours**, followed by **101 hours** to import **85,210 recordings**. That’s **140 hours** to rebuild from scratch.
 
-    At SFU, TUEG took 32 hours 34 minutes to download and TUSZ took 58 minutes. The [other 12 datasets](benchmarks.md#dataset-imports) would take about 5½ hours at the download speed of 15 MB/s. Import time includes about 75 hours for TUEG with four workers at 6.5 MB/s.
+    At SFU, TUEG took 32 hours 34 minutes to download and TUSZ took 58 minutes. The [other 12 datasets](benchmarks.md#dataset-imports) would take about 5½ hours at 15 MB/s. Import time includes about 75 hours for TUEG with four workers at 6.5 MB/s.
 
 !!! warning "Keep InnoDB files together"
     Copying a live `/var/lib/mysql/brain_db/` directory, even through a bind mount, can leave the destination with inconsistent tables and missing InnoDB state. For a physical copy, take and prepare a complete backup using [MariaDB Backup](https://mariadb.com/docs/server/server-usage/backup-and-restore/mariadb-backup/full-backup-and-restore-with-mariadb-backup).
