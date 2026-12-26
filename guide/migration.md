@@ -3,9 +3,9 @@
 You can move a populated `brain_db` to another server **without downloading or importing the EEG datasets again**. A duplicate is an independent snapshot. A migration switches the applications and writers to the new server. Neither procedure keeps two servers synchronized.
 
 !!! tip "Fun fact · How much time could you save?"
-    Loading **6,239 recordings across 12 datasets** took about **18 hours 55 minutes** of combined import time in the [SFU benchmark](benchmarks.md#dataset-imports), excluding downloads. OpenBMI alone accounted for 11 hours 26 minutes.
+    If you can migrate all **14 datasets** in 24 hours, you could save **about 77 hours** compared with importing them again. That’s more than three days saved before counting any downloads.
 
-    If a backup, transfer, restore and verification together take **3 hours**, you save about **15 hours 55 minutes (84%)** compared with running those imports one after another. Three hours is an illustrative estimate. For your own comparison, time the entire migration and subtract it from your sequential import time. Any avoided downloads save additional work.
+    Rebuilding all **85,210 recordings** in sequence would take about **101 hours** at the SFU benchmark rates. The [first 12 datasets](benchmarks.md#dataset-imports) took about 19 hours and TUSZ took nearly 7 hours. At the four-worker rate of 6.5 MB/s, TUEG alone would take about 75 hours.
 
 !!! warning "Keep InnoDB files together"
     Copying a live `/var/lib/mysql/brain_db/` directory, even through a bind mount, can leave the destination with inconsistent tables and missing InnoDB state. For a physical copy, take and prepare a complete backup using [MariaDB Backup](https://mariadb.com/docs/server/server-usage/backup-and-restore/mariadb-backup/full-backup-and-restore-with-mariadb-backup).
