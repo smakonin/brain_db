@@ -2,7 +2,7 @@
 
 Use Python 3.11 or later and Git. You can import `brain_db` in any script, notebook or application that uses the Python environment where you installed it. You can try the library offline without MariaDB, credentials or EEG files.
 
-To read real EEG from your workstation on the SFU network or VPN, start with the [remote Python example](remote.md). It works in an existing environment with NumPy and SciPy.
+To query SFU’s database from a Mac or Linux workstation, install the library below and follow the [remote BrainDB example](remote.md). You will need your own SSH and MariaDB accounts.
 
 ## Install once per environment
 
@@ -63,7 +63,7 @@ Run `python try_brain.py`. The array contains three rows of 256 samples. Closing
 
 ## Read a real database
 
-For direct SQL access, ask the administrator for a read-only connection to an imported database. Follow the [reader account instructions](search.md) if you manage the server. With a local Linux reader account using Unix socket authentication, run the following in the same shell.
+From a workstation, use [BrainDB over SSH](remote.md). The following instructions are for Python running on the Linux database server itself. Follow the [reader account instructions](search.md) if you manage the server. With a local Linux reader account using Unix socket authentication, run the following in the same shell.
 
 ```bash
 export BRAIN_DATABASE_URL='mysql+pymysql://brain_reader@localhost/brain_db?unix_socket=/run/mysqld/mysqld.sock'

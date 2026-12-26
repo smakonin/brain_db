@@ -8,13 +8,13 @@ Use **brain_db** to explore EEG, MEG and ECoG recordings in MariaDB. Select the 
 
 ## Try one recording
 
-**On your workstation** you can read real EEG samples from SFU through BrainVis. Connect to the SFU network or VPN and open the [remote Python example](remote.md). It reads two seconds of EEGMMI run 04 and returns a NumPy array of shape `(3, 256)`. You do not need a local database or a database login.
+**From your workstation**, [connect to SFU’s MariaDB database with Python](remote.md). Use your SSH and database accounts on the SFU network or VPN. The example returns a two-second EEGMMI window and shows how to combine labelled trials from EEGMMI and BCICIV_1 with the same `BrainDB` client.
 
-[Download remote_eeg.py](remote_eeg.py){ download="remote_eeg.py" } · [Run it on your computer](remote.md)
+[Download remote_brain.py](remote_brain.py){ download="remote_brain.py" } · [Run your own queries](remote.md#write-your-own-queries)
 
 **For an offline demo**, [install the Python library](install.md) and run `python -m brain_db demo` to work with synthetic signals.
 
-**For direct database access**, see [Connect to MariaDB](install.md#read-a-real-database). Only use the Linux socket example on the database server itself.
+**On the database server**, use the [local Linux socket instructions](install.md#read-a-real-database).
 
 ## Choose a task
 

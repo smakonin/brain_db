@@ -252,7 +252,7 @@ guide/classification/
 guide/benchmarks/
 guide/benchmarks.md
 guide/brainvis.md
-guide/remote_eeg.py
+guide/remote_brain.py
 
 # SSH identities, certificates and local credential stores
 .ssh/

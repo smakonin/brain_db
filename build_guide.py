@@ -20,7 +20,7 @@ def body(i):
 def page(name,text):
     (guide/f"{name}.md").write_text(text.strip()+"\n")
 
-shutil.copyfile(root / "examples" / "remote_eeg.py", guide / "remote_eeg.py")
+shutil.copyfile(root / "examples" / "remote_brain.py", guide / "remote_brain.py")
 page("brainvis", (root / "BrainVis" / "README.md").read_text())
 page("server","# Prepare the server\n\n"+sections[1]+"\n## "+sections[2]+"\n## "+sections[3]+"\n## "+sections[4])
 page("tables", database_tables())

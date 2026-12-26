@@ -4,7 +4,7 @@
 
 If PyMySQL reports error 2003 with `[Errno 2] No such file or directory`, check the socket path in your connection settings. The Linux example looks for `/run/mysqld/mysqld.sock` on the computer running Python. On a Mac, `localhost` means the Mac itself.
 
-To read EEG from SFU, follow the [remote Python example](remote.md). It ignores `BRAIN_DATABASE_URL`. You can remove the local setting from your current terminal with `unset BRAIN_DATABASE_URL`.
+On your workstation, use the [remote BrainDB example](remote.md). It creates its own socket for an SSH tunnel to SFU and passes the connection directly to `BrainDB`. Your previous `BRAIN_DATABASE_URL` setting is ignored.
 
 ## My query returned no recordings
 

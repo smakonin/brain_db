@@ -1,5 +1,7 @@
 # Find recordings and labels
 
+On an SFU workstation, use [the remote connection helper](remote.md#write-your-own-queries) and replace `with BrainDB() as db:` below with `with connect() as db:`. The queries inside the block are the same.
+
 ## Connect with a read-only account
 
 The database administrator can provision a dedicated local Linux account called `brain_reader` and run the following as an administrator in MariaDB. Adapt the permissions to the approved projects. This example exposes all tables in one approved database, including policy and audit information.

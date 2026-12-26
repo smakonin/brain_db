@@ -1,49 +1,72 @@
-# Read EEG remotely with Python
+# Query SFU’s MariaDB database from Python
 
-Run this example on your workstation to read a real recording from SFU’s `brain_db` through BrainVis. The script lists the datasets available to the viewer and reads the first two seconds of EEGMMI run 04. You need Python with NumPy and SciPy. No database login, local MariaDB installation or `BRAIN_DATABASE_URL` setting is required.
+Run Python on your Mac or Linux workstation and use the full `brain_db` library to search recordings, read signals and combine datasets. The example opens an SSH tunnel to `ensc-mcl-39.engineering.sfu.ca` and connects to MariaDB on that server. The resulting arrays live in your Python session.
 
-[Download remote_eeg.py](remote_eeg.py){ .md-button .md-button--primary download="remote_eeg.py" }
-[View the Python source](https://github.com/smakonin/brain_db/blob/main/examples/remote_eeg.py)
+[Download remote_brain.py](remote_brain.py){ .md-button .md-button--primary download="remote_brain.py" }
+[View the source](https://github.com/smakonin/brain_db/blob/main/examples/remote_brain.py)
 
-## Run it on your workstation
+## Run the example
 
-1. Connect to the SFU campus network or SFU VPN. Check that [SFU BrainVis](http://ensc-mcl-39.engineering.sfu.ca/BrainVis/) opens in your browser.
-2. Save `remote_eeg.py` in your project folder. In Terminal, open that folder and activate your usual Python environment. If you installed `brain_db`, you already have both dependencies. Otherwise run `python -m pip install numpy scipy`.
-3. Run the script in that environment.
+Connect to the SFU network or VPN. You need an SSH login on the server with local forwarding allowed, a MariaDB account with read access to the relevant data, and the [Python library](install.md). If you already installed `brain_db`, use that same Python environment.
 
-```bash
-python remote_eeg.py
-```
-
-On macOS or Linux, you can also download and run the example from the terminal with one command.
+In Terminal, change to your project folder. Download the file with the button above or run the first command below. Then run the second command.
 
 ```bash
-curl -fLO https://makonin.com/brain_db/remote_eeg.py && python remote_eeg.py
+curl -fLO https://makonin.com/brain_db/remote_brain.py
+python remote_brain.py
 ```
 
-After the dataset list, expect these two lines.
+1. Enter your **SSH username**. Follow the usual SSH prompts. On a first connection, verify the host fingerprint with the server administrator before accepting it.
+2. Enter your **MariaDB username** and **MariaDB password** when prompted. These may differ from your SSH login. The password stays hidden as you type.
 
-```text
-EEGMMI run 04 | C3, Cz, C4 | 0–2 s | 128 Hz | µV
-(3, 256)
-```
+The example prints the dataset summary from `db.datasets()`, finds a human EEGMMI run 04 and reads the first two seconds with `db.window()`. Expect `(3, 256)` for C3, Cz and C4 at 128 Hz in microvolts.
 
-## Use the samples in your own script
+## Write your own queries
 
-Save this code beside `remote_eeg.py` in a different file, such as `python_file.py`. Each row contains 256 voltage samples in microvolts. The rows are C3, Cz and C4 in that order.
+Save this as `python_file.py` beside `remote_brain.py` and run `python python_file.py`. The helper returns a regular `BrainDB` client. Keep your queries in the same `with` block to reuse one session.
 
 ```python
-from remote_eeg import read_eeg
+from remote_brain import connect
 
-data = read_eeg()
-print(data.shape)       # (3, 256)
-print(data[1, :5])      # First five samples from Cz, in microvolts
+with connect() as db:
+    print(db.datasets())
+    runs = db.recordings(datasets="EEGMMI", runs="04", origins="human")
+    if not runs:
+        raise LookupError("No accessible EEGMMI run 04")
+    rid = runs[0]["recording_id"]
+    print(db.events(rid, labels=["MI:left", "MI:right"])[:3])
+    window = db.window(rid, channels=["C3", "Cz", "C4"],
+                       start=0, stop=2, fs=128, unit="uV")
+    print(window.data.shape)
 ```
 
-BrainVis sends the first eight seconds at the original sampling rate. The script selects the three channels by name, takes the first two seconds and resamples to 128 Hz when needed. The rest of the recording stays on the server.
+For other examples in this guide, import `connect` from `remote_brain` and use `with connect() as db:` wherever the example opens `BrainDB()`. The helper calls `BrainDB(url)` with a SQLAlchemy URL for the tunnel. Python closes the client and tunnel when it leaves the block. You can keep using the arrays afterward.
 
-## If you tried the localhost example
+## Combine two datasets
 
-On a Mac, `localhost` points to your Mac. The path `/run/mysqld/mysqld.sock` belongs to a Linux database server. A missing socket can produce PyMySQL error 2003. Run `remote_eeg.py` instead. It ignores any previous database URL.
+```bash
+python remote_brain.py --mix
+```
 
-This example uses the read-only BrainVis service over HTTP on the SFU network. It needs no password and only sees the recordings available in the viewer. Never send credentials to this URL. For the full `BrainDB` interface, see [direct database access](install.md#read-a-real-database).
+This also selects two human motor imagery cues from EEGMMI run 04 and two from the BCICIV_1 calibration recordings. It takes 0.5 to 2.5 seconds after each cue and returns `(4, 3, 256)`. This small example checks that both datasets contribute. It does not balance the classes.
+
+To change the selection, edit `mixed_epochs()` in the downloaded file. To reuse it in your own program, try the following.
+
+```python
+from remote_brain import connect, mixed_epochs
+
+with connect() as db:
+    data = mixed_epochs(db)
+
+print(data.X.shape)
+print(data.y)
+print([row.dataset for row in data.rows])
+```
+
+You can also call `db.epochs()` or stream larger selections with `db.batches()`. Check the [recording filters](search.md), [cross-dataset guidance](epochs.md) and [Python API](api.md) before expanding the query. Use only data you are authorized to analyse on your workstation.
+
+## Connection problems
+
+- **Missing Linux socket or error 2003**. The old path `/run/mysqld/mysqld.sock` refers to a file on the database server. This script creates a private temporary socket on your workstation and forwards it to the server’s `127.0.0.1:3306`. It ignores `BRAIN_DATABASE_URL`. You do not need a local MariaDB server.
+- **SSH login failed**. Check the VPN, hostname and SSH account. If SSH reports that forwarding is prohibited, ask the administrator whether your account allows it.
+- **MariaDB access denied**. Check the database login and ask whether the reader account accepts TCP connections from the server’s loopback address. An account limited to Unix socket authentication requires a different configuration. Never put passwords in the script or send them by email.
