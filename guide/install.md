@@ -11,7 +11,7 @@ Choose your existing project environment or create one. On macOS and Linux, open
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install "git+https://github.com/smakonin/brain_db.git"
+python3 -m pip install "git+https://github.com/smakonin/brain_db.git"
 ```
 
 On Windows in PowerShell, you can call the environment's interpreter directly.
@@ -27,9 +27,9 @@ Use that same interpreter for the examples below. If your terminal already has a
 ## Run the offline demo
 
 ```bash
-python -m brain_db --version
-python -m brain_db --help
-python -m brain_db demo
+python3 -m brain_db --version
+python3 -m brain_db --help
+python3 -m brain_db demo
 ```
 
 The demo creates synthetic signals for two fictional participants in memory. It ignores any configured server. It extracts a two-second window at 128 Hz for each of four cues.
@@ -40,7 +40,7 @@ Epochs × channels × samples: (4, 3, 256)
 Labels: left, right, left, right
 ```
 
-The installed command `brain-db demo` does the same thing. Use `python -m brain_db` to select a specific interpreter or if the scripts directory is outside your PATH.
+The installed command `brain-db demo` does the same thing. Use `python3 -m brain_db` to select a specific interpreter or if the scripts directory is outside your PATH.
 
 ## Write your first script
 
@@ -59,7 +59,7 @@ with BrainDB.demo() as db:
     print(window.data.shape)  # (3, 256)
 ```
 
-Run `python try_brain.py`. The array contains three rows of 256 samples. Closing the context releases the in-memory database. If you use `db.epochs()` on the demo, specify `origins="synthetic"` because the default selection includes human recordings only.
+Run `python3 try_brain.py`. The array contains three rows of 256 samples. Closing the context releases the in-memory database. If you use `db.epochs()` on the demo, specify `origins="synthetic"` because the default selection includes human recordings only.
 
 ## Read a real database
 
@@ -67,7 +67,7 @@ From a workstation, use [BrainDB over SSH](remote.md). The following instruction
 
 ```bash
 export BRAIN_DATABASE_URL='mysql+pymysql://brain_reader@localhost/brain_db?unix_socket=/run/mysqld/mysqld.sock'
-python -m brain_db datasets
+python3 -m brain_db datasets
 ```
 
 The command lists dataset names, releases, participant counts and recording counts. The socket example runs on the database host. If you work remotely, use the connection settings approved by your administrator. Keep credentials out of scripts and version control.
@@ -97,7 +97,7 @@ Select the same environment in the IDE or notebook kernel. In Jupyter you can in
 
 ## Troubleshoot and upgrade
 
-- For `ModuleNotFoundError`, check `python -m pip show brain-db` and `python -c "import sys; print(sys.executable)"`. Select that interpreter in the editor. In a new shell activate the environment again.
-- For interactive documentation, run `python -m pydoc brain_db.BrainDB` or use `help(BrainDB.window)` after importing the class. See the [API reference](api.md).
-- To update from GitHub, run `python -m pip install --upgrade "git+https://github.com/smakonin/brain_db.git"`. For reproducibility, append `@COMMIT` to the Git URL using the actual commit hash.
-- For development, clone the repository and run `python -m pip install -e ".[readers,test]"` at its root. The individual downloader and uploader scripts live in that checkout. See [Install and load](server.md) for database creation and [all 15 loaders](loaders.md) for data import.
+- For `ModuleNotFoundError`, check `python3 -m pip show brain-db` and `python3 -c "import sys; print(sys.executable)"`. Select that interpreter in the editor. In a new shell activate the environment again.
+- For interactive documentation, run `python3 -m pydoc brain_db.BrainDB` or use `help(BrainDB.window)` after importing the class. See the [API reference](api.md).
+- To update from GitHub, run `python3 -m pip install --upgrade "git+https://github.com/smakonin/brain_db.git"`. For reproducibility, append `@COMMIT` to the Git URL using the actual commit hash.
+- For development, clone the repository and run `python3 -m pip install -e ".[readers,test]"` at its root. The individual downloader and uploader scripts live in that checkout. See [Install and load](server.md) for database creation and [all 15 loaders](loaders.md) for data import.

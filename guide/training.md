@@ -31,8 +31,8 @@ To compare the same classifier on MariaDB and EDF+ data, [reproduce the MOABB cl
 A runnable [motor imagery example](https://github.com/smakonin/brain_db/blob/main/examples/motor_imagery.py) uses log variance per channel and linear discriminant analysis. Run it from the repository root after loading both corpora.
 
 ```bash
-python -m pip install scikit-learn
-python examples/motor_imagery.py
+python3 -m pip install scikit-learn
+python3 examples/motor_imagery.py
 ```
 
 ## Neural network input

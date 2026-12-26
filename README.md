@@ -24,9 +24,9 @@ Use Python 3.11 or later with Git installed. These commands create an environmen
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install "git+https://github.com/smakonin/brain_db.git"
-python -m brain_db --help
-python -m brain_db demo
+python3 -m pip install "git+https://github.com/smakonin/brain_db.git"
+python3 -m brain_db --help
+python3 -m brain_db demo
 ```
 
 The demo returns four synthetic epochs with shape `(4, 3, 256)`. Any script using this Python environment can import the library from any directory.
@@ -42,7 +42,7 @@ See the [installation guide](https://makonin.com/brain_db/install/) for Windows,
 
 ## Read an existing database
 
-Set `BRAIN_DATABASE_URL` to an authorized read-only database connection. Run `python -m brain_db datasets` to list imported releases. The example below uses the EEGMMI run installed in step 4.
+Set `BRAIN_DATABASE_URL` to an authorized read-only database connection. Run `python3 -m brain_db datasets` to list imported releases. The example below uses the EEGMMI run installed in step 4.
 
 ```python
 from brain_db import BrainDB

@@ -21,7 +21,7 @@ source ~/brain_db_env/bin/activate
 Install the library once in the active environment.
 
 ```bash
-python -m pip install "git+https://github.com/smakonin/brain_db.git"
+python3 -m pip install "git+https://github.com/smakonin/brain_db.git"
 ```
 
 This installs `brain_db` and its four required packages. **SQLAlchemy** and **PyMySQL** connect to MariaDB. **NumPy** and **SciPy** handle signal arrays and resampling.
@@ -36,7 +36,7 @@ If you created `~/brain_db_env` above, run `source ~/brain_db_env/bin/activate` 
 
 ```bash
 cd ~/Downloads
-python remote_brain.py
+python3 remote_brain.py
 ```
 
 Enter your **SSH username** for `ensc-mcl-39.engineering.sfu.ca` and follow the SSH prompts. On a first connection, verify the host fingerprint with the server administrator before accepting it.
@@ -51,11 +51,11 @@ You should see the dataset summary from `db.datasets()` followed by this line fo
 EEGMMI run 04, C3/Cz/C4, 128 Hz, µV: (3, 256)
 ```
 
-The three rows contain 256 samples each. To combine recordings from two datasets, run `python remote_brain.py --mix` in the same folder.
+The three rows contain 256 samples each. To combine recordings from two datasets, run `python3 remote_brain.py --mix` in the same folder.
 
 ## Write your own queries
 
-Save this as `python_file.py` beside `remote_brain.py` and run `python python_file.py`. The helper returns a regular `BrainDB` client. Keep your queries in the same `with` block to reuse one session.
+Save this as `python_file.py` beside `remote_brain.py` and run `python3 python_file.py`. The helper returns a regular `BrainDB` client. Keep your queries in the same `with` block to reuse one session.
 
 ```python
 from remote_brain import connect
@@ -77,7 +77,7 @@ For other examples in this guide, import `connect` from `remote_brain` and use `
 ## Combine two datasets
 
 ```bash
-python remote_brain.py --mix
+python3 remote_brain.py --mix
 ```
 
 This also selects two human motor imagery cues from EEGMMI run 04 and two from the BCICIV_1 calibration recordings. It takes 0.5 to 2.5 seconds after each cue and returns `(4, 3, 256)`. This small example checks that both datasets contribute. It does not balance the classes.

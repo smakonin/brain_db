@@ -12,7 +12,7 @@ Use **brain_db** to explore EEG, MEG and ECoG recordings in MariaDB. Select the 
 
 [Download remote_brain.py](remote_brain.py){ download="remote_brain.py" } · [Run your own queries](remote.md#write-your-own-queries)
 
-**For an offline demo**, [install the Python library](install.md) and run `python -m brain_db demo` to work with synthetic signals.
+**For an offline demo**, [install the Python library](install.md) and run `python3 -m brain_db demo` to work with synthetic signals.
 
 **On the database server**, use the [local Linux socket instructions](install.md#read-a-real-database).
 
