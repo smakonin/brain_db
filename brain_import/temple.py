@@ -3,15 +3,19 @@ import re
 from .edf import edf
 
 
+def montage_name(path):
+    return next(
+        (d.name for d in path.parents if re.fullmatch(r"\d+_[a-z_]+", d.name)),
+        "unknown",
+    )
+
+
 def temple(path):
     m = re.fullmatch(r"([A-Za-z0-9]+)_s(\d+)_t(\d+)", path.stem)
     if not m:
         raise ValueError("Unrecognized Temple filename")
     subject, session, run = m.groups()
-    montage = next(
-        (d.name for d in path.parents if re.fullmatch(r"\d+_[a-z_]+", d.name)),
-        "unknown",
-    )
+    montage = montage_name(path)
     split = next(
         (d.name for d in path.parents if d.name in ("train", "dev", "eval", "test")),
         None,

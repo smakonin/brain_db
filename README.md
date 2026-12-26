@@ -219,6 +219,8 @@ Obtain permission first. TUEG and TUSZ support authenticated downloads through T
 | [TUEG](https://isip.piconepress.com/projects/nedc/html/tuh_eeg/index.shtml) | Temple EDF waveform tree with subject_session_trial file stems. Clinical narratives and free-text annotations are excluded. |
 | [TUSZ](https://isip.piconepress.com/projects/nedc/html/tuh_eeg/index.shtml) | Temple EDF with matching .csv and/or .csv_bi seizure annotations. Annotation layers remain separate. Earlier LBL/TSE-only distributions need conversion. |
 
+TUEG can contain two session folders with the same subject, session number, run and montage. The first file in sorted path order keeps its original recording identifier. Later files receive `-variant2`, `-variant3` and so on in the recording's `part` field. The loader records the variant number and reason without storing the folder date. Keep the full release tree intact for consistent numbering across repeated imports. If you previously imported the first file, rerun the same upload command with the same release, subject key and policy to add the missing variants.
+
 ### Temple SSH downloads for TUEG and TUSZ
 
 Wait for Temple to confirm key activation. Run these commands on the machine that holds your registered identity. Install OpenSSH and rsync on that host. The loaders use `~/.ssh/tuh_eeg_ed25519` by default. To override it, supply `--ssh-key /path/to/private-key` on each command. Keep keys, public certificates, correspondence and access agreements outside the checkout.

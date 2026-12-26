@@ -254,3 +254,39 @@ def test_stats_and_table(tmp_path, engine):
     (tmp_path / "3.json").write_text(json.dumps(dict(r, skipped=1)))
     with pytest.raises(ValueError, match="fresh"):
         build(tmp_path)
+
+
+def test_tueg_repeated_session_numbers(tmp_path, engine):
+    def make(folder, montage, value):
+        path = tmp_path / folder / montage / "synthetic_s001_t000.edf"
+        path.parent.mkdir(parents=True)
+        with pyedflib.EdfWriter(str(path), 1) as f:
+            f.setLabel(0, "EEG Fp1-REF")
+            f.setSamplefrequency(0, 128)
+            f.writeSamples([np.full(128, value, dtype=float)])
+        return path
+
+    first = make("s001_20000101", "01_tcp_ar", 1)
+    second = make("s001_20000102", "01_tcp_ar", 2)
+    other = make("s001_20000102", "02_tcp_le", 3)
+    paths = [second, other, first]
+    reader = load_tueg.release_reader(paths)
+
+    def upload(files, read):
+        return ingest(engine, "TUEG", "fixture", files, read, b"k" * 32,
+                      {"access_tier": "restricted"})
+
+    # Simulate a release partially loaded using the original reader.
+    assert upload([first], load_tueg.temple)["recordings"] == 1
+    result = upload(paths, reader)
+    assert (result["recordings"], result["skipped"]) == (2, 1)
+    assert upload(paths, load_tueg.read)["skipped"] == 3
+    with engine.connect() as c:
+        rows = c.execute(sa.select(recording)).all()
+        assert len({r.subject_id for r in rows}) == 1
+        assert {r.part for r in rows} == {
+            "001-000-01_tcp_ar", "001-000-01_tcp_ar-variant2", "001-000-02_tcp_le"
+        }
+        assert "2000010" not in str(rows)
+        variant = next(r for r in rows if r.part.endswith("-variant2"))
+        assert variant.details["source_variant"] == 2

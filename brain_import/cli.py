@@ -72,7 +72,7 @@ def ingest(
     return stats
 
 
-def main(dataset, pattern, reader, *, subset_download=None, remote=None):
+def main(dataset, pattern, reader, *, subset_download=None, remote=None, prepare_reader=None):
     os.umask(0o077)
     source = (
         f"Request access at {ACCESS[dataset]} and place authorized files in the input directory."
@@ -192,6 +192,8 @@ def main(dataset, pattern, reader, *, subset_download=None, remote=None):
         and (not remote or remote.PARTIAL not in p.parts)
         and (subset or "kaggle-harshilgupta28-v1-subset" not in p.relative_to(args.data_dir).parts)
     )
+    if prepare_reader is not None and not args.input_file:
+        reader = prepare_reader(paths)
     if args.input_file:
         if (
             (remote and remote.PARTIAL in args.input_file.parts)
